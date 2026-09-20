@@ -26,8 +26,8 @@ def test_source_fallback_version_is_neutral() -> None:
 
 
 def test_supported_languages() -> None:
-    assert len(supported_languages()) == 66
-    assert len(supported_languages(include_locales=False)) == 49
+    assert len(supported_languages()) == 79
+    assert len(supported_languages(include_locales=False)) == 62
     assert set(supported_languages(include_locales=False)) <= set(supported_languages())
 
 

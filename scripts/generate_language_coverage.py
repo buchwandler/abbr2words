@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from abbr2words import get_expander, supported_languages
+from abbr2words.language_data import bundle_for
 from abbr2words.unit_data.common import COMMON_UNIT_DEFINITIONS
 from abbr2words.units import unit_entries
 
@@ -36,15 +37,25 @@ def render() -> str:
         entries = tuple(expander.entries.values())
         base = language.split("_", 1)[0]
         tier = (
-            "reviewed extended"
-            if base in EXTENDED
-            else ("locale overlay" if "_" in language else "reviewed baseline")
+            "foundation registration"
+            if bundle_for(language).coverage == "foundation"
+            else (
+                "reviewed extended"
+                if base in EXTENDED
+                else ("locale overlay" if "_" in language else "reviewed baseline")
+            )
         )
         contextual = sum(1 for entry in entries if entry.context_expansions)
         rows.append(
             f"| `{language}` | `{base}` / {'locale' if '_' in language else 'base'} | "
             f"{len(entries)} | {contextual} | {len(unit_entries(language))} | "
-            f"{localized_unit_count(language)} | {tier} | neutral labels; source ledger applies |"
+            f"{localized_unit_count(language)} | {tier} | "
+            + (
+                "registered; no bundled lexical abbreviation lexicon"
+                if bundle_for(language).coverage == "foundation"
+                else "neutral labels; source ledger applies"
+            )
+            + "|"
         )
     return "\n".join(rows) + "\n"
 

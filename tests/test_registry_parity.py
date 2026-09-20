@@ -25,7 +25,7 @@ def test_effective_registry_counts_match_sharded_contract() -> None:
     actual = {lang: len(get_shared_expander(lang).entries) for lang in supported_languages()}
     expected = {lang: metadata["count"] for lang, metadata in INDEX["languages"].items()}
     assert actual == expected
-    assert len(actual) == 66
+    assert len(actual) == 79
 
 
 def test_every_effective_registry_field_matches_its_shard() -> None:

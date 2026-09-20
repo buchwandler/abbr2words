@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from abbr2words import abbr2words, supported_languages
+from abbr2words.language_data import bundle_for
 from abbr2words.units import (
     NumericFormatProfile,
     iter_unit_matches,
@@ -130,7 +131,14 @@ CURRENT_UNIT_SPELLINGS = {
 }
 
 
-@pytest.mark.parametrize("language", supported_languages())
+@pytest.mark.parametrize(
+    "language",
+    tuple(
+        language
+        for language in supported_languages()
+        if bundle_for(language).coverage != "foundation"
+    ),
+)
 def test_basic_metric_quantities_expand(language: str) -> None:
     symbol = "kg" if language == "de" else "g"
     assert abbr2words(f"500 {symbol}", lang=language) != f"500 {symbol}"

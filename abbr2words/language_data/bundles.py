@@ -1208,6 +1208,23 @@ _EXTRA = {
     "zh": (),
 }
 
+_FOUNDATION_BASE_KEYS = (
+    "bg",
+    "el",
+    "et",
+    "eu",
+    "ka",
+    "ku",
+    "lb",
+    "ml",
+    "mr",
+    "ne",
+    "sq",
+    "sw",
+    "ur",
+)
+_SEEDS.update({key: () for key in _FOUNDATION_BASE_KEYS})
+
 for _language, _extra in _EXTRA.items():
     _SEEDS[_language] = _SEEDS[_language] + _extra
 for _language, _seeds_for_language in tuple(_SEEDS.items()):
@@ -1268,6 +1285,9 @@ BUNDLES = {
     )
     for key, seeds in _SEEDS.items()
 }
+
+for _language in _FOUNDATION_BASE_KEYS:
+    BUNDLES[_language] = LanguageBundle(_language, (), {}, (), coverage="foundation")
 
 _MATURE_BUNDLE_ATTRIBUTES = {
     "cs": "CZECH_BUNDLE",

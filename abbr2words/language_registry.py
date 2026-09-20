@@ -71,6 +71,63 @@ _BASE_SPECS.update(
         "az": LanguageSpec(
             "az", "az", "abbr2words.languages.az", "AzerbaijaniAbbreviationExpander", "az", "az"
         ),
+        "bg": LanguageSpec(
+            "bg",
+            "bg",
+            "abbr2words.languages.bg",
+            "BulgarianAbbreviationExpander",
+            "bg",
+            "bg",
+            False,
+        ),
+        "el": LanguageSpec(
+            "el", "el", "abbr2words.languages.el", "GreekAbbreviationExpander", "el", "el", False
+        ),
+        "et": LanguageSpec(
+            "et", "et", "abbr2words.languages.et", "EstonianAbbreviationExpander", "et", "et", False
+        ),
+        "eu": LanguageSpec(
+            "eu", "eu", "abbr2words.languages.eu", "BasqueAbbreviationExpander", "eu", "eu", False
+        ),
+        "ka": LanguageSpec(
+            "ka", "ka", "abbr2words.languages.ka", "GeorgianAbbreviationExpander", "ka", "ka", False
+        ),
+        "ku": LanguageSpec(
+            "ku", "ku", "abbr2words.languages.ku", "KurdishAbbreviationExpander", "ku", "ku", False
+        ),
+        "lb": LanguageSpec(
+            "lb",
+            "lb",
+            "abbr2words.languages.lb",
+            "LuxembourgishAbbreviationExpander",
+            "lb",
+            "lb",
+            False,
+        ),
+        "ml": LanguageSpec(
+            "ml",
+            "ml",
+            "abbr2words.languages.ml",
+            "MalayalamAbbreviationExpander",
+            "ml",
+            "ml",
+            False,
+        ),
+        "mr": LanguageSpec(
+            "mr", "mr", "abbr2words.languages.mr", "MarathiAbbreviationExpander", "mr", "mr", False
+        ),
+        "ne": LanguageSpec(
+            "ne", "ne", "abbr2words.languages.ne", "NepaliAbbreviationExpander", "ne", "ne", False
+        ),
+        "sq": LanguageSpec(
+            "sq", "sq", "abbr2words.languages.sq", "AlbanianAbbreviationExpander", "sq", "sq", False
+        ),
+        "sw": LanguageSpec(
+            "sw", "sw", "abbr2words.languages.sw", "SwahiliAbbreviationExpander", "sw", "sw", False
+        ),
+        "ur": LanguageSpec(
+            "ur", "ur", "abbr2words.languages.ur", "UrduAbbreviationExpander", "ur", "ur", False
+        ),
         "be": LanguageSpec(
             "be", "be", "abbr2words.languages.be", "BelarusianAbbreviationExpander", "be", "be"
         ),

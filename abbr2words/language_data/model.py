@@ -63,7 +63,7 @@ class LanguageBundle:
     abbreviations: tuple[AbbreviationSeed, ...]
     unit_labels: Mapping[str, str]
     sources: tuple[SourceRef, ...]
-    coverage: Literal["baseline", "extended", "locale"] = "baseline"
+    coverage: Literal["foundation", "baseline", "extended", "locale"] = "baseline"
 
 
 __all__ = ["AbbreviationSeed", "LanguageBundle", "SourceRef"]

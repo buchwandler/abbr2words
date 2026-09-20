@@ -314,7 +314,7 @@ expander.add_custom_abbreviation(
     "Ref.",
     {"default": "reference", "title": "referee"},
     speech_strategy="expand",
- )
+)
 ```
 
 `spell_source` uses the matched source spelling only when

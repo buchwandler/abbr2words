@@ -5,6 +5,22 @@ from pathlib import Path
 
 SNAPSHOT = Path(__file__).parent / "data" / "num2words_language_registry.json"
 
+FOUNDATION_BASE_KEYS = {
+    "bg",
+    "el",
+    "et",
+    "eu",
+    "ka",
+    "ku",
+    "lb",
+    "ml",
+    "mr",
+    "ne",
+    "sq",
+    "sw",
+    "ur",
+}
+
 
 def _snapshot() -> dict[str, object]:
     return json.loads(SNAPSHOT.read_text(encoding="utf-8"))
@@ -34,3 +50,9 @@ def test_readme_discrepancies_are_explicitly_preserved() -> None:
 
     assert snapshot["readme_only"] == ["en_GB", "eu"]
     assert snapshot["registry_only_vs_readme"] == ["eo", "es_NI"]
+
+
+def test_foundation_languages_are_not_num2words_parity_claims() -> None:
+    snapshot = _snapshot()
+    upstream_keys = set(snapshot["stable_keys"]) | set(snapshot["master_keys"])
+    assert FOUNDATION_BASE_KEYS.isdisjoint(upstream_keys)

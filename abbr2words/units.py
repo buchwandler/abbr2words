@@ -1631,16 +1631,14 @@ def unit_entries(language: str) -> tuple[UnitEntry, ...]:
     if language in UNIT_ENTRIES:
         return UNIT_ENTRIES[language]
     external = external_unit_entries(language)
-    if external is None and "_" in language:
-        # Materialize locale overlays lazily for callers using the structured
-        # unit API before the locale expander itself has been imported.
+    if external is None:
+        # Materialize a registered language's common unit inventory lazily.
         from importlib import import_module
 
         from .language_registry import language_spec
 
         import_module(language_spec(language).module)
         external = external_unit_entries(language)
-    if external is None:
         # Conservative language modules register their external inventory as a
         # side effect, but the public unit API must also work when queried
         # before a language expander has been imported.

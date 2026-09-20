@@ -77,10 +77,25 @@ RELEASED_LOCALE_KEYS = (
 )
 MASTER_ONLY_BASE_KEYS = ("hi", "hy", "mn", "zh")
 MASTER_ONLY_LOCALE_KEYS = ("zh_CN", "zh_HK", "zh_TW")
+FOUNDATION_BASE_KEYS = (
+    "bg",
+    "el",
+    "et",
+    "eu",
+    "ka",
+    "ku",
+    "lb",
+    "ml",
+    "mr",
+    "ne",
+    "sq",
+    "sw",
+    "ur",
+)
 
 
 def test_released_baseline_base_keys_are_explicit() -> None:
-    base_keys = set(RELEASED_BASE_KEYS) | set(MASTER_ONLY_BASE_KEYS)
+    base_keys = set(RELEASED_BASE_KEYS) | set(MASTER_ONLY_BASE_KEYS) | set(FOUNDATION_BASE_KEYS)
     assert set(supported_languages(include_locales=False)) == base_keys
     assert set(supported_languages()) == (
         base_keys | set(RELEASED_LOCALE_KEYS) | set(MASTER_ONLY_LOCALE_KEYS)
@@ -127,6 +142,26 @@ def test_current_master_only_base_is_conservative_and_unicode_safe(language: str
     assert expander.entries
     assert abbr2words("ordinary prose", lang=language) == "ordinary prose"
     validate_unit_registry(language)
+
+
+@pytest.mark.parametrize("language", FOUNDATION_BASE_KEYS)
+def test_foundation_base_is_registered_and_fails_closed(language: str) -> None:
+    expander = get_expander(language)
+    shared = get_shared_expander(language)
+    assert abbr2words("ordinary prose", lang=language) == "ordinary prose"
+    assert not expander.entries
+    assert not shared.entries
+    assert unit_entries(language)
+    validate_unit_registry(language)
+    matches = tuple(iter_unit_matches("500 g", language))
+    assert len(matches) == 1
+    assert matches[0].value == "500"
+
+
+def test_foundation_expander_accepts_custom_glossary() -> None:
+    expander = get_expander("bg")
+    expander.add_abbreviation(AbbreviationEntry("ТЕСТ.", "тестово"))
+    assert expander.expand("ТЕСТ.") == "тестово."
 
 
 @pytest.mark.parametrize("language", MASTER_ONLY_LOCALE_KEYS)
