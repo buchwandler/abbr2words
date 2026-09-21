@@ -46,7 +46,7 @@ index a6c01cc..0355d1a 100644
 @@ -1208,6 +1208,23 @@ _EXTRA = {
      "zh": (),
  }
- 
+
 +_FOUNDATION_BASE_KEYS = (
 +    "bg",
 +    "el",
@@ -70,7 +70,7 @@ index a6c01cc..0355d1a 100644
 @@ -1269,6 +1286,9 @@ BUNDLES = {
      for key, seeds in _SEEDS.items()
  }
- 
+
 +for _language in _FOUNDATION_BASE_KEYS:
 +    BUNDLES[_language] = LanguageBundle(_language, (), {}, (), coverage="foundation")
 +
@@ -87,8 +87,8 @@ index 1de2bcc..1b00a0f 100644
      sources: tuple[SourceRef, ...]
 -    coverage: Literal["baseline", "extended", "locale"] = "baseline"
 +    coverage: Literal["foundation", "baseline", "extended", "locale"] = "baseline"
- 
- 
+
+
  __all__ = ["AbbreviationSeed", "LanguageBundle", "SourceRef"]
 diff --git a/abbr2words/language_registry.py b/abbr2words/language_registry.py
 index 3c7d713..42dda1b 100644
@@ -445,9 +445,9 @@ index d61ce0a..20afc49 100644
 +    if external is None:
 +        # Materialize a registered language's common unit inventory lazily.
          from importlib import import_module
- 
+
          from .language_registry import language_spec
- 
+
          import_module(language_spec(language).module)
          external = external_unit_entries(language)
 -    if external is None:
@@ -465,7 +465,7 @@ index 251dc4d..8ddc913 100644
 - )
 +)
  ```
- 
+
  `spell_source` uses the matched source spelling only when
 diff --git a/docs/language-coverage.md b/docs/language-coverage.md
 index 866c5a7..f95d9a4 100644
@@ -553,12 +553,12 @@ index 3b686fa..096d364 100644
 +++ b/scripts/generate_language_coverage.py
 @@ -5,6 +5,7 @@ from __future__ import annotations
  from pathlib import Path
- 
+
  from abbr2words import get_expander, supported_languages
 +from abbr2words.language_data import bundle_for
  from abbr2words.unit_data.common import COMMON_UNIT_DEFINITIONS
  from abbr2words.units import unit_entries
- 
+
 @@ -36,15 +37,25 @@ def render() -> str:
          entries = tuple(expander.entries.values())
          base = language.split("_", 1)[0]
@@ -588,7 +588,7 @@ index 3b686fa..096d364 100644
 +            + "|"
          )
      return "\n".join(rows) + "\n"
- 
+
 diff --git a/tests/data/registries/bg.json b/tests/data/registries/bg.json
 new file mode 100644
 index 0000000..3116281
@@ -851,16 +851,16 @@ index 27d7cea..770ee9e 100644
 --- a/tests/test_api.py
 +++ b/tests/test_api.py
 @@ -26,8 +26,8 @@ def test_source_fallback_version_is_neutral() -> None:
- 
- 
+
+
  def test_supported_languages() -> None:
 -    assert len(supported_languages()) == 66
 -    assert len(supported_languages(include_locales=False)) == 49
 +    assert len(supported_languages()) == 79
 +    assert len(supported_languages(include_locales=False)) == 62
      assert set(supported_languages(include_locales=False)) <= set(supported_languages())
- 
- 
+
+
 diff --git a/tests/test_language_registry.py b/tests/test_language_registry.py
 index 7fe0a33..702dbfa 100644
 --- a/tests/test_language_registry.py
@@ -884,8 +884,8 @@ index 7fe0a33..702dbfa 100644
 +    "sw",
 +    "ur",
 +)
- 
- 
+
+
  def test_released_baseline_base_keys_are_explicit() -> None:
 -    base_keys = set(RELEASED_BASE_KEYS) | set(MASTER_ONLY_BASE_KEYS)
 +    base_keys = set(RELEASED_BASE_KEYS) | set(MASTER_ONLY_BASE_KEYS) | set(FOUNDATION_BASE_KEYS)
@@ -894,8 +894,8 @@ index 7fe0a33..702dbfa 100644
          base_keys | set(RELEASED_LOCALE_KEYS) | set(MASTER_ONLY_LOCALE_KEYS)
 @@ -129,6 +144,26 @@ def test_current_master_only_base_is_conservative_and_unicode_safe(language: str
      validate_unit_registry(language)
- 
- 
+
+
 +@pytest.mark.parametrize("language", FOUNDATION_BASE_KEYS)
 +def test_foundation_base_is_registered_and_fails_closed(language: str) -> None:
 +    expander = get_expander(language)
@@ -924,9 +924,9 @@ index a80b478..f74ece9 100644
 --- a/tests/test_num2words_language_parity.py
 +++ b/tests/test_num2words_language_parity.py
 @@ -5,6 +5,22 @@ from pathlib import Path
- 
+
  SNAPSHOT = Path(__file__).parent / "data" / "num2words_language_registry.json"
- 
+
 +FOUNDATION_BASE_KEYS = {
 +    "bg",
 +    "el",
@@ -943,11 +943,11 @@ index a80b478..f74ece9 100644
 +    "ur",
 +}
 +
- 
+
  def _snapshot() -> dict[str, object]:
      return json.loads(SNAPSHOT.read_text(encoding="utf-8"))
 @@ -34,3 +50,9 @@ def test_readme_discrepancies_are_explicitly_preserved() -> None:
- 
+
      assert snapshot["readme_only"] == ["en_GB", "eu"]
      assert snapshot["registry_only_vs_readme"] == ["eo", "es_NI"]
 +
@@ -966,8 +966,8 @@ index 6a3dd70..0bfee81 100644
      assert actual == expected
 -    assert len(actual) == 66
 +    assert len(actual) == 79
- 
- 
+
+
  def test_every_effective_registry_field_matches_its_shard() -> None:
 diff --git a/tests/test_units.py b/tests/test_units.py
 index b0bdbab..41872f9 100644
@@ -975,7 +975,7 @@ index b0bdbab..41872f9 100644
 +++ b/tests/test_units.py
 @@ -3,6 +3,7 @@ from __future__ import annotations
  import pytest
- 
+
  from abbr2words import abbr2words, supported_languages
 +from abbr2words.language_data import bundle_for
  from abbr2words.units import (
@@ -983,8 +983,8 @@ index b0bdbab..41872f9 100644
      iter_unit_matches,
 @@ -130,7 +131,14 @@ CURRENT_UNIT_SPELLINGS = {
  }
- 
- 
+
+
 -@pytest.mark.parametrize("language", supported_languages())
 +@pytest.mark.parametrize(
 +    "language",

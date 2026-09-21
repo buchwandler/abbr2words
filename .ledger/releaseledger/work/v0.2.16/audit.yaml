@@ -11,91 +11,91 @@ git_head_sha: 2f3a72882edf72fe95c99fd8b82ce785ed242047
 git_range: 29ce8bfeb88f50293f64967be6366e8a168bdf7a..2f3a72882edf72fe95c99fd8b82ce785ed242047
 commit_count: 3
 rows:
-- sha: 158baa386857418831eef9810c3638ad2358345b
-  source_ref: git:158baa386857418831eef9810c3638ad2358345b
-  short_sha: 158baa3
-  changed_paths:
-  - tests/data/registries/de.json
-  - tests/data/registries/index.json
-  stats:
-    files_changed: 2
-    insertions: 17
-    deletions: 3
-  inspected: false
-  inspected_paths: []
-  observed_behavior: ''
-  public_impact: unknown
-  decision: needs_review
-  stale: false
-  evidence_subject: 'chore: pre-commit'
-- sha: d41a64e9d46be38446186c1ca8718300b843e476
-  source_ref: git:d41a64e9d46be38446186c1ca8718300b843e476
-  short_sha: d41a64e
-  changed_paths:
-  - tests/data/registries/de.json
-  - tests/data/registries/index.json
-  stats:
-    files_changed: 2
-    insertions: 3
-    deletions: 17
-  inspected: false
-  inspected_paths: []
-  observed_behavior: ''
-  public_impact: unknown
-  decision: needs_review
-  stale: false
-  evidence_subject: 'fix: pytest'
-- sha: 2f3a72882edf72fe95c99fd8b82ce785ed242047
-  source_ref: git:2f3a72882edf72fe95c99fd8b82ce785ed242047
-  short_sha: 2f3a728
-  changed_paths:
-  - abbr2words/language_data/bundles.py
-  - abbr2words/language_data/model.py
-  - abbr2words/language_registry.py
-  - abbr2words/languages/bg.py
-  - abbr2words/languages/el.py
-  - abbr2words/languages/et.py
-  - abbr2words/languages/eu.py
-  - abbr2words/languages/ka.py
-  - abbr2words/languages/ku.py
-  - abbr2words/languages/lb.py
-  - abbr2words/languages/ml.py
-  - abbr2words/languages/mr.py
-  - abbr2words/languages/ne.py
-  - abbr2words/languages/sq.py
-  - abbr2words/languages/sw.py
-  - abbr2words/languages/ur.py
-  - abbr2words/units.py
-  - docs/api.md
-  - docs/language-coverage.md
-  - scripts/generate_language_coverage.py
-  - tests/data/registries/bg.json
-  - tests/data/registries/el.json
-  - tests/data/registries/et.json
-  - tests/data/registries/eu.json
-  - tests/data/registries/index.json
-  - tests/data/registries/ka.json
-  - tests/data/registries/ku.json
-  - tests/data/registries/lb.json
-  - tests/data/registries/ml.json
-  - tests/data/registries/mr.json
-  - tests/data/registries/ne.json
-  - tests/data/registries/sq.json
-  - tests/data/registries/sw.json
-  - tests/data/registries/ur.json
-  - tests/test_api.py
-  - tests/test_language_registry.py
-  - tests/test_num2words_language_parity.py
-  - tests/test_registry_parity.py
-  - tests/test_units.py
-  stats:
-    files_changed: 39
-    insertions: 486
-    deletions: 23
-  inspected: false
-  inspected_paths: []
-  observed_behavior: ''
-  public_impact: unknown
-  decision: needs_review
-  stale: false
-  evidence_subject: 'feat: add several new languages'
+  - sha: 158baa386857418831eef9810c3638ad2358345b
+    source_ref: git:158baa386857418831eef9810c3638ad2358345b
+    short_sha: 158baa3
+    changed_paths:
+      - tests/data/registries/de.json
+      - tests/data/registries/index.json
+    stats:
+      files_changed: 2
+      insertions: 17
+      deletions: 3
+    inspected: false
+    inspected_paths: []
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    stale: false
+    evidence_subject: "chore: pre-commit"
+  - sha: d41a64e9d46be38446186c1ca8718300b843e476
+    source_ref: git:d41a64e9d46be38446186c1ca8718300b843e476
+    short_sha: d41a64e
+    changed_paths:
+      - tests/data/registries/de.json
+      - tests/data/registries/index.json
+    stats:
+      files_changed: 2
+      insertions: 3
+      deletions: 17
+    inspected: false
+    inspected_paths: []
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    stale: false
+    evidence_subject: "fix: pytest"
+  - sha: 2f3a72882edf72fe95c99fd8b82ce785ed242047
+    source_ref: git:2f3a72882edf72fe95c99fd8b82ce785ed242047
+    short_sha: 2f3a728
+    changed_paths:
+      - abbr2words/language_data/bundles.py
+      - abbr2words/language_data/model.py
+      - abbr2words/language_registry.py
+      - abbr2words/languages/bg.py
+      - abbr2words/languages/el.py
+      - abbr2words/languages/et.py
+      - abbr2words/languages/eu.py
+      - abbr2words/languages/ka.py
+      - abbr2words/languages/ku.py
+      - abbr2words/languages/lb.py
+      - abbr2words/languages/ml.py
+      - abbr2words/languages/mr.py
+      - abbr2words/languages/ne.py
+      - abbr2words/languages/sq.py
+      - abbr2words/languages/sw.py
+      - abbr2words/languages/ur.py
+      - abbr2words/units.py
+      - docs/api.md
+      - docs/language-coverage.md
+      - scripts/generate_language_coverage.py
+      - tests/data/registries/bg.json
+      - tests/data/registries/el.json
+      - tests/data/registries/et.json
+      - tests/data/registries/eu.json
+      - tests/data/registries/index.json
+      - tests/data/registries/ka.json
+      - tests/data/registries/ku.json
+      - tests/data/registries/lb.json
+      - tests/data/registries/ml.json
+      - tests/data/registries/mr.json
+      - tests/data/registries/ne.json
+      - tests/data/registries/sq.json
+      - tests/data/registries/sw.json
+      - tests/data/registries/ur.json
+      - tests/test_api.py
+      - tests/test_language_registry.py
+      - tests/test_num2words_language_parity.py
+      - tests/test_registry_parity.py
+      - tests/test_units.py
+    stats:
+      files_changed: 39
+      insertions: 486
+      deletions: 23
+    inspected: false
+    inspected_paths: []
+    observed_behavior: ""
+    public_impact: unknown
+    decision: needs_review
+    stale: false
+    evidence_subject: "feat: add several new languages"

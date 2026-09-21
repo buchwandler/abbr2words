@@ -8,7 +8,7 @@ version: v0.2.16
 status: released
 history_state: curated
 title: null
-released_at: '2026-09-21'
+released_at: "2026-09-21"
 previous_version: v0.2.15
 cancel_reason: null
 superseded_by: null

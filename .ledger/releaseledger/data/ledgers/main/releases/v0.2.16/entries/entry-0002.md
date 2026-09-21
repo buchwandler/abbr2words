@@ -12,16 +12,16 @@ status: accepted
 audience: null
 scopes: []
 source_refs:
-- git:d41a64e9d46be38446186c1ca8718300b843e476
+  - git:d41a64e9d46be38446186c1ca8718300b843e476
 paths:
-- tests/data/registries/de.json
-- tests/data/registries/index.json
+  - tests/data/registries/de.json
+  - tests/data/registries/index.json
 issues: []
 prs: []
 sources:
-- git:d41a64e9d46be38446186c1ca8718300b843e476
+  - git:d41a64e9d46be38446186c1ca8718300b843e476
 contributors:
-- '@holgern'
+  - "@holgern"
 breaking: false
 internal: true
 order: 2
