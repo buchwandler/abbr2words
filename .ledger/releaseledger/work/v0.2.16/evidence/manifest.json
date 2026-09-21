@@ -1,0 +1,89 @@
+{
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "additions": 17,
+      "deletions": 3,
+      "patch_file": "158baa3.patch",
+      "patch_sha256": "f2d7c8353edec9aafd1e1b3960b8d8184494000b74b98ad2177c1b1a652408a6",
+      "paths": [
+        "tests/data/registries/de.json",
+        "tests/data/registries/index.json"
+      ],
+      "sha": "158baa386857418831eef9810c3638ad2358345b",
+      "short_sha": "158baa3",
+      "source_ref": "git:158baa386857418831eef9810c3638ad2358345b"
+    },
+    {
+      "additions": 3,
+      "deletions": 17,
+      "patch_file": "d41a64e.patch",
+      "patch_sha256": "875b66ab88eedd0ddd2459bfc5b3d5d9bd4d0e313bd69026b12038cfdbaf03ae",
+      "paths": [
+        "tests/data/registries/de.json",
+        "tests/data/registries/index.json"
+      ],
+      "sha": "d41a64e9d46be38446186c1ca8718300b843e476",
+      "short_sha": "d41a64e",
+      "source_ref": "git:d41a64e9d46be38446186c1ca8718300b843e476"
+    },
+    {
+      "additions": 486,
+      "deletions": 23,
+      "patch_file": "2f3a728.patch",
+      "patch_sha256": "d187705dde5d1f4828ec601e328c60063474aff137c70033004b793720e6dc4a",
+      "paths": [
+        "abbr2words/language_data/bundles.py",
+        "abbr2words/language_data/model.py",
+        "abbr2words/language_registry.py",
+        "abbr2words/languages/bg.py",
+        "abbr2words/languages/el.py",
+        "abbr2words/languages/et.py",
+        "abbr2words/languages/eu.py",
+        "abbr2words/languages/ka.py",
+        "abbr2words/languages/ku.py",
+        "abbr2words/languages/lb.py",
+        "abbr2words/languages/ml.py",
+        "abbr2words/languages/mr.py",
+        "abbr2words/languages/ne.py",
+        "abbr2words/languages/sq.py",
+        "abbr2words/languages/sw.py",
+        "abbr2words/languages/ur.py",
+        "abbr2words/units.py",
+        "docs/api.md",
+        "docs/language-coverage.md",
+        "scripts/generate_language_coverage.py",
+        "tests/data/registries/bg.json",
+        "tests/data/registries/el.json",
+        "tests/data/registries/et.json",
+        "tests/data/registries/eu.json",
+        "tests/data/registries/index.json",
+        "tests/data/registries/ka.json",
+        "tests/data/registries/ku.json",
+        "tests/data/registries/lb.json",
+        "tests/data/registries/ml.json",
+        "tests/data/registries/mr.json",
+        "tests/data/registries/ne.json",
+        "tests/data/registries/sq.json",
+        "tests/data/registries/sw.json",
+        "tests/data/registries/ur.json",
+        "tests/test_api.py",
+        "tests/test_language_registry.py",
+        "tests/test_num2words_language_parity.py",
+        "tests/test_registry_parity.py",
+        "tests/test_units.py"
+      ],
+      "sha": "2f3a72882edf72fe95c99fd8b82ce785ed242047",
+      "short_sha": "2f3a728",
+      "source_ref": "git:2f3a72882edf72fe95c99fd8b82ce785ed242047"
+    }
+  ],
+  "git_base_ref": "29ce8bfeb88f50293f64967be6366e8a168bdf7a",
+  "git_base_sha": "29ce8bfeb88f50293f64967be6366e8a168bdf7a",
+  "git_head_ref": "2f3a72882edf72fe95c99fd8b82ce785ed242047",
+  "git_head_sha": "2f3a72882edf72fe95c99fd8b82ce785ed242047",
+  "include_merges": "nontrivial",
+  "object_type": "git_evidence_manifest",
+  "release_version": "v0.2.16",
+  "schema_version": 1
+}

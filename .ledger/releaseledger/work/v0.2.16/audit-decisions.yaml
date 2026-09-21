@@ -1,0 +1,74 @@
+rows:
+- sha: 158baa386857418831eef9810c3638ad2358345b
+  inspected: true
+  inspected_paths:
+  - tests/data/registries/de.json
+  - tests/data/registries/index.json
+  observed_behavior: The temporary IBAN registry fixture addition was subsequently reverted before the release baseline, so it introduced no shipped behavior
+  public_impact: internal
+  decision: internal
+  target_entry_key: null
+  target_entry_id: null
+  notes: Intermediate fixture change superseded by the following commit
+  stale: false
+- sha: d41a64e9d46be38446186c1ca8718300b843e476
+  inspected: true
+  inspected_paths:
+  - tests/data/registries/de.json
+  - tests/data/registries/index.json
+  observed_behavior: Removed the temporary IBAN registry fixture and restored the German registry snapshot to its prior state
+  public_impact: internal
+  decision: internal
+  target_entry_key: null
+  target_entry_id: null
+  notes: Release net behavior is covered by the reverted intermediate change and the final language registry work
+  stale: false
+- sha: 2f3a72882edf72fe95c99fd8b82ce785ed242047
+  inspected: true
+  inspected_paths:
+  - abbr2words/language_data/bundles.py
+  - abbr2words/language_data/model.py
+  - abbr2words/language_registry.py
+  - abbr2words/languages/bg.py
+  - abbr2words/languages/el.py
+  - abbr2words/languages/et.py
+  - abbr2words/languages/eu.py
+  - abbr2words/languages/ka.py
+  - abbr2words/languages/ku.py
+  - abbr2words/languages/lb.py
+  - abbr2words/languages/ml.py
+  - abbr2words/languages/mr.py
+  - abbr2words/languages/ne.py
+  - abbr2words/languages/sq.py
+  - abbr2words/languages/sw.py
+  - abbr2words/languages/ur.py
+  - abbr2words/units.py
+  - docs/api.md
+  - docs/language-coverage.md
+  - scripts/generate_language_coverage.py
+  - tests/data/registries/bg.json
+  - tests/data/registries/el.json
+  - tests/data/registries/et.json
+  - tests/data/registries/eu.json
+  - tests/data/registries/index.json
+  - tests/data/registries/ka.json
+  - tests/data/registries/ku.json
+  - tests/data/registries/lb.json
+  - tests/data/registries/ml.json
+  - tests/data/registries/mr.json
+  - tests/data/registries/ne.json
+  - tests/data/registries/sq.json
+  - tests/data/registries/sw.json
+  - tests/data/registries/ur.json
+  - tests/test_api.py
+  - tests/test_language_registry.py
+  - tests/test_num2words_language_parity.py
+  - tests/test_registry_parity.py
+  - tests/test_units.py
+  observed_behavior: Registered 13 additional foundation languages with conservative fail-closed expanders, common unit inventory support, generated coverage data, and parity and regression tests
+  public_impact: public
+  decision: accepted
+  target_entry_key: null
+  target_entry_id: null
+  notes: Reviewed final diff and generated coverage changes
+  stale: false

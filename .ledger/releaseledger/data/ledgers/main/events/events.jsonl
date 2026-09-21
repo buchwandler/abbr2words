@@ -190,3 +190,9 @@
 {"data":{"updated_rows":1},"event":"audit.updated","event_id":"event-0190","record_revisions":{"commit_audit_sheet":2},"release_version":"v0.2.15","schema_version":2}
 {"data":{"entry_ids":["entry-0001"],"synced_audit_rows":1},"event":"entry.batch_added","event_id":"event-0191","record_revisions":{"commit_audit_sheet":3,"entry:v0.2.15/entry-0001":1,"release:v0.2.15":3},"release_version":"v0.2.15","schema_version":2}
 {"data":{"released_at":"2026-09-14"},"event":"release.finalized","event_id":"event-0192","record_revisions":{"release:v0.2.15":4},"release_version":"v0.2.15","schema_version":2}
+{"data":{"status":"planned"},"event":"release.created","event_id":"event-0193","record_revisions":{"release:v0.2.16":1},"release_version":"v0.2.16","schema_version":2}
+{"data":{"fields":["git_base_ref","git_base_sha","git_commit_count","git_head_ref","git_head_sha","git_range"]},"event":"release.updated","event_id":"event-0194","record_revisions":{"release:v0.2.16":2},"release_version":"v0.2.16","schema_version":2}
+{"data":{"row_count":3},"event":"audit.created","event_id":"event-0195","record_revisions":{"commit_audit_sheet":1},"release_version":"v0.2.16","schema_version":2}
+{"data":{"updated_rows":3},"event":"audit.updated","event_id":"event-0196","record_revisions":{"commit_audit_sheet":2},"release_version":"v0.2.16","schema_version":2}
+{"data":{"entry_ids":["entry-0001","entry-0002","entry-0003"],"synced_audit_rows":3},"event":"entry.batch_added","event_id":"event-0197","record_revisions":{"commit_audit_sheet":3,"entry:v0.2.16/entry-0001":1,"entry:v0.2.16/entry-0002":1,"entry:v0.2.16/entry-0003":1,"release:v0.2.16":3},"release_version":"v0.2.16","schema_version":2}
+{"data":{"released_at":"2026-09-21"},"event":"release.finalized","event_id":"event-0198","record_revisions":{"release:v0.2.16":4},"release_version":"v0.2.16","schema_version":2}

@@ -1,0 +1,999 @@
+ abbr2words/language_data/bundles.py     | 20 ++++++++++++
+ abbr2words/language_data/model.py       |  2 +-
+ abbr2words/language_registry.py         | 57 +++++++++++++++++++++++++++++++++
+ abbr2words/languages/bg.py              | 15 +++++++++
+ abbr2words/languages/el.py              | 15 +++++++++
+ abbr2words/languages/et.py              | 15 +++++++++
+ abbr2words/languages/eu.py              | 15 +++++++++
+ abbr2words/languages/ka.py              | 15 +++++++++
+ abbr2words/languages/ku.py              | 15 +++++++++
+ abbr2words/languages/lb.py              | 15 +++++++++
+ abbr2words/languages/ml.py              | 15 +++++++++
+ abbr2words/languages/mr.py              | 15 +++++++++
+ abbr2words/languages/ne.py              | 15 +++++++++
+ abbr2words/languages/sq.py              | 15 +++++++++
+ abbr2words/languages/sw.py              | 15 +++++++++
+ abbr2words/languages/ur.py              | 15 +++++++++
+ abbr2words/units.py                     |  6 ++--
+ docs/api.md                             |  2 +-
+ docs/language-coverage.md               | 29 ++++++++++++-----
+ scripts/generate_language_coverage.py   | 19 ++++++++---
+ tests/data/registries/bg.json           |  4 +++
+ tests/data/registries/el.json           |  4 +++
+ tests/data/registries/et.json           |  4 +++
+ tests/data/registries/eu.json           |  4 +++
+ tests/data/registries/index.json        | 52 ++++++++++++++++++++++++++++++
+ tests/data/registries/ka.json           |  4 +++
+ tests/data/registries/ku.json           |  4 +++
+ tests/data/registries/lb.json           |  4 +++
+ tests/data/registries/ml.json           |  4 +++
+ tests/data/registries/mr.json           |  4 +++
+ tests/data/registries/ne.json           |  4 +++
+ tests/data/registries/sq.json           |  4 +++
+ tests/data/registries/sw.json           |  4 +++
+ tests/data/registries/ur.json           |  4 +++
+ tests/test_api.py                       |  4 +--
+ tests/test_language_registry.py         | 37 ++++++++++++++++++++-
+ tests/test_num2words_language_parity.py | 22 +++++++++++++
+ tests/test_registry_parity.py           |  2 +-
+ tests/test_units.py                     | 10 +++++-
+ 39 files changed, 486 insertions(+), 23 deletions(-)
+
+diff --git a/abbr2words/language_data/bundles.py b/abbr2words/language_data/bundles.py
+index a6c01cc..0355d1a 100644
+--- a/abbr2words/language_data/bundles.py
++++ b/abbr2words/language_data/bundles.py
+@@ -1208,6 +1208,23 @@ _EXTRA = {
+     "zh": (),
+ }
+ 
++_FOUNDATION_BASE_KEYS = (
++    "bg",
++    "el",
++    "et",
++    "eu",
++    "ka",
++    "ku",
++    "lb",
++    "ml",
++    "mr",
++    "ne",
++    "sq",
++    "sw",
++    "ur",
++)
++_SEEDS.update({key: () for key in _FOUNDATION_BASE_KEYS})
++
+ for _language, _extra in _EXTRA.items():
+     _SEEDS[_language] = _SEEDS[_language] + _extra
+ for _language, _seeds_for_language in tuple(_SEEDS.items()):
+@@ -1269,6 +1286,9 @@ BUNDLES = {
+     for key, seeds in _SEEDS.items()
+ }
+ 
++for _language in _FOUNDATION_BASE_KEYS:
++    BUNDLES[_language] = LanguageBundle(_language, (), {}, (), coverage="foundation")
++
+ _MATURE_BUNDLE_ATTRIBUTES = {
+     "cs": "CZECH_BUNDLE",
+     "de": "GERMAN_BUNDLE",
+diff --git a/abbr2words/language_data/model.py b/abbr2words/language_data/model.py
+index 1de2bcc..1b00a0f 100644
+--- a/abbr2words/language_data/model.py
++++ b/abbr2words/language_data/model.py
+@@ -63,7 +63,7 @@ class LanguageBundle:
+     abbreviations: tuple[AbbreviationSeed, ...]
+     unit_labels: Mapping[str, str]
+     sources: tuple[SourceRef, ...]
+-    coverage: Literal["baseline", "extended", "locale"] = "baseline"
++    coverage: Literal["foundation", "baseline", "extended", "locale"] = "baseline"
+ 
+ 
+ __all__ = ["AbbreviationSeed", "LanguageBundle", "SourceRef"]
+diff --git a/abbr2words/language_registry.py b/abbr2words/language_registry.py
+index 3c7d713..42dda1b 100644
+--- a/abbr2words/language_registry.py
++++ b/abbr2words/language_registry.py
+@@ -71,6 +71,63 @@ _BASE_SPECS.update(
+         "az": LanguageSpec(
+             "az", "az", "abbr2words.languages.az", "AzerbaijaniAbbreviationExpander", "az", "az"
+         ),
++        "bg": LanguageSpec(
++            "bg",
++            "bg",
++            "abbr2words.languages.bg",
++            "BulgarianAbbreviationExpander",
++            "bg",
++            "bg",
++            False,
++        ),
++        "el": LanguageSpec(
++            "el", "el", "abbr2words.languages.el", "GreekAbbreviationExpander", "el", "el", False
++        ),
++        "et": LanguageSpec(
++            "et", "et", "abbr2words.languages.et", "EstonianAbbreviationExpander", "et", "et", False
++        ),
++        "eu": LanguageSpec(
++            "eu", "eu", "abbr2words.languages.eu", "BasqueAbbreviationExpander", "eu", "eu", False
++        ),
++        "ka": LanguageSpec(
++            "ka", "ka", "abbr2words.languages.ka", "GeorgianAbbreviationExpander", "ka", "ka", False
++        ),
++        "ku": LanguageSpec(
++            "ku", "ku", "abbr2words.languages.ku", "KurdishAbbreviationExpander", "ku", "ku", False
++        ),
++        "lb": LanguageSpec(
++            "lb",
++            "lb",
++            "abbr2words.languages.lb",
++            "LuxembourgishAbbreviationExpander",
++            "lb",
++            "lb",
++            False,
++        ),
++        "ml": LanguageSpec(
++            "ml",
++            "ml",
++            "abbr2words.languages.ml",
++            "MalayalamAbbreviationExpander",
++            "ml",
++            "ml",
++            False,
++        ),
++        "mr": LanguageSpec(
++            "mr", "mr", "abbr2words.languages.mr", "MarathiAbbreviationExpander", "mr", "mr", False
++        ),
++        "ne": LanguageSpec(
++            "ne", "ne", "abbr2words.languages.ne", "NepaliAbbreviationExpander", "ne", "ne", False
++        ),
++        "sq": LanguageSpec(
++            "sq", "sq", "abbr2words.languages.sq", "AlbanianAbbreviationExpander", "sq", "sq", False
++        ),
++        "sw": LanguageSpec(
++            "sw", "sw", "abbr2words.languages.sw", "SwahiliAbbreviationExpander", "sw", "sw", False
++        ),
++        "ur": LanguageSpec(
++            "ur", "ur", "abbr2words.languages.ur", "UrduAbbreviationExpander", "ur", "ur", False
++        ),
+         "be": LanguageSpec(
+             "be", "be", "abbr2words.languages.be", "BelarusianAbbreviationExpander", "be", "be"
+         ),
+diff --git a/abbr2words/languages/bg.py b/abbr2words/languages/bg.py
+new file mode 100644
+index 0000000..b6bf6c6
+--- /dev/null
++++ b/abbr2words/languages/bg.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("bg")
++
++
++class BulgarianAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "bg"
++
++
++def get_expander(enable_context_detection: bool = True) -> BulgarianAbbreviationExpander:
++    return BulgarianAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/el.py b/abbr2words/languages/el.py
+new file mode 100644
+index 0000000..37e793e
+--- /dev/null
++++ b/abbr2words/languages/el.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("el")
++
++
++class GreekAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "el"
++
++
++def get_expander(enable_context_detection: bool = True) -> GreekAbbreviationExpander:
++    return GreekAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/et.py b/abbr2words/languages/et.py
+new file mode 100644
+index 0000000..89417ab
+--- /dev/null
++++ b/abbr2words/languages/et.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("et")
++
++
++class EstonianAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "et"
++
++
++def get_expander(enable_context_detection: bool = True) -> EstonianAbbreviationExpander:
++    return EstonianAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/eu.py b/abbr2words/languages/eu.py
+new file mode 100644
+index 0000000..9ffa6f6
+--- /dev/null
++++ b/abbr2words/languages/eu.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("eu")
++
++
++class BasqueAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "eu"
++
++
++def get_expander(enable_context_detection: bool = True) -> BasqueAbbreviationExpander:
++    return BasqueAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/ka.py b/abbr2words/languages/ka.py
+new file mode 100644
+index 0000000..9c69baf
+--- /dev/null
++++ b/abbr2words/languages/ka.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("ka")
++
++
++class GeorgianAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "ka"
++
++
++def get_expander(enable_context_detection: bool = True) -> GeorgianAbbreviationExpander:
++    return GeorgianAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/ku.py b/abbr2words/languages/ku.py
+new file mode 100644
+index 0000000..f33fc8d
+--- /dev/null
++++ b/abbr2words/languages/ku.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("ku")
++
++
++class KurdishAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "ku"
++
++
++def get_expander(enable_context_detection: bool = True) -> KurdishAbbreviationExpander:
++    return KurdishAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/lb.py b/abbr2words/languages/lb.py
+new file mode 100644
+index 0000000..a5b9286
+--- /dev/null
++++ b/abbr2words/languages/lb.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("lb")
++
++
++class LuxembourgishAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "lb"
++
++
++def get_expander(enable_context_detection: bool = True) -> LuxembourgishAbbreviationExpander:
++    return LuxembourgishAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/ml.py b/abbr2words/languages/ml.py
+new file mode 100644
+index 0000000..4d7c8e3
+--- /dev/null
++++ b/abbr2words/languages/ml.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("ml")
++
++
++class MalayalamAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "ml"
++
++
++def get_expander(enable_context_detection: bool = True) -> MalayalamAbbreviationExpander:
++    return MalayalamAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/mr.py b/abbr2words/languages/mr.py
+new file mode 100644
+index 0000000..7cf8b3f
+--- /dev/null
++++ b/abbr2words/languages/mr.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("mr")
++
++
++class MarathiAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "mr"
++
++
++def get_expander(enable_context_detection: bool = True) -> MarathiAbbreviationExpander:
++    return MarathiAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/ne.py b/abbr2words/languages/ne.py
+new file mode 100644
+index 0000000..8e5efea
+--- /dev/null
++++ b/abbr2words/languages/ne.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("ne")
++
++
++class NepaliAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "ne"
++
++
++def get_expander(enable_context_detection: bool = True) -> NepaliAbbreviationExpander:
++    return NepaliAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/sq.py b/abbr2words/languages/sq.py
+new file mode 100644
+index 0000000..7b5c212
+--- /dev/null
++++ b/abbr2words/languages/sq.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("sq")
++
++
++class AlbanianAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "sq"
++
++
++def get_expander(enable_context_detection: bool = True) -> AlbanianAbbreviationExpander:
++    return AlbanianAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/sw.py b/abbr2words/languages/sw.py
+new file mode 100644
+index 0000000..e73131b
+--- /dev/null
++++ b/abbr2words/languages/sw.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("sw")
++
++
++class SwahiliAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "sw"
++
++
++def get_expander(enable_context_detection: bool = True) -> SwahiliAbbreviationExpander:
++    return SwahiliAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/languages/ur.py b/abbr2words/languages/ur.py
+new file mode 100644
+index 0000000..aa73787
+--- /dev/null
++++ b/abbr2words/languages/ur.py
+@@ -0,0 +1,15 @@
++from ._conservative import ConservativeAbbreviationExpander, initialize_language
++
++initialize_language("ur")
++
++
++class UrduAbbreviationExpander(ConservativeAbbreviationExpander):
++    UNIT_LANGUAGE = LANGUAGE_KEY = "ur"
++
++
++def get_expander(enable_context_detection: bool = True) -> UrduAbbreviationExpander:
++    return UrduAbbreviationExpander(enable_context_detection=enable_context_detection)
++
++
++def reset_expander() -> None:
++    pass
+diff --git a/abbr2words/units.py b/abbr2words/units.py
+index d61ce0a..20afc49 100644
+--- a/abbr2words/units.py
++++ b/abbr2words/units.py
+@@ -1631,16 +1631,14 @@ def unit_entries(language: str) -> tuple[UnitEntry, ...]:
+     if language in UNIT_ENTRIES:
+         return UNIT_ENTRIES[language]
+     external = external_unit_entries(language)
+-    if external is None and "_" in language:
+-        # Materialize locale overlays lazily for callers using the structured
+-        # unit API before the locale expander itself has been imported.
++    if external is None:
++        # Materialize a registered language's common unit inventory lazily.
+         from importlib import import_module
+ 
+         from .language_registry import language_spec
+ 
+         import_module(language_spec(language).module)
+         external = external_unit_entries(language)
+-    if external is None:
+         # Conservative language modules register their external inventory as a
+         # side effect, but the public unit API must also work when queried
+         # before a language expander has been imported.
+diff --git a/docs/api.md b/docs/api.md
+index 251dc4d..8ddc913 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -314,7 +314,7 @@ expander.add_custom_abbreviation(
+     "Ref.",
+     {"default": "reference", "title": "referee"},
+     speech_strategy="expand",
+- )
++)
+ ```
+ 
+ `spell_source` uses the matched source spelling only when
+diff --git a/docs/language-coverage.md b/docs/language-coverage.md
+index 866c5a7..f95d9a4 100644
+--- a/docs/language-coverage.md
++++ b/docs/language-coverage.md
+@@ -8,26 +8,30 @@ Do not edit this table manually; run `python scripts/generate_language_coverage.
+ | `ar`    | `ar` / base   |               7 |                  0 |              38 |                    38 | reviewed baseline | neutral labels; source ledger applies |
+ | `az`    | `az` / base   |               3 |                  0 |              38 |                     5 | reviewed baseline | neutral labels; source ledger applies |
+ | `be`    | `be` / base   |               3 |                  0 |              38 |                     5 | reviewed baseline | neutral labels; source ledger applies |
++| `bg`    | `bg` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `bn`    | `bn` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `ca`    | `ca` / base   |               3 |                  0 |              38 |                     5 | reviewed baseline | neutral labels; source ledger applies |
+ | `ce`    | `ce` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `cs`    | `cs` / base   |              65 |                  0 |              69 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `cy`    | `cy` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `da`    | `da` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+-| `de`    | `de` / base   |              91 |                  2 |              72 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `de`    | `de` / base   |             101 |                  2 |              74 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `el`    | `el` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `en`    | `en` / base   |             212 |                  7 |              79 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `en_GB` | `en` / locale |             212 |                  7 |              79 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `en_IN` | `en` / locale |             212 |                  7 |              79 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `en_NG` | `en` / locale |             212 |                  7 |              80 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `en_US` | `en` / locale |             212 |                  7 |              79 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `eo`    | `eo` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+-| `es`    | `es` / base   |              98 |                  0 |              69 |                    38 | reviewed extended | neutral labels; source ledger applies |
+-| `es_CO` | `es` / locale |              98 |                  0 |              70 |                    38 | reviewed extended | neutral labels; source ledger applies |
+-| `es_CR` | `es` / locale |              98 |                  0 |              70 |                    38 | reviewed extended | neutral labels; source ledger applies |
+-| `es_GT` | `es` / locale |              98 |                  0 |              70 |                    38 | reviewed extended | neutral labels; source ledger applies |
+-| `es_MX` | `es` / locale |              98 |                  0 |              69 |                    38 | reviewed extended | neutral labels; source ledger applies |
+-| `es_NI` | `es` / locale |              98 |                  0 |              70 |                    38 | reviewed extended | neutral labels; source ledger applies |
+-| `es_VE` | `es` / locale |              98 |                  0 |              70 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es`    | `es` / base   |              98 |                  0 |              71 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es_CO` | `es` / locale |              98 |                  0 |              72 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es_CR` | `es` / locale |              98 |                  0 |              72 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es_GT` | `es` / locale |              98 |                  0 |              72 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es_MX` | `es` / locale |              98 |                  0 |              71 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es_NI` | `es` / locale |              98 |                  0 |              72 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `es_VE` | `es` / locale |              98 |                  0 |              72 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `et`    | `et` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
++| `eu`    | `eu` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `fa`    | `fa` / base   |               3 |                  0 |              38 |                     5 | reviewed baseline | neutral labels; source ledger applies |
+ | `fi`    | `fi` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `fr`    | `fr` / base   |              80 |                  0 |              69 |                    38 | reviewed extended | neutral labels; source ledger applies |
+@@ -42,12 +46,18 @@ Do not edit this table manually; run `python scripts/generate_language_coverage.
+ | `is`    | `is` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `it`    | `it` / base   |             112 |                  2 |              69 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `ja`    | `ja` / base   |               7 |                  0 |              39 |                    38 | reviewed baseline | neutral labels; source ledger applies |
++| `ka`    | `ka` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `kn`    | `kn` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `ko`    | `ko` / base   |              10 |                  0 |              39 |                    38 | reviewed baseline | neutral labels; source ledger applies |
++| `ku`    | `ku` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `kz`    | `kz` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
++| `lb`    | `lb` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `lt`    | `lt` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `lv`    | `lv` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
++| `ml`    | `ml` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `mn`    | `mn` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
++| `mr`    | `mr` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
++| `ne`    | `ne` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `nl`    | `nl` / base   |              37 |                  0 |              62 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `no`    | `no` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `pl`    | `pl` / base   |              39 |                  0 |              62 |                    38 | reviewed extended | neutral labels; source ledger applies |
+@@ -57,14 +67,17 @@ Do not edit this table manually; run `python scripts/generate_language_coverage.
+ | `ru`    | `ru` / base   |              23 |                  0 |             128 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `sk`    | `sk` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `sl`    | `sl` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
++| `sq`    | `sq` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `sr`    | `sr` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `sv`    | `sv` / base   |              53 |                  0 |              65 |                    38 | reviewed extended | neutral labels; source ledger applies |
++| `sw`    | `sw` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `te`    | `te` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `tet`   | `tet` / base  |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `tg`    | `tg` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
+ | `th`    | `th` / base   |              23 |                  0 |              39 |                    38 | reviewed baseline | neutral labels; source ledger applies |
+ | `tr`    | `tr` / base   |              15 |                  0 |              62 |                    38 | reviewed extended | neutral labels; source ledger applies |
+ | `uk`    | `uk` / base   |               3 |                  0 |              38 |                     4 | reviewed baseline | neutral labels; source ledger applies |
++| `ur`    | `ur` / base   |               0 |                  0 |              38 |                     0 | reviewed baseline | neutral labels; source ledger applies |
+ | `vi`    | `vi` / base   |               8 |                  0 |              39 |                    38 | reviewed baseline | neutral labels; source ledger applies |
+ | `zh`    | `zh` / base   |               1 |                  0 |              38 |                     5 | reviewed baseline | neutral labels; source ledger applies |
+ | `zh_CN` | `zh` / locale |              10 |                  0 |              39 |                    38 | locale overlay    | neutral labels; source ledger applies |
+diff --git a/scripts/generate_language_coverage.py b/scripts/generate_language_coverage.py
+index 3b686fa..096d364 100644
+--- a/scripts/generate_language_coverage.py
++++ b/scripts/generate_language_coverage.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ from pathlib import Path
+ 
+ from abbr2words import get_expander, supported_languages
++from abbr2words.language_data import bundle_for
+ from abbr2words.unit_data.common import COMMON_UNIT_DEFINITIONS
+ from abbr2words.units import unit_entries
+ 
+@@ -36,15 +37,25 @@ def render() -> str:
+         entries = tuple(expander.entries.values())
+         base = language.split("_", 1)[0]
+         tier = (
+-            "reviewed extended"
+-            if base in EXTENDED
+-            else ("locale overlay" if "_" in language else "reviewed baseline")
++            "foundation registration"
++            if bundle_for(language).coverage == "foundation"
++            else (
++                "reviewed extended"
++                if base in EXTENDED
++                else ("locale overlay" if "_" in language else "reviewed baseline")
++            )
+         )
+         contextual = sum(1 for entry in entries if entry.context_expansions)
+         rows.append(
+             f"| `{language}` | `{base}` / {'locale' if '_' in language else 'base'} | "
+             f"{len(entries)} | {contextual} | {len(unit_entries(language))} | "
+-            f"{localized_unit_count(language)} | {tier} | neutral labels; source ledger applies |"
++            f"{localized_unit_count(language)} | {tier} | "
++            + (
++                "registered; no bundled lexical abbreviation lexicon"
++                if bundle_for(language).coverage == "foundation"
++                else "neutral labels; source ledger applies"
++            )
++            + "|"
+         )
+     return "\n".join(rows) + "\n"
+ 
+diff --git a/tests/data/registries/bg.json b/tests/data/registries/bg.json
+new file mode 100644
+index 0000000..3116281
+--- /dev/null
++++ b/tests/data/registries/bg.json
+@@ -0,0 +1,4 @@
++{
++  "language": "bg",
++  "entries": []
++}
+diff --git a/tests/data/registries/el.json b/tests/data/registries/el.json
+new file mode 100644
+index 0000000..761453c
+--- /dev/null
++++ b/tests/data/registries/el.json
+@@ -0,0 +1,4 @@
++{
++  "language": "el",
++  "entries": []
++}
+diff --git a/tests/data/registries/et.json b/tests/data/registries/et.json
+new file mode 100644
+index 0000000..d65f510
+--- /dev/null
++++ b/tests/data/registries/et.json
+@@ -0,0 +1,4 @@
++{
++  "language": "et",
++  "entries": []
++}
+diff --git a/tests/data/registries/eu.json b/tests/data/registries/eu.json
+new file mode 100644
+index 0000000..2db76a2
+--- /dev/null
++++ b/tests/data/registries/eu.json
+@@ -0,0 +1,4 @@
++{
++  "language": "eu",
++  "entries": []
++}
+diff --git a/tests/data/registries/index.json b/tests/data/registries/index.json
+index 5d98ec6..bf94e22 100644
+--- a/tests/data/registries/index.json
++++ b/tests/data/registries/index.json
+@@ -17,6 +17,10 @@
+       "count": 3,
+       "sha256": "ff84f20a0fea8c90cf43f3739c8207d5c34806b281e1fa0d4d1ebec17ef15483"
+     },
++    "bg": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "bn": {
+       "count": 3,
+       "sha256": "82bdf84c4e80cf8a416d6d26cc23cd618838ab55a7e4dd5c060b104253aff5a8"
+@@ -45,6 +49,10 @@
+       "count": 101,
+       "sha256": "187bba8f531731537745d769ac450f0075a8d17ee7e2c6af1e21309e3aa353d6"
+     },
++    "el": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "en": {
+       "count": 212,
+       "sha256": "bc45aaa1f5852a019754afe55aa216c2b90cd70e8d5cd1e8d7d737de8f200b40"
+@@ -97,6 +105,14 @@
+       "count": 98,
+       "sha256": "57c3542ea169e86be7d1657c03b8d26aedf5650ff071aeb7682042057ee3fcaa"
+     },
++    "et": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
++    "eu": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "fa": {
+       "count": 3,
+       "sha256": "bfcc2d6aa792f5febf4eaa48ad6c163f43104c92748354a5daf564d5cc150c24"
+@@ -153,6 +169,10 @@
+       "count": 7,
+       "sha256": "e697b4b6d6c7de57042c4355b46906801a78c56490428e77e8a967871ca8946c"
+     },
++    "ka": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "kn": {
+       "count": 3,
+       "sha256": "b37e9b2b6258f598baf89e81f360af186b5b4d13cdd03afa088fc15edde01a7c"
+@@ -161,10 +181,18 @@
+       "count": 10,
+       "sha256": "ab4e64c8a04ebd78f71730cc4c971ff36926e5dc07f6981714ae83e907e18b78"
+     },
++    "ku": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "kz": {
+       "count": 3,
+       "sha256": "334de09b9d363c3b61e9fa6dccbd5b4abd4bfc0cf7f6bdd25297bb8ce7be19fa"
+     },
++    "lb": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "lt": {
+       "count": 3,
+       "sha256": "577ab2bfd9bfae9b31b62e23ec6d44e908004b9816e6ffa9ad11710e783e3c58"
+@@ -173,10 +201,22 @@
+       "count": 3,
+       "sha256": "93609816c108a15fe2ddf43a3f6c5544c5f986c9169a550f2003465a68b70088"
+     },
++    "ml": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "mn": {
+       "count": 3,
+       "sha256": "55b77ecf58024d05c6f3f363a7fd33bcb4bfd4f22bd5b57e5c11b9e4efdd88df"
+     },
++    "mr": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
++    "ne": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "nl": {
+       "count": 37,
+       "sha256": "d3b621f456e027d24fe29aec1685a03404dc8d9638e93bc8297ce35d8180b683"
+@@ -213,6 +253,10 @@
+       "count": 3,
+       "sha256": "518a5d187fc194a18b60e5237193f2620a3a06bc5ae342ce82bb394cb1dc9aae"
+     },
++    "sq": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "sr": {
+       "count": 3,
+       "sha256": "2d10aef729cb0e090b17af240c4d3784fe2951e4a86244efafd9577b4f21f704"
+@@ -221,6 +265,10 @@
+       "count": 53,
+       "sha256": "3b07d8e7c252863c038a5cab8bf2e204237c345767e823ac424cf545ee881d13"
+     },
++    "sw": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "te": {
+       "count": 3,
+       "sha256": "b315e34be51dca59b59455348dedf3645aa5f8fb588222f97c4a8eca3dbfd8a3"
+@@ -245,6 +293,10 @@
+       "count": 3,
+       "sha256": "be1fa4e4114e7f7c0bfcdea86b8df53f22314076178182776743b8ccbbf7e56f"
+     },
++    "ur": {
++      "count": 0,
++      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
++    },
+     "vi": {
+       "count": 8,
+       "sha256": "ef07739362b6e4565ebf317735351ce2080ace5884eea7ed356aa7f99317b0b8"
+diff --git a/tests/data/registries/ka.json b/tests/data/registries/ka.json
+new file mode 100644
+index 0000000..770921f
+--- /dev/null
++++ b/tests/data/registries/ka.json
+@@ -0,0 +1,4 @@
++{
++  "language": "ka",
++  "entries": []
++}
+diff --git a/tests/data/registries/ku.json b/tests/data/registries/ku.json
+new file mode 100644
+index 0000000..cd24ff3
+--- /dev/null
++++ b/tests/data/registries/ku.json
+@@ -0,0 +1,4 @@
++{
++  "language": "ku",
++  "entries": []
++}
+diff --git a/tests/data/registries/lb.json b/tests/data/registries/lb.json
+new file mode 100644
+index 0000000..f3cc579
+--- /dev/null
++++ b/tests/data/registries/lb.json
+@@ -0,0 +1,4 @@
++{
++  "language": "lb",
++  "entries": []
++}
+diff --git a/tests/data/registries/ml.json b/tests/data/registries/ml.json
+new file mode 100644
+index 0000000..3765c74
+--- /dev/null
++++ b/tests/data/registries/ml.json
+@@ -0,0 +1,4 @@
++{
++  "language": "ml",
++  "entries": []
++}
+diff --git a/tests/data/registries/mr.json b/tests/data/registries/mr.json
+new file mode 100644
+index 0000000..2f798dd
+--- /dev/null
++++ b/tests/data/registries/mr.json
+@@ -0,0 +1,4 @@
++{
++  "language": "mr",
++  "entries": []
++}
+diff --git a/tests/data/registries/ne.json b/tests/data/registries/ne.json
+new file mode 100644
+index 0000000..6e008ed
+--- /dev/null
++++ b/tests/data/registries/ne.json
+@@ -0,0 +1,4 @@
++{
++  "language": "ne",
++  "entries": []
++}
+diff --git a/tests/data/registries/sq.json b/tests/data/registries/sq.json
+new file mode 100644
+index 0000000..55a8bef
+--- /dev/null
++++ b/tests/data/registries/sq.json
+@@ -0,0 +1,4 @@
++{
++  "language": "sq",
++  "entries": []
++}
+diff --git a/tests/data/registries/sw.json b/tests/data/registries/sw.json
+new file mode 100644
+index 0000000..8016e59
+--- /dev/null
++++ b/tests/data/registries/sw.json
+@@ -0,0 +1,4 @@
++{
++  "language": "sw",
++  "entries": []
++}
+diff --git a/tests/data/registries/ur.json b/tests/data/registries/ur.json
+new file mode 100644
+index 0000000..1bb17f3
+--- /dev/null
++++ b/tests/data/registries/ur.json
+@@ -0,0 +1,4 @@
++{
++  "language": "ur",
++  "entries": []
++}
+diff --git a/tests/test_api.py b/tests/test_api.py
+index 27d7cea..770ee9e 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -26,8 +26,8 @@ def test_source_fallback_version_is_neutral() -> None:
+ 
+ 
+ def test_supported_languages() -> None:
+-    assert len(supported_languages()) == 66
+-    assert len(supported_languages(include_locales=False)) == 49
++    assert len(supported_languages()) == 79
++    assert len(supported_languages(include_locales=False)) == 62
+     assert set(supported_languages(include_locales=False)) <= set(supported_languages())
+ 
+ 
+diff --git a/tests/test_language_registry.py b/tests/test_language_registry.py
+index 7fe0a33..702dbfa 100644
+--- a/tests/test_language_registry.py
++++ b/tests/test_language_registry.py
+@@ -77,10 +77,25 @@ RELEASED_LOCALE_KEYS = (
+ )
+ MASTER_ONLY_BASE_KEYS = ("hi", "hy", "mn", "zh")
+ MASTER_ONLY_LOCALE_KEYS = ("zh_CN", "zh_HK", "zh_TW")
++FOUNDATION_BASE_KEYS = (
++    "bg",
++    "el",
++    "et",
++    "eu",
++    "ka",
++    "ku",
++    "lb",
++    "ml",
++    "mr",
++    "ne",
++    "sq",
++    "sw",
++    "ur",
++)
+ 
+ 
+ def test_released_baseline_base_keys_are_explicit() -> None:
+-    base_keys = set(RELEASED_BASE_KEYS) | set(MASTER_ONLY_BASE_KEYS)
++    base_keys = set(RELEASED_BASE_KEYS) | set(MASTER_ONLY_BASE_KEYS) | set(FOUNDATION_BASE_KEYS)
+     assert set(supported_languages(include_locales=False)) == base_keys
+     assert set(supported_languages()) == (
+         base_keys | set(RELEASED_LOCALE_KEYS) | set(MASTER_ONLY_LOCALE_KEYS)
+@@ -129,6 +144,26 @@ def test_current_master_only_base_is_conservative_and_unicode_safe(language: str
+     validate_unit_registry(language)
+ 
+ 
++@pytest.mark.parametrize("language", FOUNDATION_BASE_KEYS)
++def test_foundation_base_is_registered_and_fails_closed(language: str) -> None:
++    expander = get_expander(language)
++    shared = get_shared_expander(language)
++    assert abbr2words("ordinary prose", lang=language) == "ordinary prose"
++    assert not expander.entries
++    assert not shared.entries
++    assert unit_entries(language)
++    validate_unit_registry(language)
++    matches = tuple(iter_unit_matches("500 g", language))
++    assert len(matches) == 1
++    assert matches[0].value == "500"
++
++
++def test_foundation_expander_accepts_custom_glossary() -> None:
++    expander = get_expander("bg")
++    expander.add_abbreviation(AbbreviationEntry("ТЕСТ.", "тестово"))
++    assert expander.expand("ТЕСТ.") == "тестово."
++
++
+ @pytest.mark.parametrize("language", MASTER_ONLY_LOCALE_KEYS)
+ def test_current_master_chinese_locales_are_distinct_inherited_overlays(language: str) -> None:
+     base = get_shared_expander("zh")
+diff --git a/tests/test_num2words_language_parity.py b/tests/test_num2words_language_parity.py
+index a80b478..f74ece9 100644
+--- a/tests/test_num2words_language_parity.py
++++ b/tests/test_num2words_language_parity.py
+@@ -5,6 +5,22 @@ from pathlib import Path
+ 
+ SNAPSHOT = Path(__file__).parent / "data" / "num2words_language_registry.json"
+ 
++FOUNDATION_BASE_KEYS = {
++    "bg",
++    "el",
++    "et",
++    "eu",
++    "ka",
++    "ku",
++    "lb",
++    "ml",
++    "mr",
++    "ne",
++    "sq",
++    "sw",
++    "ur",
++}
++
+ 
+ def _snapshot() -> dict[str, object]:
+     return json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+@@ -34,3 +50,9 @@ def test_readme_discrepancies_are_explicitly_preserved() -> None:
+ 
+     assert snapshot["readme_only"] == ["en_GB", "eu"]
+     assert snapshot["registry_only_vs_readme"] == ["eo", "es_NI"]
++
++
++def test_foundation_languages_are_not_num2words_parity_claims() -> None:
++    snapshot = _snapshot()
++    upstream_keys = set(snapshot["stable_keys"]) | set(snapshot["master_keys"])
++    assert FOUNDATION_BASE_KEYS.isdisjoint(upstream_keys)
+diff --git a/tests/test_registry_parity.py b/tests/test_registry_parity.py
+index 6a3dd70..0bfee81 100644
+--- a/tests/test_registry_parity.py
++++ b/tests/test_registry_parity.py
+@@ -25,7 +25,7 @@ def test_effective_registry_counts_match_sharded_contract() -> None:
+     actual = {lang: len(get_shared_expander(lang).entries) for lang in supported_languages()}
+     expected = {lang: metadata["count"] for lang, metadata in INDEX["languages"].items()}
+     assert actual == expected
+-    assert len(actual) == 66
++    assert len(actual) == 79
+ 
+ 
+ def test_every_effective_registry_field_matches_its_shard() -> None:
+diff --git a/tests/test_units.py b/tests/test_units.py
+index b0bdbab..41872f9 100644
+--- a/tests/test_units.py
++++ b/tests/test_units.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import pytest
+ 
+ from abbr2words import abbr2words, supported_languages
++from abbr2words.language_data import bundle_for
+ from abbr2words.units import (
+     NumericFormatProfile,
+     iter_unit_matches,
+@@ -130,7 +131,14 @@ CURRENT_UNIT_SPELLINGS = {
+ }
+ 
+ 
+-@pytest.mark.parametrize("language", supported_languages())
++@pytest.mark.parametrize(
++    "language",
++    tuple(
++        language
++        for language in supported_languages()
++        if bundle_for(language).coverage != "foundation"
++    ),
++)
+ def test_basic_metric_quantities_expand(language: str) -> None:
+     symbol = "kg" if language == "de" else "g"
+     assert abbr2words(f"500 {symbol}", lang=language) != f"500 {symbol}"

@@ -1,0 +1,92 @@
+schema: releaseledger.entry-batch.v1
+operation: create
+schema_version: 1
+object_type: release_entry_batch
+release_version: v0.2.16
+git_base_ref: 29ce8bfeb88f50293f64967be6366e8a168bdf7a
+git_base_sha: 29ce8bfeb88f50293f64967be6366e8a168bdf7a
+git_head_ref: 2f3a72882edf72fe95c99fd8b82ce785ed242047
+git_head_sha: 2f3a72882edf72fe95c99fd8b82ce785ed242047
+include_merges: nontrivial
+entries:
+- kind: internal
+  summary: Changed an intermediate German registry fixture before it was reverted for release
+  status: accepted
+  internal: true
+  source_refs:
+  - git:158baa386857418831eef9810c3638ad2358345b
+  paths:
+  - tests/data/registries/de.json
+  - tests/data/registries/index.json
+  sources:
+  - git:158baa386857418831eef9810c3638ad2358345b
+  prs: []
+  issues: []
+  contributors:
+  - '@holgern'
+- kind: internal
+  summary: Changed the German registry fixture back to its release baseline
+  status: accepted
+  internal: true
+  source_refs:
+  - git:d41a64e9d46be38446186c1ca8718300b843e476
+  paths:
+  - tests/data/registries/de.json
+  - tests/data/registries/index.json
+  sources:
+  - git:d41a64e9d46be38446186c1ca8718300b843e476
+  prs: []
+  issues: []
+  contributors:
+  - '@holgern'
+- kind: added
+  summary: Added foundation registrations for 13 languages with fail-closed abbreviation expansion and common unit support
+  status: accepted
+  source_refs:
+  - git:2f3a72882edf72fe95c99fd8b82ce785ed242047
+  paths:
+  - abbr2words/language_data/bundles.py
+  - abbr2words/language_data/model.py
+  - abbr2words/language_registry.py
+  - abbr2words/languages/bg.py
+  - abbr2words/languages/el.py
+  - abbr2words/languages/et.py
+  - abbr2words/languages/eu.py
+  - abbr2words/languages/ka.py
+  - abbr2words/languages/ku.py
+  - abbr2words/languages/lb.py
+  - abbr2words/languages/ml.py
+  - abbr2words/languages/mr.py
+  - abbr2words/languages/ne.py
+  - abbr2words/languages/sq.py
+  - abbr2words/languages/sw.py
+  - abbr2words/languages/ur.py
+  - abbr2words/units.py
+  - docs/api.md
+  - docs/language-coverage.md
+  - scripts/generate_language_coverage.py
+  - tests/data/registries/bg.json
+  - tests/data/registries/el.json
+  - tests/data/registries/et.json
+  - tests/data/registries/eu.json
+  - tests/data/registries/index.json
+  - tests/data/registries/ka.json
+  - tests/data/registries/ku.json
+  - tests/data/registries/lb.json
+  - tests/data/registries/ml.json
+  - tests/data/registries/mr.json
+  - tests/data/registries/ne.json
+  - tests/data/registries/sq.json
+  - tests/data/registries/sw.json
+  - tests/data/registries/ur.json
+  - tests/test_api.py
+  - tests/test_language_registry.py
+  - tests/test_num2words_language_parity.py
+  - tests/test_registry_parity.py
+  - tests/test_units.py
+  sources:
+  - git:2f3a72882edf72fe95c99fd8b82ce785ed242047
+  prs: []
+  issues: []
+  contributors:
+  - '@holgern'
