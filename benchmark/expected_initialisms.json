@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "word": "ID",
+      "mode": "dotted_only",
+      "expected_output": "I D",
+      "rationale": "The reviewed English I.D. registry entry lists ID as a case-sensitive alias and expands it as separately spoken letters."
+    },
+    {
+      "word": "ID",
+      "mode": "conservative_undotted",
+      "expected_output": "I D",
+      "rationale": "The reviewed English I.D. registry entry outranks conservative generic fallback and expands ID as separately spoken letters."
+    },
+    {
+      "word": "ID",
+      "mode": "spell_undotted",
+      "expected_output": "I D",
+      "rationale": "The reviewed English I.D. registry entry outranks broad generic fallback and expands ID as separately spoken letters."
+    },
+    {
+      "word": "IDs",
+      "mode": "dotted_only",
+      "expected_output": "I Ds",
+      "rationale": "The English registry contains a reviewed case-sensitive plural entry for IDs."
+    },
+    {
+      "word": "IDs",
+      "mode": "conservative_undotted",
+      "expected_output": "I Ds",
+      "rationale": "The reviewed plural registry entry takes precedence over conservative generic fallback."
+    },
+    {
+      "word": "IDs",
+      "mode": "spell_undotted",
+      "expected_output": "I Ds",
+      "rationale": "The reviewed plural registry entry takes precedence over broad generic fallback."
+    },
+    {
+      "word": "IDS",
+      "mode": "dotted_only",
+      "expected_output": "IDS",
+      "rationale": "The exact uppercase Lexhint display form does not match the case-sensitive IDs registration and is outside dotted-only fallback."
+    },
+    {
+      "word": "IDS",
+      "mode": "conservative_undotted",
+      "expected_output": "IDS",
+      "rationale": "The exact uppercase Lexhint display form does not match the case-sensitive IDs registration and conservative policy preserves vowel-bearing unknowns."
+    },
+    {
+      "word": "IDS",
+      "mode": "spell_undotted",
+      "expected_output": "I D S",
+      "rationale": "The broad policy spells this uppercase source form; it is not conflated with the case-sensitive IDs registry entry."
+    },
+    {
+      "word": "I.D.",
+      "mode": "dotted_only",
+      "expected_output": "I D.",
+      "rationale": "The reviewed English I.D. entry expands the abbreviation and preserves its final sentence period."
+    },
+    {
+      "word": "I.D.",
+      "mode": "conservative_undotted",
+      "expected_output": "I D.",
+      "rationale": "The reviewed English I.D. entry is independent of the conservative undotted fallback policy."
+    },
+    {
+      "word": "I.D.",
+      "mode": "spell_undotted",
+      "expected_output": "I D.",
+      "rationale": "The reviewed English I.D. entry is independent of the broad undotted fallback policy."
+    },
+    {
+      "word": "IT",
+      "mode": "dotted_only",
+      "expected_output": "IT",
+      "rationale": "Unknown undotted forms are outside dotted-only fallback; the initialism label is not an output expectation."
+    },
+    {
+      "word": "IT",
+      "mode": "conservative_undotted",
+      "expected_output": "IT",
+      "rationale": "Conservative policy preserves unknown two-letter forms."
+    },
+    {
+      "word": "IT",
+      "mode": "spell_undotted",
+      "expected_output": "I T",
+      "rationale": "Broad policy spells bounded unknown uppercase letter runs without claiming that the Lexhint tag proves pronunciation."
+    },
+    {
+      "word": "it",
+      "mode": "dotted_only",
+      "expected_output": "it",
+      "rationale": "Generic initialism fallback is case-sensitive and does not rewrite lowercase prose."
+    },
+    {
+      "word": "it",
+      "mode": "conservative_undotted",
+      "expected_output": "it",
+      "rationale": "Generic initialism fallback is case-sensitive and does not rewrite lowercase prose."
+    },
+    {
+      "word": "it",
+      "mode": "spell_undotted",
+      "expected_output": "it",
+      "rationale": "Broad generic fallback is limited to uppercase source forms."
+    },
+    {
+      "word": "CIA",
+      "mode": "dotted_only",
+      "expected_output": "C I A",
+      "rationale": "The reviewed English CIA registry entry expands to separately spoken letters."
+    },
+    {
+      "word": "CIA",
+      "mode": "dotted_only",
+      "registered_initialism_mode": "spell",
+      "expected_output": "C I A",
+      "rationale": "The registered spelling opt-in keeps the reviewed CIA entry's letter-by-letter output and exposes registered-spell provenance."
+    }
+  ]
+}
