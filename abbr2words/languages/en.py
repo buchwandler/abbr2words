@@ -1290,7 +1290,17 @@ class EnglishAbbreviationExpander(AbbreviationExpander):
                 abbreviation="I.D.",
                 expansion="I D",
                 case_sensitive=True,
+                aliases=("ID",),
                 description="Identification, spoken as letters",
+            )
+        )
+
+        self.add_abbreviation(
+            AbbreviationEntry(
+                abbreviation="IDs",
+                expansion="I Ds",
+                case_sensitive=True,
+                description="Plural of identification, spoken as letters",
             )
         )
 

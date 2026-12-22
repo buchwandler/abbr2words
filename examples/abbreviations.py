@@ -17,6 +17,7 @@ St. Patrick's Cathedral is located on 5th Ave. in New York, N.Y..
 The meeting is scheduled for Mon., Jan. 15th at the company headquarters.
 Please arrive by 9:30 a.m. and bring your I.D. card.
 
+The ID and IDs' records use the ID's title and IDs’ labels.
 Our office is at 123 Main St., Apt. 4B, Washington, D.C., U.S.A..
 For questions, contact us via email at info@example.com or call us ASAP.
 

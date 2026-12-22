@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from abbr2words import abbr2words, get_expander
+from abbr2words import abbr2words, abbr2words_with_replacements, get_expander
 
 
 @pytest.mark.parametrize(
@@ -94,3 +94,48 @@ def test_compass_context_is_positive_and_biological_names_are_protected(
 )
 def test_geographic_abbreviations_are_conservative(source: str, expected: str) -> None:
     assert abbr2words(source, lang="en") == expected
+
+
+@pytest.mark.parametrize("locale", ["en", "en-us", "en-gb"])
+@pytest.mark.parametrize("mode", ["dotted_only", "spell_undotted", "conservative_undotted"])
+def test_english_id_forms_expand_in_all_modes(locale: str, mode: str) -> None:
+    source = "ID, IDs, ID's, ID’s, IDs', IDs’."
+    expected = "I D, I Ds, I D's, I D’s, I Ds', I Ds’."
+
+    assert abbr2words(source, lang=locale, initialism_mode=mode) == expected
+
+
+def test_english_id_replacements_preserve_source_spans_and_provenance() -> None:
+    source = "ID IDs' ID’s."
+    result = abbr2words_with_replacements(source, lang="en-us")
+
+    assert result.text == "I D I Ds' I D’s."
+    assert [
+        (item.start, item.end, source[item.start : item.end], item.text, item.source)
+        for item in result.replacements
+    ] == [
+        (0, 2, "ID", "I D", "abbr:I.D."),
+        (3, 6, "IDs", "I Ds", "abbr:IDs"),
+        (8, 10, "ID", "I D", "abbr:I.D."),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected"),
+    [
+        ("dotted_only", "I D; id; ID123; wordID; IDword; ART NASA WORLD."),
+        ("spell_undotted", "I D; id; ID123; wordID; IDword; A R T N A S A W O R L D."),
+        ("conservative_undotted", "I D; id; ID123; wordID; IDword; ART NASA WORLD."),
+    ],
+)
+def test_english_id_boundaries_and_other_initialism_modes(mode: str, expected: str) -> None:
+    source = "I.D.; id; ID123; wordID; IDword; ART NASA WORLD."
+    assert abbr2words(source, lang="en", initialism_mode=mode) == expected
+
+
+@pytest.mark.parametrize("mode", ["dotted_only", "spell_undotted", "conservative_undotted"])
+def test_english_id_respects_protected_spans(mode: str) -> None:
+    source = "ID and ID"
+    assert abbr2words(source, lang="en", initialism_mode=mode, protected_spans=[(0, 2)]) == (
+        "ID and I D"
+    )

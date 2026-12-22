@@ -242,6 +242,8 @@ undotted fallbacks report `abbr:initialism`, `abbr:initialism-conservative`, and
 needs candidate reasons, decisions, source offsets, or registered entry ids
 without inferring policy from generated text.
 
+English `ID` is a case-sensitive alias of `I.D.` and expands to `I D`; `IDs` expands to `I Ds`. Possessive forms such as `ID's` and `ID’s` retain their apostrophe style after expansion.
+
 For benchmark review workflows, the repository also ships a maintenance helper
 that groups unresolved candidate tokens from fresh failure reports without
 changing runtime behavior:

@@ -101,3 +101,8 @@ def test_celsius_and_circa_are_distinct() -> None:
 )
 def test_english_st_compatibility_matrix(source: str, expected: str) -> None:
     assert abbr2words(source, lang="en") == expected
+
+
+def test_supplied_english_text_regresses_id_forms() -> None:
+    output = abbr2words(ENGLISH_TEXT, lang="en-us")
+    assert "The I D and I Ds' records use the I D's title and I Ds’ labels." in output
