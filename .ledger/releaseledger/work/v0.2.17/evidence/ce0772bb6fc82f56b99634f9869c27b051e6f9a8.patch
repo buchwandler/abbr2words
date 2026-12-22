@@ -1,0 +1,1023 @@
+ benchmark/README.md                        |  72 ++++
+ benchmark/expected_initialisms.json        | 126 +++++++
+ benchmark/initialisms.py                   | 532 +++++++++++++++++++++++++++++
+ pyproject.toml                             |   3 +
+ tests/test_lexhint_initialism_benchmark.py | 248 ++++++++++++++
+ 5 files changed, 981 insertions(+)
+
+diff --git a/benchmark/README.md b/benchmark/README.md
+new file mode 100644
+index 0000000..6621d48
+--- /dev/null
++++ b/benchmark/README.md
+@@ -0,0 +1,72 @@
++# English Lexhint initialism benchmark
++
++This standalone development tool inventories English dictionary senses carrying Lexhint's exact `initialism` tag and evaluates their source forms with abbr2words. It does not change runtime normalization, initialism policies, or abbreviation registries. A Lexhint label is lexical evidence, not proof of a pronunciation defect.
++
++## Setup and invocation
++
++Lexhint is an optional benchmark dependency and is not added to abbr2words runtime requirements:
++
++```bash
++python -m pip install -e ".[benchmark]"
++```
++
++Install a local English dictionary artifact explicitly. Pin its published version and source edition for reproducibility:
++
++```bash
++lexhint dataset download en \
++  --variant dictionary \
++  --source-variant native \
++  --version 2026.09.09
++```
++
++Run the benchmark against that already-installed artifact:
++
++```bash
++python benchmark/initialisms.py \
++  --dataset-version 2026.09.09 \
++  --source-variant native \
++  --output /tmp/abbr2words-english-initialisms.json
++```
++
++Replace the example version with the exact installed version selected by `lexhint dataset list --language en --variant dictionary`. `--source-variant` is `native` or `english`. The report is written to stdout when `--output -` is used. Full reports contain dictionary-derived text and should not be committed by default.
++
++The benchmark opens the local artifact read-only. It does not contact the network or install data. If Lexhint or the requested artifact is missing, it exits nonzero and prints an install command. Dataset installation is a separate, explicit operator action.
++
++## Inventory and report
++
++The inventory includes every dictionary sense tagged exactly `initialism`, including senses with no IPA. It preserves the exact display spelling and case, entry forms and pronunciations, sense tags and metadata, source IDs, dataset metadata and provenance. Exact duplicate rows are deduplicated; different display cases and distinct sense evidence remain separate.
++
++Non-initialism senses tagged `abbreviation` are reported separately when they share an exact headword with an initialism-tagged sense. The report also includes deterministic source-entry, candidate-entry, candidate-sense, related-sense, ambiguity and unsupported-shape totals. Forms outside the generic ASCII uppercase/dotted fallback shapes remain visible in `unsupported_forms`; they are not silently discarded and may still have a registered runtime rule.
++
++Coverage is limited to the selected dataset version, capabilities and retained source labels. Tag-only enumeration does not cover every abbreviation sense or every spoken initialism. The report records Lexhint and dataset identity, schema, capabilities, source metadata, abbr2words version, and Git revision/worktree state when available.
++
++## Policy evaluation and classifications
++
++Each exact candidate source form is evaluated with the public abbr2words APIs in `dotted_only`, `conservative_undotted`, and `spell_undotted` modes. The default registered-entry policy (`registered_initialism_mode="expand"`) is reported separately from the registered spelling opt-in (`registered_initialism_mode="spell"`). Actual output, diagnostic decisions, replacement spans and rule provenance are retained.
++
++`benchmark/expected_initialisms.json` contains a small reviewed set of exact source/mode expectations with rationale. A matching expectation is `expected`; a mismatch is `failure`. Other outcomes remain visible as:
++
++- `review`: Lexhint has pronunciation evidence but no independently reviewed text expectation exists;
++- `insufficient_evidence`: neither a reviewed text expectation nor pronunciation evidence is available;
++- `unsupported`: the selected policy rejected the source shape.
++
++IPA is not mechanically converted into expected text, and a dictionary label alone never establishes a confirmed pronunciation failure. The benchmark does not validate audible TTS pauses.
++
++## Data and licensing
++
++The Lexhint Python package is Apache-2.0 licensed. Dictionary data is distributed separately and has its own source and redistribution terms. Lexhint documents Wiktionary-derived text as dual-licensed under CC BY-SA 4.0 and GFDL; Wiktextract, Kaikki, FrequencyWords and OpenSubtitles have separate terms. Review upstream terms before redistributing generated reports or derived dictionary text. The benchmark does not vendor the dataset or commit full generated reports.
++
++## Verification
++
++Run from the repository root:
++
++```bash
++python -m pytest tests/test_lexhint_initialism_benchmark.py -q
++python -m pytest tests/test_lexhint_initialism_benchmark.py tests/test_initialisms.py tests/test_initialism_false_positives.py -q
++python -m pytest
++python -m ruff check benchmark tests/test_lexhint_initialism_benchmark.py
++python -m ruff format --check benchmark tests/test_lexhint_initialism_benchmark.py
++python benchmark/initialisms.py --help
++```
++
++Fixture tests require no live Lexhint dataset. For local integration, install Lexhint and an exact dictionary artifact as above, run the documented benchmark command, then inspect the report's provenance, totals, mode outcomes and classifications. Record a missing-artifact or unavailable-dataset result as blocked rather than claiming the integration passed.
+diff --git a/benchmark/expected_initialisms.json b/benchmark/expected_initialisms.json
+new file mode 100644
+index 0000000..3b4af36
+--- /dev/null
++++ b/benchmark/expected_initialisms.json
+@@ -0,0 +1,126 @@
++{
++  "schema_version": 1,
++  "cases": [
++    {
++      "word": "ID",
++      "mode": "dotted_only",
++      "expected_output": "I D",
++      "rationale": "The reviewed English I.D. registry entry lists ID as a case-sensitive alias and expands it as separately spoken letters."
++    },
++    {
++      "word": "ID",
++      "mode": "conservative_undotted",
++      "expected_output": "I D",
++      "rationale": "The reviewed English I.D. registry entry outranks conservative generic fallback and expands ID as separately spoken letters."
++    },
++    {
++      "word": "ID",
++      "mode": "spell_undotted",
++      "expected_output": "I D",
++      "rationale": "The reviewed English I.D. registry entry outranks broad generic fallback and expands ID as separately spoken letters."
++    },
++    {
++      "word": "IDs",
++      "mode": "dotted_only",
++      "expected_output": "I Ds",
++      "rationale": "The English registry contains a reviewed case-sensitive plural entry for IDs."
++    },
++    {
++      "word": "IDs",
++      "mode": "conservative_undotted",
++      "expected_output": "I Ds",
++      "rationale": "The reviewed plural registry entry takes precedence over conservative generic fallback."
++    },
++    {
++      "word": "IDs",
++      "mode": "spell_undotted",
++      "expected_output": "I Ds",
++      "rationale": "The reviewed plural registry entry takes precedence over broad generic fallback."
++    },
++    {
++      "word": "IDS",
++      "mode": "dotted_only",
++      "expected_output": "IDS",
++      "rationale": "The exact uppercase Lexhint display form does not match the case-sensitive IDs registration and is outside dotted-only fallback."
++    },
++    {
++      "word": "IDS",
++      "mode": "conservative_undotted",
++      "expected_output": "IDS",
++      "rationale": "The exact uppercase Lexhint display form does not match the case-sensitive IDs registration and conservative policy preserves vowel-bearing unknowns."
++    },
++    {
++      "word": "IDS",
++      "mode": "spell_undotted",
++      "expected_output": "I D S",
++      "rationale": "The broad policy spells this uppercase source form; it is not conflated with the case-sensitive IDs registry entry."
++    },
++    {
++      "word": "I.D.",
++      "mode": "dotted_only",
++      "expected_output": "I D.",
++      "rationale": "The reviewed English I.D. entry expands the abbreviation and preserves its final sentence period."
++    },
++    {
++      "word": "I.D.",
++      "mode": "conservative_undotted",
++      "expected_output": "I D.",
++      "rationale": "The reviewed English I.D. entry is independent of the conservative undotted fallback policy."
++    },
++    {
++      "word": "I.D.",
++      "mode": "spell_undotted",
++      "expected_output": "I D.",
++      "rationale": "The reviewed English I.D. entry is independent of the broad undotted fallback policy."
++    },
++    {
++      "word": "IT",
++      "mode": "dotted_only",
++      "expected_output": "IT",
++      "rationale": "Unknown undotted forms are outside dotted-only fallback; the initialism label is not an output expectation."
++    },
++    {
++      "word": "IT",
++      "mode": "conservative_undotted",
++      "expected_output": "IT",
++      "rationale": "Conservative policy preserves unknown two-letter forms."
++    },
++    {
++      "word": "IT",
++      "mode": "spell_undotted",
++      "expected_output": "I T",
++      "rationale": "Broad policy spells bounded unknown uppercase letter runs without claiming that the Lexhint tag proves pronunciation."
++    },
++    {
++      "word": "it",
++      "mode": "dotted_only",
++      "expected_output": "it",
++      "rationale": "Generic initialism fallback is case-sensitive and does not rewrite lowercase prose."
++    },
++    {
++      "word": "it",
++      "mode": "conservative_undotted",
++      "expected_output": "it",
++      "rationale": "Generic initialism fallback is case-sensitive and does not rewrite lowercase prose."
++    },
++    {
++      "word": "it",
++      "mode": "spell_undotted",
++      "expected_output": "it",
++      "rationale": "Broad generic fallback is limited to uppercase source forms."
++    },
++    {
++      "word": "CIA",
++      "mode": "dotted_only",
++      "expected_output": "C I A",
++      "rationale": "The reviewed English CIA registry entry expands to separately spoken letters."
++    },
++    {
++      "word": "CIA",
++      "mode": "dotted_only",
++      "registered_initialism_mode": "spell",
++      "expected_output": "C I A",
++      "rationale": "The registered spelling opt-in keeps the reviewed CIA entry's letter-by-letter output and exposes registered-spell provenance."
++    }
++  ]
++}
+diff --git a/benchmark/initialisms.py b/benchmark/initialisms.py
+new file mode 100644
+index 0000000..0c42b97
+--- /dev/null
++++ b/benchmark/initialisms.py
+@@ -0,0 +1,532 @@
++"""Inventory English Lexhint senses tagged as initialisms."""
++
++from __future__ import annotations
++
++import argparse
++import json
++import re
++import subprocess
++import sys
++from collections import Counter, defaultdict
++from collections.abc import Iterable, Mapping
++from dataclasses import asdict, is_dataclass
++from pathlib import Path
++from typing import Any
++
++from abbr2words import abbr2words_with_replacements, iter_initialism_diagnostics
++
++_INITIALISM_TAG = "initialism"
++_ABBREVIATION_TAG = "abbreviation"
++_UNDOTTED_ASCII = re.compile(r"[A-Z]{2,8}\Z")
++_DOTTED_ASCII = re.compile(r"(?:[A-Z]\.){2,8}\Z")
++
++
++def _json_value(value: Any) -> Any:
++    if is_dataclass(value):
++        return _json_value(asdict(value))
++    if isinstance(value, Mapping):
++        return {str(key): _json_value(item) for key, item in value.items()}
++    if isinstance(value, (tuple, list)):
++        return [_json_value(item) for item in value]
++    if isinstance(value, (set, frozenset)):
++        return sorted(_json_value(item) for item in value)
++    if isinstance(value, Path):
++        return str(value)
++    if value is None or isinstance(value, (str, int, float, bool)):
++        return value
++    raise TypeError(f"cannot serialize Lexhint inventory value of type {type(value).__name__}")
++
++
++def _canonical(value: Any) -> str:
++    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
++
++
++def _form_features(word: str) -> tuple[str, ...]:
++    features: list[str] = []
++    if "." in word:
++        features.append("dotted")
++    if not word.isascii():
++        features.append("non_ascii")
++    if any(character.isupper() for character in word) and any(
++        character.islower() for character in word
++    ):
++        features.append("mixed_case")
++    if any(character.isdigit() for character in word):
++        features.append("contains_digits")
++    if any(not character.isalnum() and character != "." for character in word):
++        features.append("contains_separator")
++    if not (_UNDOTTED_ASCII.fullmatch(word) or _DOTTED_ASCII.fullmatch(word)):
++        features.append("unsupported_generic_shape")
++    return tuple(features)
++
++
++def _candidate_key(candidate: Mapping[str, Any]) -> str:
++    return _canonical(candidate)
++
++
++def _candidate_sort_key(candidate: Mapping[str, Any]) -> tuple[Any, ...]:
++    word = str(candidate["word"])
++    entry = candidate["entry"]
++    sense = candidate["sense"]
++    return (
++        word.casefold(),
++        word,
++        str(candidate["pos"]),
++        str(entry.get("etymology_number") or ""),
++        int(candidate["sense_index"]),
++        str(sense.get("sense_id") or ""),
++        _candidate_key(candidate),
++    )
++
++
++def build_inventory(
++    entries: Iterable[Any], *, dataset_provenance: Mapping[str, Any]
++) -> dict[str, Any]:
++    """Build a deterministic report from Lexhint dictionary entry objects.
++
++    This function consumes an already-open local Lexhint iterator. It does not
++    open or download datasets, which keeps fixture tests independent of Lexhint
++    and prevents accidental network access.
++    """
++    source_entry_count = 0
++    tag_totals: Counter[str] = Counter()
++    candidates_by_key: dict[str, dict[str, Any]] = {}
++    related_by_key: dict[str, dict[str, Any]] = {}
++    candidate_entry_keys: set[str] = set()
++    initialism_words: set[str] = set()
++
++    for entry in entries:
++        source_entry_count += 1
++        selected_senses: list[tuple[int, bool]] = []
++        for sense_index, sense in enumerate(entry.senses):
++            tags = tuple(str(tag) for tag in sense.tags)
++            tag_totals.update(set(tags))
++            is_initialism = _INITIALISM_TAG in tags
++            is_abbreviation_only = _ABBREVIATION_TAG in tags and not is_initialism
++            if is_initialism or is_abbreviation_only:
++                selected_senses.append((sense_index, is_initialism))
++        if not selected_senses:
++            continue
++
++        entry_data = _json_value(entry)
++        senses = entry_data.pop("senses")
++        entry_signature = _canonical(entry_data)
++        word = str(entry_data["word"])
++        features = list(_form_features(word))
++        for sense_index, is_initialism in selected_senses:
++            sense = senses[sense_index]
++            record = {
++                "word": word,
++                "pos": str(entry_data["pos"]),
++                "entry": entry_data,
++                "sense_index": sense_index,
++                "sense": sense,
++                "features": features,
++            }
++            key = _candidate_key(record)
++            if is_initialism:
++                candidates_by_key.setdefault(key, record)
++                candidate_entry_keys.add(entry_signature)
++                initialism_words.add(word)
++            else:
++                related_by_key.setdefault(key, record)
++
++    related_abbreviation_senses = [
++        candidate for candidate in related_by_key.values() if candidate["word"] in initialism_words
++    ]
++    related_abbreviation_senses.sort(key=_candidate_sort_key)
++
++    candidates = sorted(candidates_by_key.values(), key=_candidate_sort_key)
++    by_word: dict[str, dict[str, int | set[str]]] = defaultdict(
++        lambda: {"candidate_sense_count": 0, "related_abbreviation_sense_count": 0, "pos": set()}
++    )
++    for candidate in candidates:
++        stats = by_word[candidate["word"]]
++        stats["candidate_sense_count"] = int(stats["candidate_sense_count"]) + 1
++        pos_values = stats["pos"]
++        assert isinstance(pos_values, set)
++        pos_values.add(candidate["pos"])
++    for candidate in related_abbreviation_senses:
++        stats = by_word[candidate["word"]]
++        stats["related_abbreviation_sense_count"] = (
++            int(stats["related_abbreviation_sense_count"]) + 1
++        )
++        pos_values = stats["pos"]
++        assert isinstance(pos_values, set)
++        pos_values.add(candidate["pos"])
++
++    ambiguous_entries = []
++    for word, stats in sorted(by_word.items(), key=lambda item: (item[0].casefold(), item[0])):
++        sense_count = int(stats["candidate_sense_count"])
++        related_count = int(stats["related_abbreviation_sense_count"])
++        if sense_count + related_count < 2:
++            continue
++        pos_values = stats["pos"]
++        assert isinstance(pos_values, set)
++        ambiguous_entries.append(
++            {
++                "word": word,
++                "candidate_sense_count": sense_count,
++                "related_abbreviation_sense_count": related_count,
++                "parts_of_speech": sorted(pos_values),
++            }
++        )
++
++    unsupported_by_word: dict[str, list[str]] = {}
++    for candidate in candidates:
++        features = candidate["features"]
++        if "unsupported_generic_shape" in features:
++            unsupported_by_word.setdefault(candidate["word"], features)
++    unsupported_forms = [
++        {"word": word, "features": features}
++        for word, features in sorted(
++            unsupported_by_word.items(), key=lambda item: (item[0].casefold(), item[0])
++        )
++    ]
++
++    return {
++        "dataset": _json_value(dataset_provenance),
++        "coverage": {
++            "selection": "English dictionary senses tagged exactly 'initialism'.",
++            "related_senses": (
++                "Non-initialism senses tagged 'abbreviation' are listed separately only for "
++                "headwords that also have an initialism-tagged sense."
++            ),
++            "limits": [
++                "Coverage is limited to the selected local dataset, its capabilities, and its retained source labels.",
++                "Lexhint tags and pronunciations are lexical evidence, not confirmed spoken output.",
++                "Tag-only enumeration does not cover every abbreviation sense or every spoken initialism.",
++            ],
++        },
++        "summary": {
++            "source_entry_count": source_entry_count,
++            "candidate_entry_count": len(candidate_entry_keys),
++            "candidate_sense_count": len(candidates),
++            "related_abbreviation_sense_count": len(related_abbreviation_senses),
++            "ambiguous_entry_count": len(ambiguous_entries),
++            "unsupported_form_count": len(unsupported_forms),
++            "tagged_sense_totals": dict(sorted(tag_totals.items())),
++        },
++        "candidates": candidates,
++        "related_abbreviation_senses": related_abbreviation_senses,
++        "ambiguous_entries": ambiguous_entries,
++        "unsupported_forms": unsupported_forms,
++    }
++
++
++_INITIALISM_MODES = ("dotted_only", "conservative_undotted", "spell_undotted")
++_FALLBACK_RULES = {
++    "abbr:initialism",
++    "abbr:initialism-conservative",
++    "abbr:initialism-undotted",
++}
++
++
++def _run_policy(word: str, mode: str, registered_mode: str) -> dict[str, Any]:
++    result = abbr2words_with_replacements(
++        word,
++        lang="en",
++        initialism_mode=mode,
++        registered_initialism_mode=registered_mode,
++    )
++    diagnostics = tuple(
++        iter_initialism_diagnostics(
++            word,
++            language="en",
++            initialism_mode=mode,
++            registered_initialism_mode=registered_mode,
++        )
++    )
++    replacements = [
++        {
++            "start": item.start,
++            "end": item.end,
++            "matched_text": item.matched_text,
++            "text": item.text,
++            "source": item.source,
++            "entry_id": item.entry_id,
++            "kind": getattr(item.kind, "value", item.kind),
++        }
++        for item in result.replacements
++    ]
++    diagnostic_rows = [
++        {
++            "start": item.start,
++            "end": item.end,
++            "source_text": item.source_text,
++            "candidate_kind": item.candidate_kind,
++            "decision": item.decision,
++            "reason": item.reason,
++            "registered_entry_id": item.registered_entry_id,
++        }
++        for item in diagnostics
++    ]
++    if diagnostics:
++        decision = diagnostics[0].decision
++        reason = diagnostics[0].reason
++    elif replacements:
++        decision = "accepted"
++        reason = (
++            "registered-replacement"
++            if any(item["source"] not in _FALLBACK_RULES for item in replacements)
++            else "replacement"
++        )
++    else:
++        decision = "preserved"
++        reason = "no-replacement"
++
++    return {
++        "mode": mode,
++        "registered_initialism_mode": registered_mode,
++        "output": result.text,
++        "decision": decision,
++        "reason": reason,
++        "diagnostics": diagnostic_rows,
++        "replacements": replacements,
++    }
++
++
++def _expected_case_index(
++    expected_cases: Iterable[Mapping[str, Any]],
++) -> dict[tuple[str, str, str], dict[str, Any]]:
++    index: dict[tuple[str, str, str], dict[str, Any]] = {}
++    for case in expected_cases:
++        word = str(case["word"])
++        mode = str(case["mode"])
++        registered_mode = str(case.get("registered_initialism_mode", "expand"))
++        if mode not in _INITIALISM_MODES:
++            raise ValueError(f"unsupported initialism mode in expected case: {mode}")
++        if registered_mode not in {"expand", "spell"}:
++            raise ValueError(f"unsupported registered mode in expected case: {registered_mode}")
++        key = (word, mode, registered_mode)
++        if key in index:
++            raise ValueError(f"duplicate expected case for {word!r} in {mode}/{registered_mode}")
++        index[key] = dict(case)
++    return index
++
++
++def _classify_evaluation(
++    candidate: Mapping[str, Any],
++    evaluation: dict[str, Any],
++    expected: Mapping[str, Any] | None,
++) -> dict[str, Any]:
++    if expected is not None:
++        expected_output = str(expected["expected_output"])
++        evaluation["classification"] = (
++            "expected" if evaluation["output"] == expected_output else "failure"
++        )
++        evaluation["expected_output"] = expected_output
++        evaluation["evidence"] = str(expected["rationale"])
++        return evaluation
++
++    unsupported_reason = any(
++        row["decision"] == "rejected"
++        and row["reason"] in {"unsupported-shape", "structured-candidate"}
++        for row in evaluation["diagnostics"]
++    )
++    entry_pronunciations = candidate["entry"].get("pronunciations", ())
++    sense_pronunciations = candidate["sense"].get("pronunciations", ())
++    if unsupported_reason:
++        classification = "unsupported"
++        evidence = (
++            "The selected policy rejected this source form as an unsupported candidate shape."
++        )
++    elif entry_pronunciations or sense_pronunciations:
++        classification = "review"
++        evidence = (
++            "Lexhint has pronunciation evidence, but no independently reviewed text expectation "
++            "is available; IPA was not converted into expected output."
++        )
++    else:
++        classification = "insufficient_evidence"
++        evidence = "No reviewed text expectation or pronunciation evidence is available."
++    evaluation["classification"] = classification
++    evaluation["evidence"] = evidence
++    return evaluation
++
++
++def evaluate_inventory(
++    inventory: Mapping[str, Any], *, expected_cases: Iterable[Mapping[str, Any]] = ()
++) -> dict[str, Any]:
++    """Evaluate each inventoried sense under documented English initialism policies."""
++    expected_by_key = _expected_case_index(expected_cases)
++    result = dict(inventory)
++    evaluated_candidates: list[dict[str, Any]] = []
++    cache: dict[tuple[str, str, str], dict[str, Any]] = {}
++    counts: dict[str, dict[str, Counter[str]]] = {
++        "default": {mode: Counter() for mode in _INITIALISM_MODES},
++        "registered_spelling_opt_in": {mode: Counter() for mode in _INITIALISM_MODES},
++    }
++
++    for candidate in inventory["candidates"]:
++        evaluated = dict(candidate)
++        word = str(candidate["word"])
++        for channel, registered_mode in (
++            ("default", "expand"),
++            ("registered_spelling_opt_in", "spell"),
++        ):
++            evaluations = []
++            for mode in _INITIALISM_MODES:
++                key = (word, mode, registered_mode)
++                if key not in cache:
++                    cache[key] = _run_policy(word, mode, registered_mode)
++                evaluation = dict(cache[key])
++                expected = expected_by_key.get(key)
++                evaluation = _classify_evaluation(candidate, evaluation, expected)
++                counts[channel][mode][evaluation["classification"]] += 1
++                evaluations.append(evaluation)
++            evaluated[channel] = evaluations
++        evaluated_candidates.append(evaluated)
++
++    result["candidates"] = evaluated_candidates
++    result["benchmark_settings"] = {
++        "language": "en",
++        "initialism_modes": list(_INITIALISM_MODES),
++        "registered_spelling_opt_in": "registered_initialism_mode='spell'",
++        "expected_case_count": len(expected_by_key),
++    }
++    result["evaluation_summary"] = {
++        channel: {
++            mode: dict(sorted(mode_counts.items()))
++            for mode, mode_counts in mode_counts_by_name.items()
++        }
++        for channel, mode_counts_by_name in counts.items()
++    }
++    return result
++
++
++class BenchmarkError(RuntimeError):
++    """An actionable local benchmark setup or input error."""
++
++
++def _open_local_lexicon(dataset_version: str, source_variant: str) -> tuple[Any, Any]:
++    try:
++        import lexhint
++    except ImportError as exc:
++        raise BenchmarkError(
++            "Lexhint is required for a dataset run. Install it with "
++            "`python -m pip install '.[benchmark]'`; install a dataset separately."
++        ) from exc
++
++    try:
++        lexicon = lexhint.Lexicon(
++            "en",
++            variant="dictionary",
++            source_variant=source_variant,
++            dataset_version=dataset_version,
++        )
++    except (OSError, RuntimeError, ValueError) as exc:
++        install_command = (
++            "lexhint dataset download en --variant dictionary "
++            f"--source-variant {source_variant} --version {dataset_version}"
++        )
++        raise BenchmarkError(
++            f"No usable local Lexhint English dictionary dataset for source "
++            f"{source_variant!r}, version {dataset_version!r}. Install it explicitly with "
++            f"`{install_command}`. The benchmark never downloads datasets automatically."
++        ) from exc
++
++    if "dictionary" not in lexicon.capabilities:
++        raise BenchmarkError("The selected local Lexhint artifact has no dictionary capability.")
++    return lexhint, lexicon
++
++
++def _tool_provenance() -> dict[str, Any]:
++    import abbr2words
++
++    project_root = Path(__file__).resolve().parents[1]
++    revision = None
++    worktree_dirty = None
++    try:
++        revision_result = subprocess.run(
++            ["git", "rev-parse", "--short=12", "HEAD"],
++            cwd=project_root,
++            capture_output=True,
++            check=False,
++            text=True,
++        )
++        if revision_result.returncode == 0:
++            revision = revision_result.stdout.strip() or None
++            status_result = subprocess.run(
++                ["git", "status", "--porcelain"],
++                cwd=project_root,
++                capture_output=True,
++                check=False,
++                text=True,
++            )
++            if status_result.returncode == 0:
++                worktree_dirty = bool(status_result.stdout.strip())
++    except OSError:
++        pass
++
++    return {
++        "abbr2words_version": abbr2words.__version__,
++        "git_revision": revision,
++        "git_worktree_dirty": worktree_dirty,
++    }
++
++
++def _load_expected_cases(path: Path) -> list[Mapping[str, Any]]:
++    payload = json.loads(path.read_text(encoding="utf-8"))
++    if not isinstance(payload, dict) or not isinstance(payload.get("cases"), list):
++        raise BenchmarkError(f"Expected-case file has no cases array: {path}")
++    if payload.get("schema_version") != 1:
++        raise BenchmarkError(f"Unsupported expected-case schema in {path}")
++    return payload["cases"]
++
++
++def main(argv: list[str] | None = None) -> int:
++    parser = argparse.ArgumentParser(
++        description="Inventory a locally installed English Lexhint dictionary and evaluate abbr2words policies."
++    )
++    parser.add_argument(
++        "--dataset-version",
++        required=True,
++        help="exact version of an already-installed English dictionary dataset",
++    )
++    parser.add_argument(
++        "--source-variant",
++        choices=("native", "english"),
++        default="native",
++        help="Lexhint Wiktionary source edition (default: native)",
++    )
++    parser.add_argument(
++        "--output",
++        default="-",
++        help="JSON report path, or '-' for stdout (default: '-')",
++    )
++    args = parser.parse_args(argv)
++
++    try:
++        lexhint, lexicon = _open_local_lexicon(args.dataset_version, args.source_variant)
++        dataset_provenance = {
++            "language": "en",
++            "variant": "dictionary",
++            "source_variant": args.source_variant,
++            "dataset_version": args.dataset_version,
++            "lexhint_package_version": getattr(lexhint, "__version__", None),
++            "schema_version": lexicon.schema_version,
++            "capabilities": list(lexicon.capabilities),
++            "coverage": lexicon.metadata.get("coverage"),
++            "artifact_path": str(lexicon.path),
++            "metadata": dict(sorted(lexicon.metadata.items())),
++        }
++        expected_path = Path(__file__).with_name("expected_initialisms.json")
++        report = evaluate_inventory(
++            build_inventory(lexicon.iter_entries(), dataset_provenance=dataset_provenance),
++            expected_cases=_load_expected_cases(expected_path),
++        )
++        report["benchmark_settings"].update(_tool_provenance())
++        output = json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n"
++        if args.output == "-":
++            sys.stdout.write(output)
++        else:
++            Path(args.output).write_text(output, encoding="utf-8")
++    except (BenchmarkError, OSError, json.JSONDecodeError) as exc:
++        print(f"error: {exc}", file=sys.stderr)
++        return 2
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/pyproject.toml b/pyproject.toml
+index e00b818..91d79ec 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -31,6 +31,9 @@ dependencies = []
+ examples = [
+   "num2words>=0.5.14,<0.6",
+ ]
++benchmark = [
++  "lexhint>=0.4.8",
++]
+ dev = [
+   "build>=1",
+   "mypy>=1.11",
+diff --git a/tests/test_lexhint_initialism_benchmark.py b/tests/test_lexhint_initialism_benchmark.py
+new file mode 100644
+index 0000000..cba19dc
+--- /dev/null
++++ b/tests/test_lexhint_initialism_benchmark.py
+@@ -0,0 +1,248 @@
++from __future__ import annotations
++
++import json
++import sys
++from dataclasses import dataclass
++from pathlib import Path
++
++import pytest
++
++from benchmark.initialisms import build_inventory, evaluate_inventory, main
++
++
++@dataclass(frozen=True)
++class SenseFixture:
++    glosses: tuple[str, ...] = ()
++    topics: tuple[str, ...] = ()
++    tags: tuple[str, ...] = ()
++    examples: tuple[str, ...] = ()
++    synonyms: tuple[str, ...] = ()
++    antonyms: tuple[str, ...] = ()
++    sense_id: str | None = None
++    source_ids: tuple[str, ...] = ()
++
++
++@dataclass(frozen=True)
++class EntryFixture:
++    word: str
++    pos: str
++    senses: tuple[SenseFixture, ...]
++    forms: tuple[str, ...] = ()
++    pronunciations: tuple[str, ...] = ()
++    etymology: str | None = None
++    etymology_number: str | None = None
++
++
++def _entry(word: str, *senses: SenseFixture, pronunciations: tuple[str, ...] = ()) -> EntryFixture:
++    return EntryFixture(word, "noun", tuple(senses), pronunciations=pronunciations)
++
++
++def test_inventory_keeps_every_initialism_sense_without_pronunciation() -> None:
++    entry = _entry(
++        "ID",
++        SenseFixture(
++            glosses=("identification",),
++            tags=("abbreviation", "initialism"),
++            sense_id="en:1",
++            source_ids=("source:1",),
++        ),
++        SenseFixture(glosses=("internet domain",), tags=("abbreviation",), sense_id="en:2"),
++        SenseFixture(glosses=("verb form",), tags=("verb",), sense_id="en:3"),
++    )
++    it_entry = _entry("IT", SenseFixture(glosses=("information technology",), tags=("initialism",)))
++
++    report = build_inventory([entry, it_entry], dataset_provenance={"version": "fixture-1"})
++
++    assert report["summary"] == {
++        "source_entry_count": 2,
++        "candidate_entry_count": 2,
++        "candidate_sense_count": 2,
++        "related_abbreviation_sense_count": 1,
++        "ambiguous_entry_count": 1,
++        "unsupported_form_count": 0,
++        "tagged_sense_totals": {"abbreviation": 2, "initialism": 2, "verb": 1},
++    }
++    by_word = {candidate["word"]: candidate for candidate in report["candidates"]}
++    assert by_word["ID"]["sense"]["glosses"] == ["identification"]
++    assert by_word["ID"]["sense"]["source_ids"] == ["source:1"]
++    assert by_word["IT"]["entry"]["pronunciations"] == []
++    assert report["related_abbreviation_senses"][0]["sense"]["glosses"] == ["internet domain"]
++    assert report["dataset"] == {"version": "fixture-1"}
++    assert (
++        report["coverage"]["selection"] == "English dictionary senses tagged exactly 'initialism'."
++    )
++
++
++def test_inventory_preserves_display_case_and_marks_unsupported_shapes() -> None:
++    entries = [
++        _entry("I.D.", SenseFixture(tags=("initialism",))),
++        _entry("Id", SenseFixture(tags=("initialism",))),
++        _entry("ÉT", SenseFixture(tags=("initialism",))),
++        _entry("ID-2", SenseFixture(tags=("initialism",))),
++    ]
++
++    report = build_inventory(entries, dataset_provenance={})
++
++    assert [candidate["word"] for candidate in report["candidates"]] == ["I.D.", "Id", "ID-2", "ÉT"]
++    unsupported = {item["word"]: item["features"] for item in report["unsupported_forms"]}
++    assert set(unsupported) == {"ID-2", "Id", "ÉT"}
++    assert "dotted" in report["candidates"][0]["features"]
++    assert "mixed_case" in unsupported["Id"]
++    assert "non_ascii" in unsupported["ÉT"]
++
++
++def test_inventory_deduplicates_exact_rows_but_preserves_distinct_evidence() -> None:
++    repeated = _entry("IT", SenseFixture(glosses=("information technology",), tags=("initialism",)))
++    other_case = _entry("It", SenseFixture(glosses=("pronoun",), tags=("initialism",)))
++
++    first = build_inventory([repeated, other_case, repeated], dataset_provenance={"version": "1"})
++    second = build_inventory([repeated, repeated, other_case], dataset_provenance={"version": "1"})
++
++    assert first == second
++    assert first["summary"]["source_entry_count"] == 3
++    assert first["summary"]["candidate_entry_count"] == 2
++    assert first["summary"]["candidate_sense_count"] == 2
++    assert {candidate["word"] for candidate in first["candidates"]} == {"IT", "It"}
++
++
++def test_inventory_reports_empty_dataset_without_inventing_candidates() -> None:
++    report = build_inventory([], dataset_provenance={"available": False})
++
++    assert report["candidates"] == []
++    assert report["related_abbreviation_senses"] == []
++    assert report["unsupported_forms"] == []
++    assert report["summary"]["candidate_sense_count"] == 0
++    assert report["dataset"] == {"available": False}
++
++
++def _reviewed_cases() -> list[dict[str, object]]:
++    path = Path(__file__).parents[1] / "benchmark" / "expected_initialisms.json"
++    return json.loads(path.read_text(encoding="utf-8"))["cases"]
++
++
++def test_policy_evaluation_keeps_registered_spelling_opt_in_separate() -> None:
++    inventory = build_inventory(
++        [
++            _entry("ID", SenseFixture(glosses=("identification",), tags=("initialism",))),
++            _entry("CIA", SenseFixture(glosses=("agency",), tags=("initialism",))),
++        ],
++        dataset_provenance={"version": "fixture-1"},
++    )
++
++    report = evaluate_inventory(inventory, expected_cases=_reviewed_cases())
++    by_word = {candidate["word"]: candidate for candidate in report["candidates"]}
++    id_default = by_word["ID"]["default"]
++    assert [item["output"] for item in id_default] == ["I D", "I D", "I D"]
++    assert all(item["classification"] == "expected" for item in id_default)
++    assert id_default[0]["replacements"][0] == {
++        "start": 0,
++        "end": 2,
++        "matched_text": "ID",
++        "text": "I D",
++        "source": "abbr:I.D.",
++        "entry_id": "abbr:I.D.",
++        "kind": "abbreviation",
++    }
++
++    cia_default = by_word["CIA"]["default"][0]
++    cia_spelling = by_word["CIA"]["registered_spelling_opt_in"][0]
++    assert cia_default["classification"] == "expected"
++    assert cia_spelling["classification"] == "expected"
++    assert cia_default["reason"] == "registered-semantic"
++    assert cia_spelling["reason"] == "registered-spell"
++    assert cia_spelling["registered_initialism_mode"] == "spell"
++    assert report["benchmark_settings"]["expected_case_count"] == len(_reviewed_cases())
++
++
++def test_policy_evaluation_distinguishes_failure_review_and_insufficient_evidence() -> None:
++    inventory = build_inventory(
++        [
++            _entry("ID", SenseFixture(tags=("initialism",))),
++            _entry("XYZ", SenseFixture(tags=("initialism",)), pronunciations=("IPA: xyz",)),
++            _entry("BCR", SenseFixture(tags=("initialism",))),
++        ],
++        dataset_provenance={},
++    )
++    wrong_expectation = [
++        {
++            "word": "ID",
++            "mode": "dotted_only",
++            "expected_output": "wrong",
++            "rationale": "Deliberately incorrect test expectation.",
++        }
++    ]
++
++    report = evaluate_inventory(inventory, expected_cases=wrong_expectation)
++    by_word = {candidate["word"]: candidate for candidate in report["candidates"]}
++    assert by_word["ID"]["default"][0]["classification"] == "failure"
++    assert by_word["XYZ"]["default"][1]["classification"] == "review"
++    assert by_word["BCR"]["default"][0]["classification"] == "unsupported"
++    assert by_word["BCR"]["default"][2]["classification"] == "insufficient_evidence"
++
++
++def test_policy_evaluation_keeps_uppercase_and_lowercase_source_forms_distinct() -> None:
++    inventory = build_inventory(
++        [
++            _entry("IT", SenseFixture(tags=("initialism",))),
++            _entry("IDS", SenseFixture(tags=("initialism",))),
++            _entry("it", SenseFixture(tags=("initialism",))),
++        ],
++        dataset_provenance={},
++    )
++
++    report = evaluate_inventory(inventory, expected_cases=_reviewed_cases())
++    by_word = {candidate["word"]: candidate for candidate in report["candidates"]}
++    assert [item["output"] for item in by_word["IT"]["default"]] == ["IT", "IT", "I T"]
++    assert [item["output"] for item in by_word["IDS"]["default"]] == ["IDS", "IDS", "I D S"]
++    assert [item["output"] for item in by_word["it"]["default"]] == ["it", "it", "it"]
++    assert by_word["IT"]["default"][2]["classification"] == "expected"
++
++
++def test_acronym_tag_alone_is_not_an_initialism_inventory_candidate() -> None:
++    report = build_inventory(
++        [_entry("NASA", SenseFixture(glosses=("acronym",), tags=("acronym",)))],
++        dataset_provenance={},
++    )
++
++    assert report["candidates"] == []
++    assert report["summary"]["tagged_sense_totals"] == {"acronym": 1}
++
++
++def test_fixture_evaluations_are_deterministic() -> None:
++    inventory = build_inventory(
++        [
++            _entry("ID", SenseFixture(tags=("initialism",))),
++            _entry("IT", SenseFixture(tags=("initialism",))),
++        ],
++        dataset_provenance={"version": "fixture-1"},
++    )
++
++    first = evaluate_inventory(inventory, expected_cases=_reviewed_cases())
++    second = evaluate_inventory(inventory, expected_cases=_reviewed_cases())
++
++    assert json.dumps(first, ensure_ascii=False, sort_keys=True) == json.dumps(
++        second, ensure_ascii=False, sort_keys=True
++    )
++
++
++def test_cli_reports_missing_local_dataset_without_downloading(
++    capsys: pytest.CaptureFixture[str],
++) -> None:
++    assert main(["--dataset-version", "not-installed", "--output", "-"]) == 2
++
++    captured = capsys.readouterr()
++    assert "No usable local Lexhint English dictionary dataset" in captured.err
++    assert "lexhint dataset download en --variant dictionary" in captured.err
++    assert "never downloads datasets automatically" in captured.err
++
++
++def test_cli_reports_missing_optional_lexhint_dependency(
++    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
++) -> None:
++    monkeypatch.setitem(sys.modules, "lexhint", None)
++
++    assert main(["--dataset-version", "2026.09.09", "--output", "-"]) == 2
++
++    captured = capsys.readouterr()
++    assert "Lexhint is required" in captured.err
++    assert "'.[benchmark]'" in captured.err

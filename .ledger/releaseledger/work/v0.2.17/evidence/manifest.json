@@ -1,0 +1,57 @@
+{
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "additions": 189,
+      "deletions": 17,
+      "patch_file": "c4ab50b4bc7cfff37d858b058d6f8ae93b043f90.patch",
+      "patch_sha256": "538b4a0a424d81058dc2739a66d284ae3e2eefaf6e13b05dcc71b9ed324a25f9",
+      "paths": [
+        ".ledger/conceptledger/.ledger-project.toml",
+        ".ledger/conceptledger/config.toml",
+        ".ledger/ledger.toml",
+        ".ledger/planledger/.ledger-project.toml",
+        ".ledger/planledger/config.toml",
+        "README.md",
+        "abbr2words/languages/en.py",
+        "examples/abbreviations.py",
+        "tests/data/registries/en.json",
+        "tests/data/registries/en_GB.json",
+        "tests/data/registries/en_IN.json",
+        "tests/data/registries/en_NG.json",
+        "tests/data/registries/en_US.json",
+        "tests/data/registries/index.json",
+        "tests/test_initialisms.py",
+        "tests/test_pykokoro_example_regressions.py"
+      ],
+      "sha": "c4ab50b4bc7cfff37d858b058d6f8ae93b043f90",
+      "short_sha": "c4ab50b",
+      "source_ref": "git:c4ab50b4bc7cfff37d858b058d6f8ae93b043f90"
+    },
+    {
+      "additions": 981,
+      "deletions": 0,
+      "patch_file": "ce0772bb6fc82f56b99634f9869c27b051e6f9a8.patch",
+      "patch_sha256": "4d99933ee15abdc5236e1d65fb289ed6773e0e003994921acb09f1ae0e3d1510",
+      "paths": [
+        "benchmark/README.md",
+        "benchmark/expected_initialisms.json",
+        "benchmark/initialisms.py",
+        "pyproject.toml",
+        "tests/test_lexhint_initialism_benchmark.py"
+      ],
+      "sha": "ce0772bb6fc82f56b99634f9869c27b051e6f9a8",
+      "short_sha": "ce0772b",
+      "source_ref": "git:ce0772bb6fc82f56b99634f9869c27b051e6f9a8"
+    }
+  ],
+  "git_base_ref": "eaf83dd428f02fc882dc5bb9ebc106ea5c7399c7",
+  "git_base_sha": "eaf83dd428f02fc882dc5bb9ebc106ea5c7399c7",
+  "git_head_ref": "ce0772bb6fc82f56b99634f9869c27b051e6f9a8",
+  "git_head_sha": "ce0772bb6fc82f56b99634f9869c27b051e6f9a8",
+  "git_object_format": "sha1",
+  "include_merges": "nontrivial",
+  "object_type": "git_evidence_manifest",
+  "release_version": "v0.2.17",
+  "schema_version": 1
+}

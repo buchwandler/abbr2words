@@ -226,8 +226,13 @@ def test_fixture_evaluations_are_deterministic() -> None:
 
 
 def test_cli_reports_missing_local_dataset_without_downloading(
+    monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    def missing_dataset(*args: object, **kwargs: object) -> None:
+        raise ValueError("dataset not installed")
+
+    monkeypatch.setitem(sys.modules, "lexhint", type("Lexhint", (), {"Lexicon": missing_dataset}))
     assert main(["--dataset-version", "not-installed", "--output", "-"]) == 2
 
     captured = capsys.readouterr()

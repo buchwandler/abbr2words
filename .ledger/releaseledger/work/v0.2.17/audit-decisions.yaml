@@ -1,0 +1,42 @@
+rows:
+  - sha: c4ab50b4bc7cfff37d858b058d6f8ae93b043f90
+    inspected: true
+    inspected_paths:
+      - .ledger/conceptledger/.ledger-project.toml
+      - .ledger/conceptledger/config.toml
+      - .ledger/ledger.toml
+      - .ledger/planledger/.ledger-project.toml
+      - .ledger/planledger/config.toml
+      - README.md
+      - abbr2words/languages/en.py
+      - examples/abbreviations.py
+      - tests/data/registries/en.json
+      - tests/data/registries/en_GB.json
+      - tests/data/registries/en_IN.json
+      - tests/data/registries/en_NG.json
+      - tests/data/registries/en_US.json
+      - tests/data/registries/index.json
+      - tests/test_initialisms.py
+      - tests/test_pykokoro_example_regressions.py
+    observed_behavior: English ID and IDs expand as spoken letters across initialism modes, including possessive forms with preserved replacement spans.
+    public_impact: public
+    decision: accepted
+    target_entry_key: null
+    target_entry_id: null
+    notes: ""
+    stale: false
+  - sha: ce0772bb6fc82f56b99634f9869c27b051e6f9a8
+    inspected: true
+    inspected_paths:
+      - benchmark/README.md
+      - benchmark/expected_initialisms.json
+      - benchmark/initialisms.py
+      - pyproject.toml
+      - tests/test_lexhint_initialism_benchmark.py
+    observed_behavior: An optional local Lexhint benchmark inventories English initialisms and reports policy outcomes with provenance and reviewed expectations.
+    public_impact: public
+    decision: accepted
+    target_entry_key: null
+    target_entry_id: null
+    notes: ""
+    stale: false

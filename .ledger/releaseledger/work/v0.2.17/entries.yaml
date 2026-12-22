@@ -1,0 +1,57 @@
+schema: releaseledger.entry-batch.v1
+operation: create
+schema_version: 1
+object_type: release_entry_batch
+release_version: v0.2.17
+git_base_ref: eaf83dd428f02fc882dc5bb9ebc106ea5c7399c7
+git_base_sha: eaf83dd428f02fc882dc5bb9ebc106ea5c7399c7
+git_head_ref: ce0772bb6fc82f56b99634f9869c27b051e6f9a8
+git_head_sha: ce0772bb6fc82f56b99634f9869c27b051e6f9a8
+git_object_format: sha1
+include_merges: nontrivial
+entries:
+  - kind: fixed
+    summary: Fixed expansion of English ID and IDs as spoken letters, including possessive forms
+    status: accepted
+    source_refs:
+      - git:c4ab50b4bc7cfff37d858b058d6f8ae93b043f90
+    paths:
+      - .ledger/conceptledger/.ledger-project.toml
+      - .ledger/conceptledger/config.toml
+      - .ledger/ledger.toml
+      - .ledger/planledger/.ledger-project.toml
+      - .ledger/planledger/config.toml
+      - README.md
+      - abbr2words/languages/en.py
+      - examples/abbreviations.py
+      - tests/data/registries/en.json
+      - tests/data/registries/en_GB.json
+      - tests/data/registries/en_IN.json
+      - tests/data/registries/en_NG.json
+      - tests/data/registries/en_US.json
+      - tests/data/registries/index.json
+      - tests/test_initialisms.py
+      - tests/test_pykokoro_example_regressions.py
+    sources:
+      - git:c4ab50b4bc7cfff37d858b058d6f8ae93b043f90
+    prs: []
+    issues: []
+    contributors:
+      - "@holgern"
+  - kind: added
+    summary: Added an optional Lexhint benchmark for evaluating English initialism policies against a local dictionary
+    status: accepted
+    source_refs:
+      - git:ce0772bb6fc82f56b99634f9869c27b051e6f9a8
+    paths:
+      - benchmark/README.md
+      - benchmark/expected_initialisms.json
+      - benchmark/initialisms.py
+      - pyproject.toml
+      - tests/test_lexhint_initialism_benchmark.py
+    sources:
+      - git:ce0772bb6fc82f56b99634f9869c27b051e6f9a8
+    prs: []
+    issues: []
+    contributors:
+      - "@holgern"
