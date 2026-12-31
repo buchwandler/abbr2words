@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "vi"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "vi-page-reference"
+input = "tr. 12"
+outputs = ["trang 12"]
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations row 1"
+
+[[test]]
+id = "vi-city-prefix"
+input = "TP. Hà Nội"
+outputs = ["thành phố Hà Nội"]
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations row 6"
+
+[[test]]
+id = "vi-city-context"
+input = "UBND TP. Hà Nội"
+outputs = ["UBND thành phố Hà Nội"]
+note = "source: tests/test_vi.py::test_vietnamese_mixed_address_and_identifier"

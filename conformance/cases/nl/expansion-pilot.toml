@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "nl"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "nl-dutch-common-abbreviations"
+input = "dhr. Jansen gebruikt bijv. 500 g."
+outputs = ["de heer Jansen gebruikt bijvoorbeeld 500 gram."]
+note = "source: tests/test_nl.py::test_dutch_aliases_and_common_abbreviations"
+
+[[test]]
+id = "nl-dutch-ambiguous-forms"
+input = "ma is thuis; BV Example; calcium ca"
+outputs = ["ma is thuis; BV Example; calcium ca"]
+note = "source: tests/test_nl.py::test_dutch_ambiguous_forms_are_not_added"
+
+[[test]]
+id = "nl-dutch-unit-lemmas"
+input = "4 m², 3 m3, 20 km/h"
+outputs = ["4 vierkante meter, 3 kubieke meter, 20 kilometer per uur"]
+note = "source: tests/test_nl.py::test_dutch_numeric_units_use_lemma_expansions"

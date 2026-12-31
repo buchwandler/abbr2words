@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "ru"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "ru-lexical-that-is"
+input = "т. е."
+outputs = ["то есть."]
+note = "source: tests/test_ru.py::test_russian_lexical_entries row 1"
+
+[[test]]
+id = "ru-reference-compare"
+input = "ср. 4"
+outputs = ["сравни 4"]
+note = "source: tests/test_ru.py::test_russian_guarded_entries row 4"
+
+[[test]]
+id = "ru-one-letter-guards"
+input = "г. Москва; 2026 г.; р. Волга"
+outputs = ["г. Москва; 2026 г.; р. Волга"]
+note = "source: tests/test_ru.py::test_russian_ambiguous_one_letter_forms_are_unchanged"

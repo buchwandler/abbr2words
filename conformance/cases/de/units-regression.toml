@@ -1,0 +1,20 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "de"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "de-unit-dotted-min-short-sentence"
+input = "Attendez 45 Min."
+outputs = ["Attendez 45 Minute"]
+note = "source: tests/test_units.py::test_dotted_unit_rendering_preserves_only_sentence_final_punctuation locale=de row 3"
+
+[[test]]
+id = "de-unit-dotted-min-comma"
+input = "Attendez 45 Min., puis partez."
+outputs = ["Attendez 45 Minute, puis partez."]
+note = "source: tests/test_units.py::test_dotted_unit_rendering_preserves_only_sentence_final_punctuation locale=de row 4"

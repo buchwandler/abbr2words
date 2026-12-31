@@ -1,0 +1,74 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "fr"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "fr-quantity-min-lexical"
+input = "min. requis"
+outputs = ["minimum requis"]
+note = "source: tests/test_quantity_matches.py::test_french_numeric_and_lexical_minimum_cases"
+
+[[test]]
+id = "fr-quantity-euro-compact"
+input = "5€"
+outputs = ["5€"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 1"
+
+[[test]]
+id = "fr-quantity-euro-spaced"
+input = "5 €"
+outputs = ["5 €"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 2"
+
+[[test]]
+id = "fr-quantity-euro-prefix"
+input = "€5"
+outputs = ["€5"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 3"
+
+[[test]]
+id = "fr-quantity-euro-prefix-spaced"
+input = "€ 5"
+outputs = ["€ 5"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 4"
+
+[[test]]
+id = "fr-quantity-euro-code"
+input = "12,80 EUR"
+outputs = ["12,80 EUR"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 5"
+
+[[test]]
+id = "fr-quantity-usd-symbol"
+input = "$5"
+outputs = ["$5"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 6"
+
+[[test]]
+id = "fr-quantity-usd-prefix-code"
+input = "USD 5"
+outputs = ["USD 5"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 7"
+
+[[test]]
+id = "fr-quantity-usd-suffix-code"
+input = "5 USD"
+outputs = ["5 USD"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 8"
+
+[[test]]
+id = "fr-quantity-pound-symbol"
+input = "£1"
+outputs = ["£1"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 9"
+
+[[test]]
+id = "fr-quantity-pound-code"
+input = "2 GBP"
+outputs = ["2 GBP"]
+note = "source: tests/test_quantity_matches.py::test_french_currency_matches_preserve_source_identity row 10"

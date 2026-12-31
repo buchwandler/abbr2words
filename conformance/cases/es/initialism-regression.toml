@@ -1,0 +1,14 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "es"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "es-locale-initialisms-registered"
+input = "UNAM ONU IMSS SRE"
+outputs = ["U N A M O N U I M S S S R E"]
+note = "source: tests/test_initialism_false_positives.py::test_reviewed_locale_initialisms_are_registered locale=es"

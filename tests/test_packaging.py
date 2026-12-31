@@ -31,6 +31,7 @@ def test_wheel_contains_runtime_and_license_files() -> None:
     assert "abbr2words/languages/en.py" in names
     assert any(name.endswith(".dist-info/licenses/LICENSE") for name in names)
     assert any(name.endswith(".dist-info/licenses/NOTICE") for name in names)
+    assert not any(name.startswith("conformance/") for name in names)
 
 
 def test_sdist_contains_source_docs_tests_and_legal_files() -> None:
@@ -50,3 +51,6 @@ def test_sdist_contains_source_docs_tests_and_legal_files() -> None:
     assert any(name.endswith("/examples/full_text_demo.py") for name in names)
     assert any(name.endswith("/examples/speech_numbers.py") for name in names)
     assert any(name.endswith("/examples/README.md") for name in names)
+    assert any(name.endswith("/conformance/manifest.toml") for name in names)
+    assert any(name.endswith("/conformance/cases/en/abbreviations.toml") for name in names)
+    assert any(name.endswith("/conformance/tooling/validate.py") for name in names)

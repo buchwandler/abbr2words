@@ -67,6 +67,10 @@ python -m build
 pytest
 ```
 
+## Portable conformance corpus
+
+The versioned source corpus records exact expansion and preservation behavior for independent implementations. It is intentionally not full linguistic coverage. See the [conformance guide](conformance/README.md) for the contract, validator, migration workflow, maturity rules, and packaging boundary.
+
 ## API
 
 ```python

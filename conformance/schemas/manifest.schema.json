@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Abbr2words conformance manifest v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {"const": 1},
+    "case_version": {"const": 1},
+    "locales": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z]{2,3}$"},
+      "additionalProperties": {"$ref": "#/$defs/locale"}
+    },
+    "locale_aliases": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z]{2,3}$"},
+      "additionalProperties": {"type": "string", "pattern": "^[a-z]{2,3}$"}
+    }
+  },
+  "required": ["schema_version", "case_version", "locales", "locale_aliases"],
+  "additionalProperties": false,
+  "$defs": {
+    "paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+    },
+    "locale": {
+      "type": "object",
+      "properties": {
+        "maturity": {"enum": ["stable", "development", "planned"]},
+        "required_files": {"$ref": "#/$defs/paths"},
+        "optional_files": {"$ref": "#/$defs/paths"},
+        "required_ids": {"$ref": "#/$defs/ids"}
+      },
+      "required": ["maturity", "required_files", "optional_files", "required_ids"],
+      "additionalProperties": false
+    }
+  }
+}

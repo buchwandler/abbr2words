@@ -1,0 +1,38 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "de"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "de-minimum-context"
+input = "min. 5 Zeichen"
+outputs = ["minimal 5 Zeichen"]
+note = "source: tests/test_de.py::test_german_minimum_and_minute_expansion row 1"
+
+[[test]]
+id = "de-minute-name-preserved"
+input = "Min. Beispiel"
+outputs = ["Min. Beispiel"]
+note = "source: tests/test_de.py::test_german_minimum_and_minute_expansion row 2"
+
+[[test]]
+id = "de-minimum-upper-guard"
+input = "MIN. warten"
+outputs = ["MIN. warten"]
+note = "source: tests/test_de.py::test_german_minimum_and_minute_expansion row 3"
+
+[[test]]
+id = "de-st-name-context"
+input = "St. Pauli"
+outputs = ["Sankt Pauli"]
+note = "source: tests/test_de.py::test_german_st_is_guarded_by_name_context row 1"
+
+[[test]]
+id = "de-st-ordinary-word-guard"
+input = "St. ist eine Abkürzung"
+outputs = ["St. ist eine Abkürzung"]
+note = "source: tests/test_de.py::test_german_st_is_guarded_by_name_context row 2"

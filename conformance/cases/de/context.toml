@@ -1,0 +1,27 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "de"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "de-fr-person-context"
+input = "Fr. Klein"
+outputs = ["Frau Klein"]
+note = "source: tests/test_api.py::test_german_context_for_fr and test_context_mode_is_respected_independent_of_call_order context=true"
+
+[[test]]
+id = "de-fr-weekday-context"
+input = "am Fr."
+outputs = ["am Freitag."]
+note = "source: tests/test_api.py::test_german_context_for_fr row 2"
+
+[[test]]
+id = "de-fr-context-disabled"
+input = "Fr. Klein"
+context = false
+outputs = ["Freitag Klein"]
+note = "source: tests/test_api.py::test_context_mode_is_respected_independent_of_call_order and test_context_can_be_disabled context=false"

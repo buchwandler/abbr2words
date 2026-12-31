@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "th"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "th-medical-title"
+input = "นพ. สมชาย"
+outputs = ["นายแพทย์ สมชาย"]
+note = "source: tests/test_th.py::test_th_source_backed_titles row 1"
+
+[[test]]
+id = "th-buddhist-era"
+input = "พ.ศ. 2569"
+outputs = ["พุทธศักราช 2569"]
+note = "source: tests/test_th.py::test_th_eras row 1"
+
+[[test]]
+id = "th-ambiguous-committee-guard"
+input = "สำนักงาน ก.พ."
+outputs = ["สำนักงาน ก.พ."]
+note = "source: tests/test_th.py::test_th_ambiguous_or_unknown_forms_are_preserved row 1"

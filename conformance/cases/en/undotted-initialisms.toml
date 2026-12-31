@@ -1,0 +1,147 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-undotted-unknown-default"
+input = "ZXQK system; The EU left."
+outputs = ["ZXQK system; The E U left."]
+note = "source: tests/test_undotted_initialisms.py::test_unknown_undotted_initialisms_are_unchanged_by_default"
+
+[[test]]
+id = "en-undotted-abc-default"
+input = "ABC"
+outputs = ["A B C"]
+note = "source: tests/test_undotted_initialisms.py::test_initialism_compatibility_matrix_keeps_conservative_defaults row 1"
+
+[[test]]
+id = "en-undotted-abc-upper-mode"
+input = "ABC"
+initialism_mode = "spell_undotted"
+initialism_case = "upper"
+outputs = ["A B C"]
+note = "source: tests/test_undotted_initialisms.py::test_initialism_compatibility_matrix_keeps_conservative_defaults row 2"
+
+[[test]]
+id = "en-undotted-abc-lower-mode"
+input = "ABC"
+initialism_mode = "spell_undotted"
+initialism_case = "lower"
+registered_initialism_mode = "spell"
+outputs = ["a b c"]
+note = "source: tests/test_undotted_initialisms.py::test_initialism_compatibility_matrix_keeps_conservative_defaults row 3"
+
+[[test]]
+id = "en-undotted-us-lower-spell"
+input = "U.S."
+initialism_case = "lower"
+registered_initialism_mode = "spell"
+outputs = ["u s."]
+note = "source: tests/test_undotted_initialisms.py::test_initialism_compatibility_matrix_keeps_conservative_defaults row 4"
+
+[[test]]
+id = "en-undotted-bbc-news"
+input = "BBC News Online."
+initialism_mode = "spell_undotted"
+outputs = ["B B C News Online."]
+note = "source: tests/test_undotted_initialisms.py::test_undotted_initialisms_can_be_spelled_in_source_case"
+
+[[test]]
+id = "en-undotted-bbc-pdf-lower"
+input = "BBC PDF"
+initialism_mode = "spell_undotted"
+initialism_case = "lower"
+registered_initialism_mode = "spell"
+outputs = ["b b c p d f"]
+note = "source: tests/test_undotted_initialisms.py::test_detection_and_output_case_are_independent row 1"
+
+[[test]]
+id = "en-undotted-bbc-pdf-upper"
+input = "BBC PDF"
+initialism_mode = "spell_undotted"
+initialism_case = "upper"
+registered_initialism_mode = "spell"
+outputs = ["B B C P D F"]
+note = "source: tests/test_undotted_initialisms.py::test_detection_and_output_case_are_independent row 2"
+
+[[test]]
+id = "en-undotted-mit-ceo"
+input = "MIT CEO"
+initialism_mode = "spell_undotted"
+outputs = ["Massachusetts Institute of Technology chief executive officer"]
+note = "source: tests/test_undotted_initialisms.py::test_registered_semantic_entries_outrank_generic_fallback"
+
+[[test]]
+id = "en-undotted-mit-ceo-dc-default"
+input = "MIT CEO D.C."
+outputs = ["Massachusetts Institute of Technology chief executive officer D C."]
+note = "source: tests/test_undotted_initialisms.py::test_registered_surface_mode_is_explicit_and_metadata_driven row 1"
+
+[[test]]
+id = "en-undotted-mit-ceo-dc-lower-spell"
+input = "MIT CEO D.C."
+initialism_case = "lower"
+registered_initialism_mode = "spell"
+outputs = ["m i t c e o d c."]
+note = "source: tests/test_undotted_initialisms.py::test_registered_surface_mode_is_explicit_and_metadata_driven row 2"
+
+[[test]]
+id = "en-undotted-roman-forms"
+input = "XXI MCMXC VI IV"
+initialism_mode = "spell_undotted"
+outputs = ["XXI MCMXC VI IV"]
+note = "source: tests/test_undotted_initialisms.py::test_roman_like_and_structured_identifiers_are_not_claimed row 1"
+
+[[test]]
+id = "en-undotted-structured-codes"
+input = "A320 B2B ABC123"
+initialism_mode = "spell_undotted"
+outputs = ["A320 B2B ABC123"]
+note = "source: tests/test_undotted_initialisms.py::test_roman_like_and_structured_identifiers_are_not_claimed row 2"
+
+[[test]]
+id = "en-undotted-structured-versions"
+input = "FW-1.2.3 WH-1000XM4"
+initialism_mode = "spell_undotted"
+outputs = ["FW-1.2.3 WH-1000XM4"]
+note = "source: tests/test_undotted_initialisms.py::test_roman_like_and_structured_identifiers_are_not_claimed row 3"
+
+[[test]]
+id = "en-undotted-structured-word-boundary"
+input = "fooBBCbar"
+initialism_mode = "spell_undotted"
+outputs = ["fooBBCbar"]
+note = "source: tests/test_undotted_initialisms.py::test_roman_like_and_structured_identifiers_are_not_claimed row 4"
+
+[[test]]
+id = "en-undotted-hyphen-identifiers"
+input = "ISO-9001 HH-GT NVIDIA-Aktie"
+outputs = ["ISO-9001 HH-GT NVIDIA-Aktie"]
+note = "source: tests/test_undotted_initialisms.py::test_reviewed_entries_do_not_claim_hyphenated_identifiers"
+
+[[test]]
+id = "en-undotted-headline-default"
+input = "AAPL PIALAT FILM GETS TOP PRIZE AT CANNES"
+outputs = ["AAPL PIALAT FILM GETS TOP PRIZE AT CANNES"]
+note = "source: tests/test_undotted_initialisms.py::test_explicit_broad_mode_is_structural_and_can_spell_headline_words row 1"
+
+[[test]]
+id = "en-undotted-headline-spell"
+input = "AAPL PIALAT FILM GETS TOP PRIZE AT CANNES"
+initialism_mode = "spell_undotted"
+outputs = ["A A P L P I A L A T F I L M G E T S T O P P R I Z E A T C A N N E S"]
+note = "source: tests/test_undotted_initialisms.py::test_explicit_broad_mode_is_structural_and_can_spell_headline_words row 2"
+
+[[test]]
+id = "en-undotted-replacement-output"
+input = "See BBC, PDF."
+initialism_mode = "spell_undotted"
+initialism_case = "lower"
+registered_initialism_mode = "spell"
+outputs = ["See b b c, p d f."]
+note = "source: tests/test_undotted_initialisms.py::test_replacement_offsets_and_provenance_are_source_aligned output string only; replacement metadata remains Python-only"

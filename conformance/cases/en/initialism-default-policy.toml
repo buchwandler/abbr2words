@@ -1,0 +1,46 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-locale-initialisms-registered"
+input = "FBI IRS CIA EU GPS"
+outputs = ["F B I I R S C I A E U G P S"]
+note = "source: tests/test_initialism_false_positives.py::test_reviewed_locale_initialisms_are_registered locale=en"
+
+[[test]]
+id = "en-locale-zdf-isolation"
+input = "ZDF"
+outputs = ["ZDF"]
+note = "source: tests/test_initialism_false_positives.py::test_locale_registry_entries_do_not_leak_between_languages locale=en"
+
+[[test]]
+id = "en-locale-ue-isolation"
+input = "UE"
+outputs = ["UE"]
+note = "source: tests/test_initialism_false_positives.py::test_locale_registry_entries_do_not_leak_between_languages locale=en"
+
+[[test]]
+id = "en-lower-aliases-default-case"
+input = "html xml xhtml gtk gfdl"
+outputs = ["H T M L X M L X H T M L G T K G F D L"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_lowercase_aliases_are_explicit_and_case_safe row 1"
+
+[[test]]
+id = "en-lower-aliases-explicit-lower-case"
+input = "html XML"
+outputs = ["h t m l x m l"]
+registered_initialism_mode = "spell"
+initialism_case = "lower"
+note = "source: tests/test_conservative_undotted_initialisms.py::test_lowercase_aliases_are_explicit_and_case_safe row 2"
+
+[[test]]
+id = "en-lower-aliases-noninitialisms"
+input = "us in as at no"
+outputs = ["us in as at no"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_lowercase_aliases_are_explicit_and_case_safe row 3"

@@ -1,0 +1,230 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "sv"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "sv-prose-abbreviation-basics"
+input = "t.ex. bl.a. nr 4"
+outputs = ["till exempel bland annat nummer 4"]
+note = "source: tests/test_sv.py::test_swedish_alias_and_prose_abbreviations"
+
+[[test]]
+id = "sv-minute-month-boundary"
+input = "min bok; mars är kall"
+outputs = ["min bok; mars är kall"]
+note = "source: tests/test_sv.py::test_swedish_minute_and_month_boundaries row 1"
+
+[[test]]
+id = "sv-minute-kilometer"
+input = "5 min och 2 km"
+outputs = ["5 minut och 2 kilometer"]
+note = "source: tests/test_sv.py::test_swedish_minute_and_month_boundaries row 2"
+
+[[test]]
+id = "sv-unit-common-compounds"
+input = "4 m², 3 m3, 20 km/h"
+outputs = ["4 kvadratmeter, 3 kubikmeter, 20 kilometer per timme"]
+note = "source: tests/test_sv.py::test_swedish_units"
+
+[[test]]
+id = "sv-cirka-standard"
+input = "ca 5 km"
+outputs = ["cirka 5 kilometer"]
+note = "source: tests/test_sv.py::test_swedish_cirka_standard_and_compatibility_spellings row 1"
+
+[[test]]
+id = "sv-cirka-dotted"
+input = "ca. 5 km"
+outputs = ["cirka 5 kilometer"]
+note = "source: tests/test_sv.py::test_swedish_cirka_standard_and_compatibility_spellings row 2"
+
+[[test]]
+id = "sv-code-ca-123"
+input = "CA-123"
+outputs = ["CA-123"]
+note = "source: tests/test_sv.py::test_swedish_cirka_standard_and_compatibility_spellings row 3"
+
+[[test]]
+id = "sv-prose-pga"
+input = "p.g.a. regn"
+outputs = ["på grund av regn"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 1"
+
+[[test]]
+id = "sv-prose-fd"
+input = "f.d. chef"
+outputs = ["före detta chef"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 2"
+
+[[test]]
+id = "sv-prose-mao"
+input = "m.a.o. klart"
+outputs = ["med andra ord klart"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 3"
+
+[[test]]
+id = "sv-prose-jfr"
+input = "jfr tabell 2"
+outputs = ["jämför tabell 2"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 4"
+
+[[test]]
+id = "sv-prose-obs"
+input = "obs. detta"
+outputs = ["observera detta"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 5"
+
+[[test]]
+id = "sv-prose-etc"
+input = "etc. exempel"
+outputs = ["etcetera exempel"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 6"
+
+[[test]]
+id = "sv-prose-ed"
+input = "e.d. exempel"
+outputs = ["eller dylikt exempel"]
+note = "source: tests/test_sv.py::test_swedish_reviewed_prose_abbreviations row 7"
+
+[[test]]
+id = "sv-reference-s-page"
+input = "s. 12"
+outputs = ["sida 12"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 1"
+
+[[test]]
+id = "sv-reference-sid-page"
+input = "sid. 12"
+outputs = ["sida 12"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 2"
+
+[[test]]
+id = "sv-reference-appendix"
+input = "bil. 3"
+outputs = ["bilaga 3"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 3"
+
+[[test]]
+id = "sv-reference-chapter"
+input = "kap. 4"
+outputs = ["kapitel 4"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 4"
+
+[[test]]
+id = "sv-reference-figure"
+input = "fig. 2"
+outputs = ["figur 2"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 5"
+
+[[test]]
+id = "sv-reference-table"
+input = "tab. 7"
+outputs = ["tabell 7"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 6"
+
+[[test]]
+id = "sv-reference-point"
+input = "p. 6"
+outputs = ["punkt 6"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 7"
+
+[[test]]
+id = "sv-reference-proposition"
+input = "prop. 2025"
+outputs = ["proposition 2025"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 8"
+
+[[test]]
+id = "sv-reference-directive"
+input = "dir. 12"
+outputs = ["direktiv 12"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 9"
+
+[[test]]
+id = "sv-reference-case-number"
+input = "dnr 123"
+outputs = ["diarienummer 123"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 10"
+
+[[test]]
+id = "sv-reference-report"
+input = "bet. 9"
+outputs = ["betänkande 9"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 11"
+
+[[test]]
+id = "sv-reference-clock"
+input = "kl. 19.10"
+outputs = ["klockan 19.10"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 12"
+
+[[test]]
+id = "sv-reference-phone"
+input = "tfn 08-123"
+outputs = ["telefon 08-123"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 13"
+
+[[test]]
+id = "sv-reference-phone-alt"
+input = "tel. 08-123"
+outputs = ["telefon 08-123"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations row 14"
+
+[[test]]
+id = "sv-reference-chapter-needs-number"
+input = "kap. avslutas här"
+outputs = ["kap. avslutas här"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations_require_numeric_context row 1"
+
+[[test]]
+id = "sv-reference-table-needs-number"
+input = "tab. finns nedan"
+outputs = ["tab. finns nedan"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations_require_numeric_context row 2"
+
+[[test]]
+id = "sv-reference-case-number-needs-number"
+input = "dnr saknas"
+outputs = ["dnr saknas"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations_require_numeric_context row 3"
+
+[[test]]
+id = "sv-reference-clock-needs-number"
+input = "kl. snart"
+outputs = ["kl. snart"]
+note = "source: tests/test_sv.py::test_swedish_numeric_reference_abbreviations_require_numeric_context row 4"
+
+[[test]]
+id = "sv-initialism-eu"
+input = "EU"
+outputs = ["EU"]
+note = "source: tests/test_sv.py::test_swedish_initialisms_remain_unchanged row 1"
+
+[[test]]
+id = "sv-initialism-usa"
+input = "USA"
+outputs = ["USA"]
+note = "source: tests/test_sv.py::test_swedish_initialisms_remain_unchanged row 2"
+
+[[test]]
+id = "sv-initialism-vd"
+input = "vd"
+outputs = ["vd"]
+note = "source: tests/test_sv.py::test_swedish_initialisms_remain_unchanged row 3"
+
+[[test]]
+id = "sv-initialism-mc"
+input = "mc"
+outputs = ["mc"]
+note = "source: tests/test_sv.py::test_swedish_initialisms_remain_unchanged row 4"
+
+[[test]]
+id = "sv-initialism-ai"
+input = "AI"
+outputs = ["AI"]
+note = "source: tests/test_sv.py::test_swedish_initialisms_remain_unchanged row 5"

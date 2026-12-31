@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Abbr2words TOML editor projection v1",
+  "type": "object",
+  "properties": {
+    "defaults": {"$ref": "#/definitions/request"},
+    "test": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/test"}}
+  },
+  "required": ["test"],
+  "additionalProperties": false,
+  "definitions": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "operation": {"enum": ["expand"]},
+        "locale": {"type": "string", "pattern": "^[A-Za-z]{2,3}(?:[-_](?:[A-Za-z]{4}|[A-Za-z]{2}|[0-9]{3}|[A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*$"},
+        "context": {"type": "boolean"},
+        "initialism_mode": {"enum": ["dotted_only", "conservative_undotted", "spell_undotted"]},
+        "initialism_case": {"enum": ["source", "upper", "lower"]},
+        "registered_initialism_mode": {"enum": ["expand", "spell"]}
+      },
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "input": {"type": "string"},
+        "outputs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "note": {"type": "string"},
+        "operation": {"enum": ["expand"]},
+        "locale": {"type": "string", "pattern": "^[A-Za-z]{2,3}(?:[-_](?:[A-Za-z]{4}|[A-Za-z]{2}|[0-9]{3}|[A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*$"},
+        "context": {"type": "boolean"},
+        "initialism_mode": {"enum": ["dotted_only", "conservative_undotted", "spell_undotted"]},
+        "initialism_case": {"enum": ["source", "upper", "lower"]},
+        "registered_initialism_mode": {"enum": ["expand", "spell"]}
+      },
+      "required": ["id", "input", "outputs"],
+      "additionalProperties": false
+    }
+  }
+}

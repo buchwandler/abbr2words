@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "ar"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "ar-title-doctor"
+input = "د. أحمد"
+outputs = ["دكتور أحمد"]
+note = "source: tests/test_ar.py::test_ar_source_backed_abbreviations row 1"
+
+[[test]]
+id = "ar-dotted-gregorian-year"
+input = "2026 م."
+outputs = ["2026 ميلادي."]
+note = "source: tests/test_ar.py::test_ar_dotted_gregorian_year_is_not_engineer positive expectation"
+
+[[test]]
+id = "ar-latin-initialisms-guard"
+input = "UN WHO ABC"
+outputs = ["UN WHO ABC"]
+note = "source: tests/test_ar.py::test_ar_unknown_latin_initialisms_are_preserved"

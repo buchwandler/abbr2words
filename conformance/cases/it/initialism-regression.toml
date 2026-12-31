@@ -1,0 +1,14 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "it"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "it-locale-initialisms-registered"
+input = "USA PIL OMS ADSL"
+outputs = ["U S A P I L O M S A D S L"]
+note = "source: tests/test_initialism_false_positives.py::test_reviewed_locale_initialisms_are_registered locale=it"

@@ -1,0 +1,74 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "de"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "de-locale-initialisms-registered"
+input = "USA WHO CDU ZDF BND"
+outputs = ["U S A W H O C D U Z D F B N D"]
+note = "source: tests/test_initialism_false_positives.py::test_reviewed_locale_initialisms_are_registered locale=de"
+
+[[test]]
+id = "de-locale-zdf-isolation"
+input = "ZDF"
+outputs = ["Z D F"]
+note = "source: tests/test_initialism_false_positives.py::test_locale_registry_entries_do_not_leak_between_languages locale=de"
+
+[[test]]
+id = "de-hyphen-zdf-sendung"
+input = "ZDF-Sendung"
+outputs = ["Z D F-Sendung"]
+note = "source: tests/test_initialism_false_positives.py::test_registered_initialisms_expand_in_lexical_hyphen_compounds row 1"
+
+[[test]]
+id = "de-hyphen-bnd-affare"
+input = "BND-Affäre"
+outputs = ["B N D-Affäre"]
+note = "source: tests/test_initialism_false_positives.py::test_registered_initialisms_expand_in_lexical_hyphen_compounds row 2"
+
+[[test]]
+id = "de-hyphen-eu-richtlinie"
+input = "EU-Richtlinie"
+outputs = ["E U-Richtlinie"]
+note = "source: tests/test_initialism_false_positives.py::test_registered_initialisms_expand_in_lexical_hyphen_compounds row 3"
+
+[[test]]
+id = "de-code-iso-9001"
+input = "ISO-9001"
+outputs = ["ISO-9001"]
+note = "source: tests/test_initialism_false_positives.py::test_code_like_hyphen_compounds_remain_protected row 1"
+
+[[test]]
+id = "de-code-abc-123"
+input = "ABC-123"
+outputs = ["ABC-123"]
+note = "source: tests/test_initialism_false_positives.py::test_code_like_hyphen_compounds_remain_protected row 2; tests/test_de_spokenform_regressions.py::test_ip_address_registration_does_not_relax_generic_hyphen_boundaries row 1"
+
+[[test]]
+id = "de-code-ka-t"
+input = "KA-T"
+outputs = ["KA-T"]
+note = "source: tests/test_initialism_false_positives.py::test_code_like_hyphen_compounds_remain_protected row 3"
+
+[[test]]
+id = "de-code-hh-gt"
+input = "HH-GT"
+outputs = ["HH-GT"]
+note = "source: tests/test_initialism_false_positives.py::test_code_like_hyphen_compounds_remain_protected row 4; tests/test_de_spokenform_regressions.py::test_ip_address_registration_does_not_relax_generic_hyphen_boundaries row 2"
+
+[[test]]
+id = "de-code-fw-version"
+input = "FW-1.2.3"
+outputs = ["FW-1.2.3"]
+note = "source: tests/test_initialism_false_positives.py::test_code_like_hyphen_compounds_remain_protected row 5"
+
+[[test]]
+id = "de-code-wh-1000xm4"
+input = "WH-1000XM4"
+outputs = ["WH-1000XM4"]
+note = "source: tests/test_initialism_false_positives.py::test_code_like_hyphen_compounds_remain_protected row 6"

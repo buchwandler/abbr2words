@@ -1,0 +1,50 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "it"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "it-quantity-euro-code"
+input = "12,80 EUR"
+outputs = ["12,80 EUR"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 1"
+
+[[test]]
+id = "it-quantity-euro-symbol"
+input = "12,80 €"
+outputs = ["12,80 €"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 2"
+
+[[test]]
+id = "it-quantity-euro-prefix"
+input = "€12,80"
+outputs = ["€12,80"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 3"
+
+[[test]]
+id = "it-quantity-usd-code"
+input = "10 USD"
+outputs = ["10 USD"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 4"
+
+[[test]]
+id = "it-quantity-usd-symbol"
+input = "$10"
+outputs = ["$10"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 5"
+
+[[test]]
+id = "it-quantity-pound-code"
+input = "5 GBP"
+outputs = ["5 GBP"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 6"
+
+[[test]]
+id = "it-quantity-pound-symbol"
+input = "£5"
+outputs = ["£5"]
+note = "source: tests/test_quantity_matches.py::test_italian_structured_currency_matches_preserve_identity_and_offsets row 7"

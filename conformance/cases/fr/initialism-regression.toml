@@ -1,0 +1,20 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "fr"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "fr-locale-initialisms-registered"
+input = "UE PDG OMS SNCF"
+outputs = ["U E P D G O M S S N C F"]
+note = "source: tests/test_initialism_false_positives.py::test_reviewed_locale_initialisms_are_registered locale=fr"
+
+[[test]]
+id = "fr-locale-ue-isolation"
+input = "UE"
+outputs = ["U E"]
+note = "source: tests/test_initialism_false_positives.py::test_locale_registry_entries_do_not_leak_between_languages locale=fr"

@@ -1,0 +1,74 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-mr-doron"
+input = "mr Doron"
+outputs = ["Mister Doron"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 1"
+
+[[test]]
+id = "en-title-doctor"
+input = "dr Henry"
+outputs = ["Doctor Henry"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 2"
+
+[[test]]
+id = "en-title-doctor-ann"
+input = "dr Ann Williams"
+outputs = ["Doctor Ann Williams"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 3"
+
+[[test]]
+id = "en-title-mrs"
+input = "Mrs Jones"
+outputs = ["Missus Jones"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 4"
+
+[[test]]
+id = "en-title-ms"
+input = "Ms Smith"
+outputs = ["Miss Smith"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 5"
+
+[[test]]
+id = "en-title-professor"
+input = "Prof Brown"
+outputs = ["Professor Brown"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 6"
+
+[[test]]
+id = "en-volume-six"
+input = "vol 6"
+outputs = ["volume 6"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 7"
+
+[[test]]
+id = "en-volume-fifty"
+input = "vol 50"
+outputs = ["volume 50"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 8"
+
+[[test]]
+id = "en-versus-tigers-yankees"
+input = "Tigers vs Yankees"
+outputs = ["Tigers versus Yankees"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 9"
+
+[[test]]
+id = "en-ltd-acme"
+input = "Acme Ltd"
+outputs = ["Acme limited"]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 10"
+
+[[test]]
+id = "en-ltd-inc-acme"
+input = "Acme ltd, Inc."
+outputs = ["Acme limited, incorporated."]
+note = "source: tests/test_en.py::test_guarded_undotted_english_forms_expand row 11"

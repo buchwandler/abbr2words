@@ -1,0 +1,32 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "pl"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "pl-polish-references"
+input = "np. str. 4, godz. 8"
+outputs = ["na przykład strona 4, godzina 8"]
+note = "source: tests/test_pl.py::test_polish_alias_and_guarded_references"
+
+[[test]]
+id = "pl-polish-ambiguous-forms"
+input = "siostra s. Anna; por. Kowalski"
+outputs = ["siostra s. Anna; por. Kowalski"]
+note = "source: tests/test_pl.py::test_polish_ambiguous_short_forms_are_guarded_or_omitted row 1"
+
+[[test]]
+id = "pl-polish-year"
+input = "2026 r."
+outputs = ["2026 rok."]
+note = "source: tests/test_pl.py::test_polish_ambiguous_short_forms_are_guarded_or_omitted row 2"
+
+[[test]]
+id = "pl-polish-unit-lemmas"
+input = "4 m², 3 m3, 20 km/h"
+outputs = ["4 metr kwadratowy, 3 metr sześcienny, 20 kilometr na godzinę"]
+note = "source: tests/test_pl.py::test_polish_units_are_canonical_lemmas"

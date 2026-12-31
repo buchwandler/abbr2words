@@ -1,0 +1,380 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "de"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "de-compound-lfd-number-spaced"
+input = "Lfd. Nr."
+outputs = ["laufende Nummer."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 1"
+
+[[test]]
+id = "de-compound-lfd-number-attached"
+input = "Lfd.Nr."
+outputs = ["laufende Nummer."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 2"
+
+[[test]]
+id = "de-compound-zb-attached"
+input = "z.B."
+outputs = ["zum Beispiel."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 3"
+
+[[test]]
+id = "de-compound-zb-spaced"
+input = "z. B."
+outputs = ["zum Beispiel."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 4"
+
+[[test]]
+id = "de-compound-zb-separated-periods"
+input = "z . b ."
+outputs = ["zum Beispiel."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 5"
+
+[[test]]
+id = "de-compound-zb-undotted"
+input = "zB"
+outputs = ["zum Beispiel"]
+note = "source: tests/test_de.py::test_german_compound_aliases row 6"
+
+[[test]]
+id = "de-compound-dh-attached"
+input = "d.h."
+outputs = ["das heißt."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 7"
+
+[[test]]
+id = "de-compound-dh-spaced"
+input = "d. h."
+outputs = ["das heißt."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 8"
+
+[[test]]
+id = "de-compound-ua-attached"
+input = "u.a."
+outputs = ["unter anderem."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 9"
+
+[[test]]
+id = "de-compound-ua-spaced"
+input = "u. a."
+outputs = ["unter anderem."]
+note = "source: tests/test_de.py::test_german_compound_aliases row 10"
+
+[[test]]
+id = "de-compound-punctuation-mix"
+input = "(z.B.), \"d. h.\"; u. a.! Lfd.Nr."
+outputs = ["(zum Beispiel), \"das heißt\"; unter anderem! laufende Nummer."]
+note = "source: tests/test_de.py::test_german_compound_aliases_work_at_punctuation_and_sentence_boundaries"
+
+[[test]]
+id = "de-high-confidence-section"
+input = "Abschn. 2"
+outputs = ["Abschnitt 2"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 1"
+
+[[test]]
+id = "de-high-confidence-university"
+input = "Univ. Berlin"
+outputs = ["Universität Berlin"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 2"
+
+[[test]]
+id = "de-high-confidence-company"
+input = "Fa. Müller"
+outputs = ["Firma Müller"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 3"
+
+[[test]]
+id = "de-high-confidence-diploma"
+input = "Dipl.-Kfm. Weber"
+outputs = ["Diplom-Kaufmann Weber"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 4"
+
+[[test]]
+id = "de-high-confidence-table"
+input = "Tab. 3"
+outputs = ["Tabelle 3"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 5"
+
+[[test]]
+id = "de-high-confidence-telephone-spaced"
+input = "Tel. Nr. 12"
+outputs = ["Telefonnummer 12"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 6"
+
+[[test]]
+id = "de-high-confidence-telephone-attached"
+input = "Tel.Nr. 12"
+outputs = ["Telefonnummer 12"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 7"
+
+[[test]]
+id = "de-high-confidence-telephone-hyphen"
+input = "Tel.-Nr. 12"
+outputs = ["Telefonnummer 12"]
+note = "source: tests/test_de.py::test_german_high_confidence_entries_and_compounds row 8"
+
+[[test]]
+id = "de-ordinary-gemaess"
+input = "gem. 12 BGB"
+outputs = ["gemäß 12 BGB"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_expand_with_case_and_punctuation row 1"
+
+[[test]]
+id = "de-ordinary-department"
+input = "Abt. 3"
+outputs = ["Abteilung 3"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_expand_with_case_and_punctuation row 2"
+
+[[test]]
+id = "de-ordinary-parenthetical"
+input = "(gem.; Abt.)"
+outputs = ["(gemäß; Abteilung.)"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_expand_with_case_and_punctuation row 3"
+
+[[test]]
+id = "de-ordinary-uppercase"
+input = "GEM. und ABT."
+outputs = ["gemäß und Abteilung."]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_expand_with_case_and_punctuation row 4"
+
+[[test]]
+id = "de-ordinary-guard-angem"
+input = "angem."
+outputs = ["angem."]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 1"
+
+[[test]]
+id = "de-ordinary-guard-gemaess"
+input = "gemäß"
+outputs = ["gemäß"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 2"
+
+[[test]]
+id = "de-ordinary-guard-gemaess-title"
+input = "Gemäß"
+outputs = ["Gemäß"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 3"
+
+[[test]]
+id = "de-ordinary-guard-abteilung"
+input = "Abteilung"
+outputs = ["Abteilung"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 4"
+
+[[test]]
+id = "de-ordinary-guard-abteilung-period"
+input = "Abteilung."
+outputs = ["Abteilung."]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 5"
+
+[[test]]
+id = "de-ordinary-guard-prefix"
+input = "xAbt."
+outputs = ["xAbt."]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 6"
+
+[[test]]
+id = "de-ordinary-guard-suffix"
+input = "AbtX"
+outputs = ["AbtX"]
+note = "source: tests/test_de.py::test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations row 7"
+
+[[test]]
+id = "de-missing-vgl"
+input = "vgl. Abschnitt 2"
+outputs = ["vergleiche Abschnitt 2"]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 1"
+
+[[test]]
+id = "de-missing-idr-spaced"
+input = "i.d.R. reicht das."
+outputs = ["in der Regel reicht das."]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 2"
+
+[[test]]
+id = "de-missing-idr-spaced-dots"
+input = "i. d. R. reicht das."
+outputs = ["in der Regel reicht das."]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 3"
+
+[[test]]
+id = "de-missing-oae-attached"
+input = "o.ä. Geräte"
+outputs = ["oder ähnliches Geräte"]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 4"
+
+[[test]]
+id = "de-missing-oae-spaced"
+input = "o. ä. Geräte"
+outputs = ["oder ähnliches Geräte"]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 5"
+
+[[test]]
+id = "de-missing-uu-attached"
+input = "u.U. später"
+outputs = ["unter Umständen später"]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 6"
+
+[[test]]
+id = "de-missing-uu-spaced"
+input = "u. U. später"
+outputs = ["unter Umständen später"]
+note = "source: tests/test_de.py::test_german_missing_reviewed_abbreviations row 7"
+
+[[test]]
+id = "de-missing-vgl-sentence-period"
+input = "Siehe vgl."
+outputs = ["Siehe vergleiche."]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_sentence_final_period row 1"
+
+[[test]]
+id = "de-missing-idr-sentence-period"
+input = "Das gilt i.d.R."
+outputs = ["Das gilt in der Regel."]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_sentence_final_period row 2"
+
+[[test]]
+id = "de-missing-oae-sentence-period"
+input = "Geräte o.ä."
+outputs = ["Geräte oder ähnliches."]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_sentence_final_period row 3"
+
+[[test]]
+id = "de-missing-uu-sentence-period"
+input = "Das geschieht u.U."
+outputs = ["Das geschieht unter Umständen."]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_sentence_final_period row 4"
+
+[[test]]
+id = "de-missing-vgl-parentheses"
+input = "(vgl. Abschnitt 2)"
+outputs = ["(vergleiche Abschnitt 2)"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_adjacent_punctuation row 1"
+
+[[test]]
+id = "de-missing-idr-quote"
+input = "\"i.d.R.\", sagte er"
+outputs = ["\"in der Regel\", sagte er"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_adjacent_punctuation row 2"
+
+[[test]]
+id = "de-missing-oae-semicolon"
+input = "o.ä.;"
+outputs = ["oder ähnliches;"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_adjacent_punctuation row 3"
+
+[[test]]
+id = "de-missing-uu-exclamation"
+input = "u.U.!"
+outputs = ["unter Umständen!"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_preserve_adjacent_punctuation row 4"
+
+[[test]]
+id = "de-missing-guard-vergleich"
+input = "vergleich"
+outputs = ["vergleich"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 1"
+
+[[test]]
+id = "de-missing-guard-vergleich-title"
+input = "Vergleich"
+outputs = ["Vergleich"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 2"
+
+[[test]]
+id = "de-missing-guard-prefix"
+input = "xvgl."
+outputs = ["xvgl."]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 3"
+
+[[test]]
+id = "de-missing-guard-domain-idr"
+input = "foo.i.d.R.example"
+outputs = ["foo.i.d.R.example"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 4"
+
+[[test]]
+id = "de-missing-guard-domain-oae"
+input = "domain.o.ä.test"
+outputs = ["domain.o.ä.test"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 5"
+
+[[test]]
+id = "de-missing-guard-prefix-uu"
+input = "xu.U."
+outputs = ["xu.U."]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 6"
+
+[[test]]
+id = "de-missing-guard-url"
+input = "https://example.o.ä.test"
+outputs = ["https://example.o.ä.test"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 7"
+
+[[test]]
+id = "de-missing-guard-email"
+input = "mail@example.o.ä.test"
+outputs = ["mail@example.o.ä.test"]
+note = "source: tests/test_de.py::test_german_missing_abbreviations_do_not_match_longer_tokens row 8"
+
+[[test]]
+id = "de-source-spelling-company"
+input = "Muster GmbH"
+outputs = ["Muster G m b H"]
+note = "source: tests/test_de.py::test_german_source_spelling_policy_remains_explicit row 1"
+
+[[test]]
+id = "de-source-spelling-corporation"
+input = "Siemens AG"
+outputs = ["Siemens A G"]
+note = "source: tests/test_de.py::test_german_source_spelling_policy_remains_explicit row 2"
+
+[[test]]
+id = "de-model-github"
+input = "GitHub"
+outputs = ["GitHub"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 1"
+
+[[test]]
+id = "de-model-pytorch"
+input = "PyTorch"
+outputs = ["PyTorch"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 2"
+
+[[test]]
+id = "de-model-cuda"
+input = "CUDA"
+outputs = ["CUDA"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 3"
+
+[[test]]
+id = "de-model-json"
+input = "JSON"
+outputs = ["JSON"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 4"
+
+[[test]]
+id = "de-model-huggingface"
+input = "HuggingFace"
+outputs = ["HuggingFace"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 5"
+
+[[test]]
+id = "de-model-disney-plus"
+input = "Disney+"
+outputs = ["Disney+"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 6"
+
+[[test]]
+id = "de-model-zero-shot"
+input = "zero-shot"
+outputs = ["zero-shot"]
+note = "source: tests/test_de.py::test_german_model_pronunciation_tokens_are_not_semantically_rewritten row 7"

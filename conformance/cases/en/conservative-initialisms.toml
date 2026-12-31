@@ -1,0 +1,111 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "conservative_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-conservative-ssp"
+input = "SSP"
+outputs = ["S S P"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_spells_high_confidence_unknowns and idempotent row"
+
+[[test]]
+id = "en-conservative-ptm"
+input = "PTM"
+outputs = ["P T M"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_spells_high_confidence_unknowns and idempotent row"
+
+[[test]]
+id = "en-conservative-hprd"
+input = "HPRD"
+outputs = ["H P R D"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_spells_high_confidence_unknowns"
+
+[[test]]
+id = "en-conservative-bcr"
+input = "BCR"
+outputs = ["B C R"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_spells_high_confidence_unknowns and idempotent row"
+
+[[test]]
+id = "en-conservative-tst"
+input = "TST"
+outputs = ["T S T"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_spells_high_confidence_unknowns and idempotent row"
+
+[[test]]
+id = "en-conservative-world-first"
+input = "WORLD FIRST FILM GETS TOP PRIZE AT CANNES"
+outputs = ["WORLD FIRST FILM GETS TOP PRIZE AT CANNES"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-quick-fox"
+input = "THE QUICK BROWN FOX"
+outputs = ["THE QUICK BROWN FOX"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases and tests/test_initialism_false_positives.py::test_conservative_mode_preserves_uppercase_prose_runs rows 3-4"
+
+[[test]]
+id = "en-conservative-lexical-acronyms"
+input = "NASA NATO FIFA UNESCO"
+outputs = ["NASA NATO FIFA UNESCO"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-roman-numerals"
+input = "IV VI XIX MCMLXXXIX"
+outputs = ["IV VI XIX MCMLXXXIX"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-structured-codes"
+input = "ISO-9001 A-123 ABC123 A320 FW-1.2.3 WH-1000XM4"
+outputs = ["ISO-9001 A-123 ABC123 A320 FW-1.2.3 WH-1000XM4"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-stock-symbols"
+input = "AAPL NVDA AMD"
+outputs = ["AAPL NVDA AMD"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-mixed-proper-names"
+input = "Lviv Aceh Mpa Enn PlayStation"
+outputs = ["Lviv Aceh Mpa Enn PlayStation"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-short-words"
+input = "IN AS AT TO OR NO"
+outputs = ["IN AS AT TO OR NO"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_preserves_safety_cases"
+
+[[test]]
+id = "en-conservative-bbc-tst"
+input = "BBC TST"
+outputs = ["B B C T S T"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_keeps_registered_precedence_and_speech_policy row 1"
+
+[[test]]
+id = "en-conservative-mit-ceo"
+input = "MIT CEO"
+outputs = ["Massachusetts Institute of Technology chief executive officer"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_conservative_mode_keeps_registered_precedence_and_speech_policy row 2"
+
+
+[[test]]
+id = "en-conservative-unicode-ngo"
+input = "éNGOé"
+outputs = ["éNGOé"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_unicode_neighbors_do_not_extend_or_throw row 1"
+
+[[test]]
+id = "en-conservative-unicode-tst"
+input = "Ω TST Ω"
+outputs = ["Ω T S T Ω"]
+note = "source: tests/test_conservative_undotted_initialisms.py::test_unicode_neighbors_do_not_extend_or_throw row 2"

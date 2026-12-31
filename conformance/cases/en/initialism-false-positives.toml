@@ -1,0 +1,284 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "conservative_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-false-token-why"
+input = "WHY"
+outputs = ["WHY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-try"
+input = "TRY"
+outputs = ["TRY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-fly"
+input = "FLY"
+outputs = ["FLY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-cry"
+input = "CRY"
+outputs = ["CRY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-my"
+input = "MY"
+outputs = ["MY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-by"
+input = "BY"
+outputs = ["BY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-smith"
+input = "SMITH"
+outputs = ["SMITH"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-thy"
+input = "THY"
+outputs = ["THY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-not"
+input = "NOT"
+outputs = ["NOT"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-gym"
+input = "GYM"
+outputs = ["GYM"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-lynx"
+input = "LYNX"
+outputs = ["LYNX"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-crypt"
+input = "CRYPT"
+outputs = ["CRYPT"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-sync"
+input = "SYNC"
+outputs = ["SYNC"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-world"
+input = "WORLD"
+outputs = ["WORLD"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-first"
+input = "FIRST"
+outputs = ["FIRST"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-final"
+input = "FINAL"
+outputs = ["FINAL"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-results"
+input = "RESULTS"
+outputs = ["RESULTS"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-token-pending"
+input = "PENDING"
+outputs = ["PENDING"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_ordinary_uppercase_words; input is the token parameter"
+
+[[test]]
+id = "en-false-run-why-not-try"
+input = "WHY NOT TRY"
+outputs = ["WHY NOT TRY"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_uppercase_prose_runs; input is the source parameter"
+
+[[test]]
+id = "en-false-run-final-results-pending"
+input = "FINAL RESULTS PENDING"
+outputs = ["FINAL RESULTS PENDING"]
+note = "source: tests/test_initialism_false_positives.py::test_conservative_mode_preserves_uppercase_prose_runs; input is the source parameter"
+
+[[test]]
+id = "en-false-honorific-dr-smith"
+input = "DR SMITH"
+outputs = ["Doctor SMITH"]
+note = "source: tests/test_initialism_false_positives.py::test_reviewed_honorific_can_expand_without_spelling_the_surname"
+
+[[test]]
+id = "en-false-two-letter-in"
+input = "IN"
+outputs = ["IN"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-as"
+input = "AS"
+outputs = ["AS"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-at"
+input = "AT"
+outputs = ["AT"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-to"
+input = "TO"
+outputs = ["TO"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-or"
+input = "OR"
+outputs = ["OR"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-no"
+input = "NO"
+outputs = ["NO"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-pa"
+input = "PA"
+outputs = ["PA"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-md"
+input = "MD"
+outputs = ["MD"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-dc"
+input = "DC"
+outputs = ["DC"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-ca"
+input = "CA"
+outputs = ["CA"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-two-letter-aa"
+input = "AA"
+outputs = ["AA"]
+note = "source: tests/test_initialism_false_positives.py::test_unknown_two_letter_forms_are_not_guessed; input is the token parameter"
+
+[[test]]
+id = "en-false-structured-aapl"
+input = "AAPL"
+outputs = ["AAPL"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-nvda"
+input = "NVDA"
+outputs = ["NVDA"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-amd"
+input = "AMD"
+outputs = ["AMD"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-iso-9001"
+input = "ISO-9001"
+outputs = ["ISO-9001"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-abc-123"
+input = "ABC-123"
+outputs = ["ABC-123"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-hh-gt"
+input = "HH-GT"
+outputs = ["HH-GT"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-a-123"
+input = "A-123"
+outputs = ["A-123"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-wh-1000xm4"
+input = "WH-1000XM4"
+outputs = ["WH-1000XM4"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-xix"
+input = "XIX"
+outputs = ["XIX"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-structured-mcmlxxxix"
+input = "MCMLXXXIX"
+outputs = ["MCMLXXXIX"]
+note = "source: tests/test_initialism_false_positives.py::test_structured_and_protected_forms_are_not_claimed_by_conservative_fallback; input is the source parameter"
+
+[[test]]
+id = "en-false-lexical-nasa"
+input = "NASA"
+outputs = ["NASA"]
+note = "source: tests/test_initialism_false_positives.py::test_lexical_acronyms_remain_lexical; input is the source parameter"
+
+[[test]]
+id = "en-false-lexical-nato"
+input = "NATO"
+outputs = ["NATO"]
+note = "source: tests/test_initialism_false_positives.py::test_lexical_acronyms_remain_lexical; input is the source parameter"
+
+[[test]]
+id = "en-false-lexical-fifa"
+input = "FIFA"
+outputs = ["FIFA"]
+note = "source: tests/test_initialism_false_positives.py::test_lexical_acronyms_remain_lexical; input is the source parameter"
+
+[[test]]
+id = "en-false-lexical-unesco"
+input = "UNESCO"
+outputs = ["UNESCO"]
+note = "source: tests/test_initialism_false_positives.py::test_lexical_acronyms_remain_lexical; input is the source parameter"

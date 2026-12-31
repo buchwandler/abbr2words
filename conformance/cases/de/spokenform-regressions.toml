@@ -1,0 +1,44 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "de"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "de-spoken-ip-address"
+input = "IP-Adresse"
+outputs = ["I P Adresse"]
+note = "source: tests/test_de_spokenform_regressions.py::test_german_spokenform_lexical_regressions row 1"
+
+[[test]]
+id = "de-spoken-ip"
+input = "IP"
+outputs = ["I P"]
+note = "source: tests/test_de_spokenform_regressions.py::test_german_spokenform_lexical_regressions row 2"
+
+[[test]]
+id = "de-spoken-iban"
+input = "IBAN"
+outputs = ["IBAN"]
+note = "source: tests/test_de_spokenform_regressions.py::test_german_spokenform_lexical_regressions row 3"
+
+[[test]]
+id = "de-spoken-lts"
+input = "LTS"
+outputs = ["L T S"]
+note = "source: tests/test_de_spokenform_regressions.py::test_german_spokenform_lexical_regressions row 4"
+
+[[test]]
+id = "de-spoken-century"
+input = "15. Jh."
+outputs = ["15. Jahrhundert."]
+note = "source: tests/test_de_spokenform_regressions.py::test_german_spokenform_lexical_regressions row 5"
+
+[[test]]
+id = "de-spoken-ip-address-sentence"
+input = "Die IP-Adresse ist bekannt."
+outputs = ["Die I P Adresse ist bekannt."]
+note = "source: tests/test_de_spokenform_regressions.py::test_ip_address_is_an_exact_entry_not_a_boundary_relaxation result text; replacement offsets remain Python-only"

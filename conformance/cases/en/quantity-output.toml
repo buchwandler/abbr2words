@@ -1,0 +1,170 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-quantity-usd-prefix"
+input = "$12.50"
+outputs = ["$12.50"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 1"
+
+[[test]]
+id = "en-quantity-usd-spaced-prefix"
+input = "$ 12.50"
+outputs = ["$ 12.50"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 2"
+
+[[test]]
+id = "en-quantity-usd-grouped"
+input = "$30,000.10"
+outputs = ["$30,000.10"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 3"
+
+[[test]]
+id = "en-quantity-usd-suffix"
+input = "12.50$"
+outputs = ["12.50$"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 4"
+
+[[test]]
+id = "en-quantity-usd-spaced-suffix"
+input = "12.50 $"
+outputs = ["12.50 $"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 5"
+
+[[test]]
+id = "en-quantity-usd-code-prefix"
+input = "USD 12.50"
+outputs = ["USD 12.50"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 6"
+
+[[test]]
+id = "en-quantity-usd-code-suffix"
+input = "12.50 USD"
+outputs = ["12.50 USD"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 7"
+
+[[test]]
+id = "en-quantity-usd-code-grouped"
+input = "30,000.10 USD"
+outputs = ["30,000.10 USD"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 8"
+
+[[test]]
+id = "en-quantity-pound-symbol"
+input = "£1.01"
+outputs = ["£1.01"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 9"
+
+[[test]]
+id = "en-quantity-pound-code-prefix"
+input = "GBP 1.01"
+outputs = ["GBP 1.01"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 10"
+
+[[test]]
+id = "en-quantity-pound-code-suffix"
+input = "1.01 GBP"
+outputs = ["1.01 GBP"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 11"
+
+[[test]]
+id = "en-quantity-euro-symbol"
+input = "€2"
+outputs = ["€2"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 12"
+
+[[test]]
+id = "en-quantity-euro-code-prefix"
+input = "EUR 2"
+outputs = ["EUR 2"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 13"
+
+[[test]]
+id = "en-quantity-euro-code-suffix"
+input = "2 EUR"
+outputs = ["2 EUR"]
+note = "source: tests/test_quantity_matches.py::test_english_currency_matches_preserve_identity_and_offsets row 14"
+
+[[test]]
+id = "en-temperature-alias-c-period"
+input = "C."
+outputs = ["C."]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 1"
+
+[[test]]
+id = "en-temperature-alias-f-period"
+input = "F."
+outputs = ["F."]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 2"
+
+[[test]]
+id = "en-temperature-alias-plan-c"
+input = "Plan C."
+outputs = ["Plan C."]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 3"
+
+[[test]]
+id = "en-temperature-alias-press-f"
+input = "Press F."
+outputs = ["Press F."]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 4"
+
+[[test]]
+id = "en-temperature-alias-attached-c"
+input = "abcC"
+outputs = ["abcC"]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 5"
+
+[[test]]
+id = "en-temperature-alias-celsius"
+input = "Celsius"
+outputs = ["Celsius"]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 6"
+
+[[test]]
+id = "en-temperature-alias-fahrenheit"
+input = "Fahrenheit"
+outputs = ["Fahrenheit"]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_aliases_require_numeric_evidence row 7"
+
+[[test]]
+id = "en-temperature-repeated"
+input = "37 c. and 37 c."
+outputs = ["37 degree Celsius and 37 degree Celsius."]
+note = "source: tests/test_quantity_matches.py::test_english_temperature_repeated_occurrences_expand_independently"
+
+[[test]]
+id = "en-quantity-code-7b"
+input = "7B"
+outputs = ["7B"]
+note = "source: tests/test_quantity_matches.py::test_separator_required_units_do_not_claim_compact_identifier_codes row 1"
+
+[[test]]
+id = "en-quantity-code-2b"
+input = "2B"
+outputs = ["2B"]
+note = "source: tests/test_quantity_matches.py::test_separator_required_units_do_not_claim_compact_identifier_codes row 2"
+
+[[test]]
+id = "en-quantity-code-45b"
+input = "45B"
+outputs = ["45B"]
+note = "source: tests/test_quantity_matches.py::test_separator_required_units_do_not_claim_compact_identifier_codes row 3"
+
+[[test]]
+id = "en-quantity-code-3a"
+input = "3A"
+outputs = ["3A"]
+note = "source: tests/test_quantity_matches.py::test_separator_required_units_do_not_claim_compact_identifier_codes row 4"
+
+[[test]]
+id = "en-quantity-code-5k"
+input = "5K"
+outputs = ["5K"]
+note = "source: tests/test_quantity_matches.py::test_separator_required_units_do_not_claim_compact_identifier_codes row 5"

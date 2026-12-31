@@ -1,0 +1,284 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-generic-dotted-ed"
+input = "E.D."
+outputs = ["E D."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 1"
+
+[[test]]
+id = "en-generic-dotted-jh"
+input = "J.H."
+outputs = ["J H."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 2"
+
+[[test]]
+id = "en-generic-dotted-cw"
+input = "C.W."
+outputs = ["C W."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 3"
+
+[[test]]
+id = "en-generic-dotted-gr"
+input = "G.R."
+outputs = ["G R."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 4"
+
+[[test]]
+id = "en-generic-dotted-fcscj"
+input = "F.C.S.C.J."
+outputs = ["F C S C J."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 5"
+
+[[test]]
+id = "en-generic-dotted-cope-ed"
+input = "Cope, E.D. 1862."
+outputs = ["Cope, E D 1862."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 6"
+
+[[test]]
+id = "en-generic-dotted-connell-jh"
+input = "Connell, J.H. 1978."
+outputs = ["Connell, J H 1978."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 7"
+
+[[test]]
+id = "en-generic-dotted-mason-cw"
+input = "Mason, C.W. (1911)."
+outputs = ["Mason, C W (1911)."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 8"
+
+[[test]]
+id = "en-generic-dotted-rumsiene-gr"
+input = "Rumsiene, G.R.; Rumsas (2014)."
+outputs = ["Rumsiene, G R; Rumsas (2014)."]
+note = "source: tests/test_initialisms.py::test_generic_dotted_initialisms_expand_source_graphemes row 9"
+
+[[test]]
+id = "en-generic-boundary-prefix"
+input = "fooE.D."
+outputs = ["fooE.D."]
+note = "source: tests/test_initialisms.py::test_generic_initialism_fallback_is_bounded row 1"
+
+[[test]]
+id = "en-generic-boundary-suffix"
+input = "E.D.foo"
+outputs = ["E.D.foo"]
+note = "source: tests/test_initialisms.py::test_generic_initialism_fallback_is_bounded row 2"
+
+[[test]]
+id = "en-generic-boundary-version"
+input = "1.2.3"
+outputs = ["1.2.3"]
+note = "source: tests/test_initialisms.py::test_generic_initialism_fallback_is_bounded row 3"
+
+[[test]]
+id = "en-generic-boundary-vversion"
+input = "v1.2.3"
+outputs = ["v1.2.3"]
+note = "source: tests/test_initialisms.py::test_generic_initialism_fallback_is_bounded row 4"
+
+[[test]]
+id = "en-generic-boundary-domain"
+input = "example.com"
+outputs = ["example.com"]
+note = "source: tests/test_initialisms.py::test_generic_initialism_fallback_is_bounded row 5"
+
+[[test]]
+id = "en-generic-sentence-punctuation"
+input = "He signed J.H."
+outputs = ["He signed J H."]
+note = "source: tests/test_initialisms.py::test_initialism_fallback_preserves_sentence_punctuation_and_source_offsets; replacement offsets remain Python-only"
+
+[[test]]
+id = "en-generic-registered-priority"
+input = "e.g. E.G. U.S. M.S."
+outputs = ["for example E G U S M S."]
+note = "source: tests/test_initialisms.py::test_registered_entries_outrank_generic_initialism_fallback; provenance remains Python-only"
+
+[[test]]
+id = "en-case-split-see-eg"
+input = "See, e.g., Appendix A."
+outputs = ["See, for example, Appendix A."]
+note = "source: tests/test_initialisms.py::test_english_case_split_and_i_d_policy row 1"
+
+[[test]]
+id = "en-case-split-gibson-eg"
+input = "Gibson, E.G. (1973)."
+outputs = ["Gibson, E G (1973)."]
+note = "source: tests/test_initialisms.py::test_english_case_split_and_i_d_policy row 2"
+
+[[test]]
+id = "en-case-split-archer-eg"
+input = "E.G. Archer"
+outputs = ["E G Archer"]
+note = "source: tests/test_initialisms.py::test_english_case_split_and_i_d_policy row 3"
+
+[[test]]
+id = "en-case-split-show-id"
+input = "Show your I.D."
+outputs = ["Show your I D."]
+note = "source: tests/test_initialisms.py::test_english_case_split_and_i_d_policy row 4"
+
+[[test]]
+id = "en-case-split-cresswell-id"
+input = "Cresswell, I.D. (1995)."
+outputs = ["Cresswell, I D (1995)."]
+note = "source: tests/test_initialisms.py::test_english_case_split_and_i_d_policy row 5"
+
+[[test]]
+id = "en-compass-south-main"
+input = "123 S. Main St."
+outputs = ["123 South Main Street."]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 1"
+
+[[test]]
+id = "en-compass-west-42nd"
+input = "500 W. 42nd St."
+outputs = ["500 West 42nd Street."]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 2"
+
+[[test]]
+id = "en-compass-blanchard-name"
+input = "George S. Blanchard"
+outputs = ["George S Blanchard"]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 3"
+
+[[test]]
+id = "en-compass-wittner-name"
+input = "Lawrence S. Wittner"
+outputs = ["Lawrence S Wittner"]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 4"
+
+[[test]]
+id = "en-compass-young-name"
+input = "Tom W. Young"
+outputs = ["Tom W Young"]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 5"
+
+[[test]]
+id = "en-compass-staphylococcus-guard"
+input = "S. aureus"
+outputs = ["S. aureus"]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 6"
+
+[[test]]
+id = "en-compass-meningitidis-guard"
+input = "N. meningitidis"
+outputs = ["N. meningitidis"]
+note = "source: tests/test_initialisms.py::test_compass_context_is_positive_and_biological_names_are_protected row 7; tests/test_units.py::test_scientific_single_letter_symbols_do_not_claim_lexical_text row 3"
+
+[[test]]
+id = "en-geographic-washington-dc"
+input = "Washington, D.C."
+outputs = ["Washington, District of Columbia."]
+note = "source: tests/test_initialisms.py::test_geographic_abbreviations_are_conservative row 1"
+
+[[test]]
+id = "en-geographic-dc-name-guard"
+input = "Metz, D.C.; Jensen, R.T."
+outputs = ["Metz, D C; Jensen, R T."]
+note = "source: tests/test_initialisms.py::test_geographic_abbreviations_are_conservative row 2"
+
+[[test]]
+id = "en-geographic-la-name-guard"
+input = "Levine, L.A. (2006)."
+outputs = ["Levine, L A (2006)."]
+note = "source: tests/test_initialisms.py::test_geographic_abbreviations_are_conservative row 3"
+
+[[test]]
+id = "en-id-en-dotted"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "dotted_only"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en mode=dotted_only"
+
+[[test]]
+id = "en-id-en-spell-undotted"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "spell_undotted"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en mode=spell_undotted"
+
+[[test]]
+id = "en-id-en-conservative"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "conservative_undotted"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en mode=conservative_undotted"
+
+[[test]]
+id = "en-id-us-dotted"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+locale = "en-us"
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "dotted_only"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en-us mode=dotted_only"
+
+[[test]]
+id = "en-id-us-spell-undotted"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+locale = "en-us"
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "spell_undotted"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en-us mode=spell_undotted"
+
+[[test]]
+id = "en-id-us-conservative"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+locale = "en-us"
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "conservative_undotted"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en-us mode=conservative_undotted"
+
+[[test]]
+id = "en-id-gb-dotted"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+locale = "en-gb"
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "dotted_only"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en-gb mode=dotted_only"
+
+[[test]]
+id = "en-id-gb-spell-undotted"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+locale = "en-gb"
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "spell_undotted"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en-gb mode=spell_undotted"
+
+[[test]]
+id = "en-id-gb-conservative"
+input = "ID, IDs, ID's, ID’s, IDs', IDs’."
+locale = "en-gb"
+outputs = ["I D, I Ds, I D's, I D’s, I Ds', I Ds’."]
+initialism_mode = "conservative_undotted"
+note = "source: tests/test_initialisms.py::test_english_id_forms_expand_in_all_modes locale=en-gb mode=conservative_undotted"
+
+[[test]]
+id = "en-id-boundary-dotted"
+input = "I.D.; id; ID123; wordID; IDword; ART NASA WORLD."
+outputs = ["I D; id; ID123; wordID; IDword; ART NASA WORLD."]
+initialism_mode = "dotted_only"
+note = "source: tests/test_initialisms.py::test_english_id_boundaries_and_other_initialism_modes dotted_only"
+
+[[test]]
+id = "en-id-boundary-spell-undotted"
+input = "I.D.; id; ID123; wordID; IDword; ART NASA WORLD."
+initialism_mode = "spell_undotted"
+outputs = ["I D; id; ID123; wordID; IDword; A R T N A S A W O R L D."]
+note = "source: tests/test_initialisms.py::test_english_id_boundaries_and_other_initialism_modes spell_undotted"
+
+[[test]]
+id = "en-id-boundary-conservative"
+input = "I.D.; id; ID123; wordID; IDword; ART NASA WORLD."
+initialism_mode = "conservative_undotted"
+outputs = ["I D; id; ID123; wordID; IDword; ART NASA WORLD."]
+note = "source: tests/test_initialisms.py::test_english_id_boundaries_and_other_initialism_modes conservative_undotted"

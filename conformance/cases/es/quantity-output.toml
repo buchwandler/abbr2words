@@ -1,0 +1,80 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "es"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "es-quantity-euro-suffix-code"
+input = "12,80 EUR"
+outputs = ["12,80 EUR"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 1; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 1"
+
+[[test]]
+id = "es-quantity-euro-prefix-code"
+input = "EUR 12,80"
+outputs = ["EUR 12,80"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 2; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 2"
+
+[[test]]
+id = "es-quantity-euro-suffix-symbol"
+input = "12,80 €"
+outputs = ["12,80 €"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 3; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 3"
+
+[[test]]
+id = "es-quantity-euro-prefix-symbol"
+input = "€12,80"
+outputs = ["€12,80"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 4; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 4"
+
+[[test]]
+id = "es-quantity-usd-suffix-code"
+input = "10 USD"
+outputs = ["10 USD"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 5; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 5"
+
+[[test]]
+id = "es-quantity-usd-prefix-code"
+input = "USD 10"
+outputs = ["USD 10"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 6; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 6"
+
+[[test]]
+id = "es-quantity-usd-suffix-symbol"
+input = "10 $"
+outputs = ["10 $"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 7; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 7"
+
+[[test]]
+id = "es-quantity-usd-prefix-symbol"
+input = "$10"
+outputs = ["$10"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 8; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 8"
+
+[[test]]
+id = "es-quantity-pound-suffix-code"
+input = "5 GBP"
+outputs = ["5 GBP"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 9; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 9"
+
+[[test]]
+id = "es-quantity-pound-prefix-code"
+input = "GBP 5"
+outputs = ["GBP 5"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 10; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 10"
+
+[[test]]
+id = "es-quantity-pound-suffix-symbol"
+input = "5 £"
+outputs = ["5 £"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 11; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 11"
+
+[[test]]
+id = "es-quantity-pound-prefix-symbol"
+input = "£5"
+outputs = ["£5"]
+note = "source: tests/test_es.py::test_spanish_structured_currency_matches_preserve_identity_and_offsets row 12; tests/test_quantity_matches.py::test_spanish_currency_matches_preserve_source_identity row 12"

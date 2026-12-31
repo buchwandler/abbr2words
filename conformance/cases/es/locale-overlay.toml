@@ -1,0 +1,75 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "es"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "es-blvd-base-overlay"
+input = "Blvd. Juárez"
+outputs = ["Bulevar Juárez"]
+note = "source: tests/test_locale_overlays.py::test_mexican_spanish_blvd_overlay_is_local_to_es base locale; tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 1"
+
+[[test]]
+id = "es-mx-blvd-overlay"
+input = "Blvd. Juárez"
+locale = "es_MX"
+outputs = ["Boulevard Juárez"]
+note = "source: tests/test_locale_overlays.py::test_mexican_spanish_blvd_overlay_is_local_to_es_mx"
+
+[[test]]
+id = "es-mtro-lopez"
+input = "Mtro. López"
+outputs = ["maestro López"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 2"
+
+[[test]]
+id = "es-gral-diaz"
+input = "Gral. Díaz"
+outputs = ["general Díaz"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 3"
+
+[[test]]
+id = "es-fisico-marker"
+input = "Fís. 2"
+outputs = ["físico 2"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 4"
+
+[[test]]
+id = "es-pt-president"
+input = "Pte. Fox"
+outputs = ["presidente Fox"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 5"
+
+[[test]]
+id = "es-fabrica-marker"
+input = "Fca. 4"
+outputs = ["fábrica 4"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 6"
+
+[[test]]
+id = "es-number-no"
+input = "No. 12"
+outputs = ["número 12"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 7"
+
+[[test]]
+id = "es-number-nordinal"
+input = "N.º 12"
+outputs = ["número 12"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 8"
+
+[[test]]
+id = "es-number-no-guard"
+input = "No. idea"
+outputs = ["No. idea"]
+note = "source: tests/test_es.py::test_high_confidence_spanish_entries_and_numeric_number_marker row 9"
+
+[[test]]
+id = "es-march-month"
+input = "mar."
+outputs = ["marzo."]
+note = "source: tests/test_es.py::test_spanish_lexical_collision_and_numeric_duration_policy_are_preserved"

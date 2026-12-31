@@ -1,0 +1,231 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "en"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "en-unit-inches-long"
+input = "12 in long"
+outputs = ["12 inch long"]
+note = "source: tests/test_units.py::test_english_in_unit_and_preposition_collision row 1"
+
+[[test]]
+id = "en-unit-inches-pipe"
+input = "a 12 in pipe"
+outputs = ["a 12 inch pipe"]
+note = "source: tests/test_units.py::test_english_in_unit_and_preposition_collision row 2"
+
+[[test]]
+id = "en-unit-in-preposition-emergency"
+input = "911 in an emergency"
+outputs = ["911 in an emergency"]
+note = "source: tests/test_units.py::test_english_in_unit_and_preposition_collision row 3"
+
+[[test]]
+id = "en-unit-in-preposition-box"
+input = "3 in the box"
+outputs = ["3 in the box"]
+note = "source: tests/test_units.py::test_english_in_unit_and_preposition_collision row 4"
+
+[[test]]
+id = "en-unit-year-clareen"
+input = "1992 in Clareen"
+outputs = ["1992 in Clareen"]
+note = "source: tests/test_units.py::test_english_year_like_values_do_not_claim_lexical_in_as_inches row 1"
+
+[[test]]
+id = "en-unit-year-istanbul"
+input = "1977 in Istanbul"
+outputs = ["1977 in Istanbul"]
+note = "source: tests/test_units.py::test_english_year_like_values_do_not_claim_lexical_in_as_inches row 2"
+
+[[test]]
+id = "en-unit-year-london"
+input = "2002 in London"
+outputs = ["2002 in London"]
+note = "source: tests/test_units.py::test_english_year_like_values_do_not_claim_lexical_in_as_inches row 3"
+
+[[test]]
+id = "en-unit-year-context"
+input = "10 in 2002"
+outputs = ["10 in 2002"]
+note = "source: tests/test_units.py::test_english_year_like_values_do_not_claim_lexical_in_as_inches row 4"
+
+[[test]]
+id = "en-unit-grouped-decimal-inches"
+input = "30,000.10 in."
+outputs = ["30,000.10 inch"]
+note = "source: tests/test_units.py::test_english_grouped_decimal_units_expand_lexically row 1"
+
+[[test]]
+id = "en-unit-grouped-decimal-feet"
+input = "30,000.10 ft."
+outputs = ["30,000.10 foot"]
+note = "source: tests/test_units.py::test_english_grouped_decimal_units_expand_lexically row 2"
+
+[[test]]
+id = "en-unit-grouped-decimal-kilograms"
+input = "30,000.10 kg"
+outputs = ["30,000.10 kilogram"]
+note = "source: tests/test_units.py::test_english_grouped_decimal_units_expand_lexically row 3"
+
+[[test]]
+id = "en-unit-standalone-m"
+input = "m"
+outputs = ["m"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 1"
+
+[[test]]
+id = "en-unit-standalone-g"
+input = "g"
+outputs = ["g"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 2"
+
+[[test]]
+id = "en-unit-standalone-h"
+input = "h"
+outputs = ["h"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 3"
+
+[[test]]
+id = "en-unit-standalone-s"
+input = "s"
+outputs = ["s"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 4"
+
+[[test]]
+id = "en-unit-standalone-c"
+input = "C"
+outputs = ["C"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 5"
+
+[[test]]
+id = "en-unit-standalone-f"
+input = "F"
+outputs = ["F"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 6"
+
+[[test]]
+id = "en-unit-standalone-b"
+input = "B"
+outputs = ["B"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 7"
+
+[[test]]
+id = "en-unit-standalone-t"
+input = "T"
+outputs = ["T"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 8"
+
+[[test]]
+id = "en-unit-standalone-section-g"
+input = "section g"
+outputs = ["section g"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 9"
+
+[[test]]
+id = "en-unit-standalone-m-s"
+input = "m/s"
+outputs = ["m/s"]
+note = "source: tests/test_units.py::test_standalone_symbols_and_partial_compounds_are_unchanged row 10"
+
+[[test]]
+id = "en-unit-suffix-comma"
+input = "500 g,"
+outputs = ["500 gram,"]
+note = "source: tests/test_units.py::test_complete_units_preserve_suffix_and_expand_as_one_expression row 1"
+
+[[test]]
+id = "en-unit-suffix-period"
+input = "500 g."
+outputs = ["500 gram."]
+note = "source: tests/test_units.py::test_complete_units_preserve_suffix_and_expand_as_one_expression row 2"
+
+[[test]]
+id = "en-unit-speed-compound"
+input = "5 km/h"
+outputs = ["5 kilometer per hour"]
+note = "source: tests/test_units.py::test_complete_units_preserve_suffix_and_expand_as_one_expression row 3"
+
+[[test]]
+id = "en-unit-square-meter"
+input = "20 m²"
+outputs = ["20 square meter"]
+note = "source: tests/test_units.py::test_complete_units_preserve_suffix_and_expand_as_one_expression row 4"
+
+[[test]]
+id = "en-unit-degree-celsius"
+input = "20 °C"
+outputs = ["20 degree Celsius"]
+note = "source: tests/test_units.py::test_complete_units_preserve_suffix_and_expand_as_one_expression row 5"
+
+[[test]]
+id = "en-unit-near-miss-upper-g"
+input = "500 G"
+outputs = ["500 G"]
+note = "source: tests/test_units.py::test_case_sensitive_near_misses_and_attached_words row 1"
+
+[[test]]
+id = "en-unit-near-miss-attached"
+input = "500kgtest"
+outputs = ["500kgtest"]
+note = "source: tests/test_units.py::test_case_sensitive_near_misses_and_attached_words row 2"
+
+[[test]]
+id = "en-unit-vitamin-c"
+input = "vitamin C"
+outputs = ["vitamin C"]
+note = "source: tests/test_units.py::test_case_sensitive_near_misses_and_attached_words row 3"
+
+[[test]]
+id = "en-unit-model-t"
+input = "Model T"
+outputs = ["Model T"]
+note = "source: tests/test_units.py::test_case_sensitive_near_misses_and_attached_words row 4"
+
+[[test]]
+id = "en-unit-plan-b"
+input = "Plan B"
+outputs = ["Plan B"]
+note = "source: tests/test_units.py::test_case_sensitive_near_misses_and_attached_words row 5"
+
+[[test]]
+id = "en-unit-scientific-plan-a"
+input = "A plan"
+outputs = ["A plan"]
+note = "source: tests/test_units.py::test_scientific_single_letter_symbols_do_not_claim_lexical_text row 1"
+
+[[test]]
+id = "en-unit-scientific-plan-a-capitalized"
+input = "Plan A"
+outputs = ["Plan A"]
+note = "source: tests/test_units.py::test_scientific_single_letter_symbols_do_not_claim_lexical_text row 2"
+
+
+[[test]]
+id = "en-unit-scientific-vitamin-m"
+input = "Vitamin M"
+outputs = ["Vitamin M"]
+note = "source: tests/test_units.py::test_scientific_single_letter_symbols_do_not_claim_lexical_text row 4"
+
+[[test]]
+id = "en-unit-scientific-model-w"
+input = "model W"
+outputs = ["model W"]
+note = "source: tests/test_units.py::test_scientific_single_letter_symbols_do_not_claim_lexical_text row 5"
+
+[[test]]
+id = "en-unit-direction-north-main"
+input = "123 N. Main St."
+outputs = ["123 North Main Street."]
+note = "source: tests/test_units.py::test_directional_abbreviations_win_over_periodic_unit_symbols row 1"
+
+[[test]]
+id = "en-unit-direction-west-main"
+input = "123 W. Main St."
+outputs = ["123 West Main Street."]
+note = "source: tests/test_units.py::test_directional_abbreviations_win_over_periodic_unit_symbols row 2"

@@ -1,0 +1,27 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "zh_CN"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "zh-number-marker"
+input = "№12"
+outputs = ["编号12"]
+note = "source: tests/test_zh.py::test_chinese_reviewed_abbreviations row 1"
+
+[[test]]
+id = "zh-reference-word-guard"
+input = "页 12"
+outputs = ["页 12"]
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations row 1"
+
+[[test]]
+id = "zh-distance-kilometer"
+input = "5 km"
+outputs = ["5 公里"]
+locale = "zh_CN"
+note = "source: tests/test_zh.py::test_chinese_mainland_language_aliases row 1"

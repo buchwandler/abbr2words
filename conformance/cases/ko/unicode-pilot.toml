@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "ko"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "ko-number-marker"
+input = "№12"
+outputs = ["번호12"]
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations row 1"
+
+[[test]]
+id = "ko-beon-numeric-guard"
+input = "1번"
+outputs = ["1번"]
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation row 1"
+
+[[test]]
+id = "ko-celsius-quantity"
+input = "20°C"
+outputs = ["섭씨 20도"]
+note = "source: tests/test_ko.py::test_korean_quantity_templates row 1"

@@ -1,0 +1,348 @@
+schema_version = 1
+case_version = 1
+
+[locales.am]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ar]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/ar/unicode-pilot.toml"]
+required_ids = []
+[locales.az]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.be]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.bg]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.bn]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ca]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ce]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.cs]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.cy]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.da]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.de]
+maturity = "stable"
+required_files = ["cases/de/context.toml", "cases/de/guards.toml", "cases/de/initialism-regression.toml", "cases/de/units-regression.toml", "cases/de/quantity-output.toml", "cases/de/regression-outputs.toml", "cases/de/spokenform-regressions.toml"]
+optional_files = []
+required_ids = ["de-fr-person-context", "de-fr-weekday-context", "de-fr-context-disabled", "de-minimum-context", "de-minute-name-preserved", "de-minimum-upper-guard", "de-st-name-context", "de-st-ordinary-word-guard", "de-locale-initialisms-registered", "de-hyphen-zdf-sendung", "de-code-fw-version", "de-unit-dotted-min-comma", "de-quantity-code-lower-ma", "de-quantity-magnitude-context", "de-compound-zb-attached", "de-high-confidence-section", "de-missing-guard-url", "de-model-github", "de-spoken-ip-address", "de-spoken-century"]
+[locales.el]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.en]
+maturity = "stable"
+required_files = ["cases/en/abbreviations.toml", "cases/en/guards.toml", "cases/en/initialisms.toml", "cases/en/initialisms-regression.toml", "cases/en/conservative-initialisms.toml", "cases/en/initialism-false-positives.toml", "cases/en/initialism-default-policy.toml", "cases/en/units-regression.toml", "cases/en/quantity-output.toml", "cases/en/undotted-initialisms.toml"]
+optional_files = []
+required_ids = [
+  "en-mr-doron", "en-title-doctor", "en-title-doctor-ann", "en-title-mrs", "en-title-ms",
+  "en-title-professor", "en-volume-six", "en-volume-fifty", "en-versus-tigers-yankees",
+  "en-ltd-acme", "en-ltd-inc-acme", "en-guard-doctor-variable", "en-guard-doctor-equals",
+  "en-guard-volume-fragment", "en-guard-ltd-fragment", "en-guard-ltd-inc",
+  "en-bibliographic-pages-dotted", "en-bibliographic-pages-undotted", "en-bibliographic-editors",
+  "en-spell-pages-dotted", "en-spell-pages-undotted", "en-spell-editors",
+  "en-guard-editors-ordinary", "en-generic-dotted-ed", "en-id-en-dotted",
+  "en-compass-south-main", "en-geographic-washington-dc", "en-id-boundary-spell-undotted",
+  "en-conservative-tst", "en-conservative-quick-fox", "en-conservative-unicode-tst",
+  "en-false-token-why", "en-false-run-final-results-pending", "en-false-honorific-dr-smith",
+  "en-false-two-letter-md", "en-false-structured-iso-9001", "en-false-lexical-unesco",
+  "en-locale-initialisms-registered", "en-locale-zdf-isolation", "en-lower-aliases-explicit-lower-case",
+  "en-unit-inches-long", "en-unit-speed-compound", "en-unit-direction-north-main",
+  "en-quantity-usd-prefix", "en-temperature-repeated",
+  "en-undotted-abc-lower-mode", "en-undotted-mit-ceo", "en-undotted-headline-spell"
+]
+[locales.eo]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.es]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/es/initialism-regression.toml", "cases/es/locale-overlay.toml", "cases/es/quantity-output.toml"]
+required_ids = []
+[locales.et]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.eu]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.fa]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.fi]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.fr]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/fr/initialism-regression.toml", "cases/fr/units-regression.toml", "cases/fr/quantity-output.toml"]
+required_ids = []
+[locales.he]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.hi]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.hu]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.hy]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.id]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.is]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.it]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/it/initialism-regression.toml", "cases/it/date-context.toml", "cases/it/quantity-output.toml"]
+required_ids = []
+[locales.ja]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/ja/unicode-pilot.toml"]
+required_ids = []
+[locales.ka]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.kn]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ko]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/ko/unicode-pilot.toml"]
+required_ids = []
+[locales.ku]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.kz]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.lb]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.lt]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.lv]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ml]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.mn]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.mr]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ne]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.nl]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/nl/expansion-pilot.toml"]
+required_ids = []
+[locales.no]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.pl]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/pl/expansion-pilot.toml"]
+required_ids = []
+[locales.pt]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ro]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ru]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/ru/unicode-pilot.toml"]
+required_ids = []
+[locales.sk]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.sl]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.sq]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.sr]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.sv]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/sv/units-regression.toml", "cases/sv/expansion-pilot.toml"]
+required_ids = []
+[locales.sw]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.te]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.tet]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.tg]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.th]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/th/unicode-pilot.toml"]
+required_ids = []
+[locales.tr]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/tr/expansion-pilot.toml"]
+required_ids = []
+[locales.uk]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.ur]
+maturity = "planned"
+required_files = []
+optional_files = []
+required_ids = []
+[locales.vi]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/vi/unicode-pilot.toml"]
+required_ids = []
+[locales.zh]
+maturity = "planned"
+required_files = []
+optional_files = ["cases/zh/unicode-pilot.toml"]
+required_ids = []
+
+[locale_aliases]
+cz = "cs"
+cze = "cs"
+ces = "cs"
+deu = "de"
+ger = "de"
+eng = "en"
+spa = "es"
+fra = "fr"
+fre = "fr"
+ita = "it"
+por = "pt"
+dut = "nl"
+nld = "nl"
+pol = "pl"
+rus = "ru"
+swe = "sv"
+tur = "tr"

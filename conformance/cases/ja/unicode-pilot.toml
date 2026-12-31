@@ -1,0 +1,26 @@
+#:schema ../../schemas/cases.taplo.schema.json
+[defaults]
+operation = "expand"
+locale = "ja"
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+
+[[test]]
+id = "ja-number-marker"
+input = "№12"
+outputs = ["番号12"]
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations row 1"
+
+[[test]]
+id = "ja-reference-word-guard"
+input = "頁 12"
+outputs = ["頁 12"]
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged row 11"
+
+[[test]]
+id = "ja-celsius-quantity"
+input = "20°C"
+outputs = ["摂氏 20 度"]
+note = "source: tests/test_ja.py::test_japanese_quantity_templates row 1"
