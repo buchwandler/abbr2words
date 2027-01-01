@@ -20,6 +20,12 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         help="include development-maturity conformance cases",
     )
     group.addoption(
+        "--conformance-all",
+        action="store_true",
+        default=False,
+        help="include all conformance maturities, including planned cases",
+    )
+    group.addoption(
         "--conformance-locale",
         action="append",
         default=None,
@@ -38,6 +44,7 @@ def _records(config: pytest.Config) -> tuple[CaseRecord, ...]:
             ROOT,
             locales=config.getoption("conformance_locale"),
             include_development=config.getoption("conformance_development"),
+            include_all=config.getoption("conformance_all"),
         )
     except CorpusValidationError as exc:
         raise pytest.UsageError(f"conformance collection failed: {exc}") from exc

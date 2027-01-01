@@ -471,11 +471,17 @@ def select_records(
     selected_locales: Sequence[str] | None = None,
     *,
     include_development: bool = False,
+    include_all: bool = False,
 ) -> tuple[CaseRecord, ...]:
     """Select after full validation, using family or exact requested locale."""
     if selected_locales is not None and not selected_locales:
         raise ValueError("locale selection must not be empty")
-    allowed = {"stable", "development"} if include_development else {"stable"}
+    if include_all:
+        allowed = {"stable", "development", "planned"}
+    elif include_development:
+        allowed = {"stable", "development"}
+    else:
+        allowed = {"stable"}
     candidates = [record for record in records if record.maturity in allowed]
     if selected_locales is None:
         selected = candidates

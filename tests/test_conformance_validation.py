@@ -397,6 +397,10 @@ def test_family_exact_and_repeated_filters_select_after_validation(tmp_path: Pat
         )
     )
 
+    all_records = select_records(report.records, manifest["locales"], {}, include_all=True)
+    assert len(all_records) == 4
+    assert {record.maturity for record in all_records} == {"stable", "development", "planned"}
+
 
 def test_unknown_or_empty_selection_fails(tmp_path: Path) -> None:
     root = _make_corpus(tmp_path)

@@ -135,3 +135,19 @@ def test_conformance_results_do_not_depend_on_execution_order(
         assert_conforms(case)
     for case in reversed(sample):
         assert_conforms(case)
+
+
+def test_adapter_resets_shared_registry_state() -> None:
+    import abbr2words
+    from abbr2words import get_shared_expander, reset_expanders
+
+    source = "Sentinel. works"
+    reset_expanders("en")
+    try:
+        get_shared_expander("en").add_custom_abbreviation("Sentinel.", "polluted")
+        assert abbr2words.abbr2words(source, lang="en") == "polluted works"
+
+        assert_conforms(_record(input_text=source, outputs=[source]))
+        assert abbr2words.abbr2words(source, lang="en") == source
+    finally:
+        reset_expanders("en")

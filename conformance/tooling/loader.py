@@ -22,6 +22,7 @@ def load_records(
     *,
     locales: Sequence[str] | None = None,
     include_development: bool = False,
+    include_all: bool = False,
 ) -> tuple[CaseRecord, ...]:
     """Validate the entire corpus, then select executable records."""
     report = validate_corpus(root)
@@ -39,6 +40,7 @@ def load_records(
             manifest["locale_aliases"],
             locales,
             include_development=include_development,
+            include_all=include_all,
         )
     except (KeyError, TypeError, ValueError) as exc:
         raise CorpusValidationError(str(exc)) from exc
