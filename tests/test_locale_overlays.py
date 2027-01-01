@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from abbr2words import abbr2words, get_expander, iter_unit_matches
+from abbr2words import get_expander, iter_unit_matches
 
 
 @pytest.mark.parametrize(
@@ -49,5 +49,3 @@ def test_us_and_gb_overlays_inherit_the_base_english_registry() -> None:
 def test_mexican_spanish_blvd_overlay_is_local_to_es_mx() -> None:
     assert get_expander("es").get_abbreviation("Blvd.").expansion == "bulevar"
     assert get_expander("es_MX").get_abbreviation("Blvd.").expansion == "boulevard"
-    assert abbr2words("Blvd. Juárez", lang="es") == "Bulevar Juárez"
-    assert abbr2words("Blvd. Juárez", lang="es_MX") == "Boulevard Juárez"

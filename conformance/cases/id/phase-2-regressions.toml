@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "id-phase2-baseline-languages-have-guarded-meaningful-transformations-e62f3f5c06"
+operation = "expand"
+locale = "id"
+input = "hal. 12"
+outputs = ["halaman 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"halaman 12\", \"lang\": \"id\", \"neighbor\": \"hal. text\", \"source\": \"hal. 12\"}"
+
+[[test]]
+id = "id-phase2-baseline-languages-have-guarded-meaningful-transformations-21ca72e2d8"
+operation = "expand"
+locale = "id"
+input = "hal. text"
+outputs = ["hal. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"halaman 12\", \"lang\": \"id\", \"neighbor\": \"hal. text\", \"source\": \"hal. 12\"}"

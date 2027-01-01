@@ -633,7 +633,7 @@ def test_conformance_filter_is_ignored_without_conformance_test_selection() -> N
             "-m",
             "pytest",
             "-q",
-            "tests/test_api.py::test_german_context_for_fr",
+            "tests/test_api.py::test_context_mode_is_respected_independent_of_call_order",
             "--conformance-locale",
             "unknown-family",
         ],

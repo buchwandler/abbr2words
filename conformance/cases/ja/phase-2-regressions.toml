@@ -1,0 +1,493 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-e67d0d83fc"
+operation = "expand"
+locale = "ja"
+input = "№ 12"
+outputs = ["番号 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"番号 12\", \"source\": \"№ 12\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-dfbe44b478"
+operation = "expand"
+locale = "ja"
+input = "（株）東京商事"
+outputs = ["株式会社東京商事"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"株式会社東京商事\", \"source\": \"（株）東京商事\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-2a8a405b87"
+operation = "expand"
+locale = "ja"
+input = "東京商事（株）"
+outputs = ["東京商事株式会社"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"東京商事株式会社\", \"source\": \"東京商事（株）\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-05a191ac7b"
+operation = "expand"
+locale = "ja"
+input = "(株)東京商事"
+outputs = ["株式会社東京商事"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"株式会社東京商事\", \"source\": \"(株)東京商事\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-f3450daee6"
+operation = "expand"
+locale = "ja"
+input = "㈱東京商事"
+outputs = ["株式会社東京商事"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"株式会社東京商事\", \"source\": \"㈱東京商事\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-82dbf0f44b"
+operation = "expand"
+locale = "ja"
+input = "（有）山田商店"
+outputs = ["有限会社山田商店"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"有限会社山田商店\", \"source\": \"（有）山田商店\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-9719cc3956"
+operation = "expand"
+locale = "ja"
+input = "山田商店（有）"
+outputs = ["山田商店有限会社"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"山田商店有限会社\", \"source\": \"山田商店（有）\"}"
+
+[[test]]
+id = "ja-phase2-japanese-reviewed-abbreviations-5b0cf2bc33"
+operation = "expand"
+locale = "ja"
+input = "㈲山田商店"
+outputs = ["有限会社山田商店"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_reviewed_abbreviations L24: abbr2words(source, lang='ja') == expected row {\"expected\": \"有限会社山田商店\", \"source\": \"㈲山田商店\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-0b27a2c8bf"
+operation = "expand"
+locale = "ja"
+input = "№ example"
+outputs = ["№ example"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"№ example\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-6512833bb2"
+operation = "expand"
+locale = "ja"
+input = "一番人気"
+outputs = ["一番人気"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"一番人気\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-65a47a2967"
+operation = "expand"
+locale = "ja"
+input = "当番12人"
+outputs = ["当番12人"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"当番12人\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-3aa2be1722"
+operation = "expand"
+locale = "ja"
+input = "番組"
+outputs = ["番組"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"番組\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-aa34a30a3b"
+operation = "expand"
+locale = "ja"
+input = "13番10号"
+outputs = ["13番10号"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"13番10号\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-7cfa810521"
+operation = "expand"
+locale = "ja"
+input = "第3番"
+outputs = ["第3番"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"第3番\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-4255ba4c19"
+operation = "expand"
+locale = "ja"
+input = "株価が上昇した"
+outputs = ["株価が上昇した"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"株価が上昇した\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-7992b9d2dd"
+operation = "expand"
+locale = "ja"
+input = "有効期限"
+outputs = ["有効期限"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"有効期限\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-c1f8c1eb0d"
+operation = "expand"
+locale = "ja"
+input = "学校で学ぶ"
+outputs = ["学校で学ぶ"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"学校で学ぶ\"}"
+
+[[test]]
+id = "ja-phase2-japanese-false-positives-are-unchanged-2c4986c80d"
+operation = "expand"
+locale = "ja"
+input = "頁 text"
+outputs = ["頁 text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_false_positives_are_unchanged L44: abbr2words(text, lang='ja') == text row {\"text\": \"頁 text\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-03ae47d40b"
+operation = "expand"
+locale = "ja"
+input = "5 s"
+outputs = ["5 秒"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 秒\", \"source\": \"5 s\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-1913f65f32"
+operation = "expand"
+locale = "ja"
+input = "5 h"
+outputs = ["5 時間"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 時間\", \"source\": \"5 h\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-048666db06"
+operation = "expand"
+locale = "ja"
+input = "5 d"
+outputs = ["5 日"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 日\", \"source\": \"5 d\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-052d64e16e"
+operation = "expand"
+locale = "ja"
+input = "5 mm"
+outputs = ["5 ミリメートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 ミリメートル\", \"source\": \"5 mm\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-4a21f5e725"
+operation = "expand"
+locale = "ja"
+input = "5 cm"
+outputs = ["5 センチメートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 センチメートル\", \"source\": \"5 cm\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-7e40577404"
+operation = "expand"
+locale = "ja"
+input = "5 m"
+outputs = ["5 メートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 メートル\", \"source\": \"5 m\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-6b9fb6bd68"
+operation = "expand"
+locale = "ja"
+input = "5 mL"
+outputs = ["5 ミリリットル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 ミリリットル\", \"source\": \"5 mL\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-4a1ce06f37"
+operation = "expand"
+locale = "ja"
+input = "5 L"
+outputs = ["5 リットル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 リットル\", \"source\": \"5 L\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-09a63a087d"
+operation = "expand"
+locale = "ja"
+input = "5 µg"
+outputs = ["5 マイクログラム"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 マイクログラム\", \"source\": \"5 µg\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-2f8f65ff14"
+operation = "expand"
+locale = "ja"
+input = "5 mg"
+outputs = ["5 ミリグラム"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 ミリグラム\", \"source\": \"5 mg\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-3733602a15"
+operation = "expand"
+locale = "ja"
+input = "5 t"
+outputs = ["5 トン"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"5 トン\", \"source\": \"5 t\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-6c03593cc3"
+operation = "expand"
+locale = "ja"
+input = "300 K"
+outputs = ["300 ケルビン"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"300 ケルビン\", \"source\": \"300 K\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-8b9ef80b1b"
+operation = "expand"
+locale = "ja"
+input = "100 Pa"
+outputs = ["100 パスカル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"100 パスカル\", \"source\": \"100 Pa\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-559f63d099"
+operation = "expand"
+locale = "ja"
+input = "100 kPa"
+outputs = ["100 キロパスカル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"100 キロパスカル\", \"source\": \"100 kPa\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-6476216692"
+operation = "expand"
+locale = "ja"
+input = "2 atm"
+outputs = ["2 気圧"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"2 気圧\", \"source\": \"2 atm\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-39e8465488"
+operation = "expand"
+locale = "ja"
+input = "500 MB"
+outputs = ["500 メガバイト"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"500 メガバイト\", \"source\": \"500 MB\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-1840791ad1"
+operation = "expand"
+locale = "ja"
+input = "2 m²"
+outputs = ["2 平方メートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"2 平方メートル\", \"source\": \"2 m²\"}"
+
+[[test]]
+id = "ja-phase2-japanese-unit-labels-23efd9fe65"
+operation = "expand"
+locale = "ja"
+input = "3 m³"
+outputs = ["3 立方メートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_unit_labels L71: abbr2words(source, lang='ja') == expected row {\"expected\": \"3 立方メートル\", \"source\": \"3 m³\"}"
+
+[[test]]
+id = "ja-phase2-japanese-quantity-templates-db1aadf0a2"
+operation = "expand"
+locale = "ja"
+input = "68°F"
+outputs = ["華氏 68 度"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_quantity_templates L85: abbr2words(source, lang='ja') == expected row {\"expected\": \"華氏 68 度\", \"source\": \"68°F\"}"
+
+[[test]]
+id = "ja-phase2-japanese-quantity-templates-44c978de24"
+operation = "expand"
+locale = "ja"
+input = "5 m/s"
+outputs = ["秒速 5 メートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_quantity_templates L85: abbr2words(source, lang='ja') == expected row {\"expected\": \"秒速 5 メートル\", \"source\": \"5 m/s\"}"
+
+[[test]]
+id = "ja-phase2-japanese-quantity-templates-979ae83f2a"
+operation = "expand"
+locale = "ja"
+input = "80 km/h"
+outputs = ["時速 80 キロメートル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_quantity_templates L85: abbr2words(source, lang='ja') == expected row {\"expected\": \"時速 80 キロメートル\", \"source\": \"80 km/h\"}"
+
+[[test]]
+id = "ja-phase2-japanese-quantity-templates-09c6fa5c37"
+operation = "expand"
+locale = "ja"
+input = "60 mph"
+outputs = ["時速 60 マイル"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ja.py::test_japanese_quantity_templates L85: abbr2words(source, lang='ja') == expected row {\"expected\": \"時速 60 マイル\", \"source\": \"60 mph\"}"
+
+[[test]]
+id = "ja-phase2-baseline-languages-have-guarded-meaningful-transformations-4008f9067e"
+operation = "expand"
+locale = "ja"
+input = "№ text"
+outputs = ["№ text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"番号 12\", \"lang\": \"ja\", \"neighbor\": \"№ text\", \"source\": \"№ 12\"}"

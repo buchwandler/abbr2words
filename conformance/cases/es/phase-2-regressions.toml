@@ -1,0 +1,229 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "es-phase2-reviewed-technical-initialisms-use-source-graphemes-ea5ad0896a"
+operation = "expand"
+locale = "es"
+input = "HTML ISO IEC ISBN TV"
+outputs = ["H T M L I S O I E C I S B N T V"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_technical_initialisms_use_source_graphemes L24: abbr2words('HTML ISO IEC ISBN TV', lang=language) == 'H T M L I S O I E C I S B N T V' row {\"language\": \"es\"}"
+
+[[test]]
+id = "es-phase2-punctuation-ending-builtins-use-symmetric-boundaries-6778d8ac40"
+operation = "expand"
+locale = "es"
+input = "C/ Mayor"
+outputs = ["Calle Mayor"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_punctuation_ending_builtins_use_symmetric_boundaries L32: abbr2words(source, lang=lang) == expected row {\"expected\": \"Calle Mayor\", \"lang\": \"es\", \"source\": \"C/ Mayor\"}"
+
+[[test]]
+id = "es-phase2-punctuation-ending-builtins-use-symmetric-boundaries-6589fc2a14"
+operation = "expand"
+locale = "es"
+input = "N° 5"
+outputs = ["número 5"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_punctuation_ending_builtins_use_symmetric_boundaries L32: abbr2words(source, lang=lang) == expected row {\"expected\": \"número 5\", \"lang\": \"es\", \"source\": \"N° 5\"}"
+
+[[test]]
+id = "es-phase2-spanish-professor-variant-is-local-and-parentheticals-survive-aeac2b3af7"
+operation = "expand"
+locale = "es"
+input = "La Prof. García (fábrica)"
+outputs = ["La profesora García (fábrica)"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_professor_variant_is_local_and_parentheticals_survive L35: abbr2words('La Prof. García (fábrica)', lang='es') == 'La profesora García (fábrica)' row {}"
+
+[[test]]
+id = "es-phase2-spanish-professor-variant-is-local-and-parentheticals-survive-1936bf5857"
+operation = "expand"
+locale = "es"
+input = "El Prof. García"
+outputs = ["El profesor García"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_professor_variant_is_local_and_parentheticals_survive L36: abbr2words('El Prof. García', lang='es') == 'El profesor García' row {}"
+
+[[test]]
+id = "es-phase2-spanish-professor-variant-is-local-and-parentheticals-survive-02278c0880"
+operation = "expand"
+locale = "es"
+input = "Prof. García"
+outputs = ["Profesor García"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_professor_variant_is_local_and_parentheticals_survive L37: abbr2words('Prof. García', lang='es') == 'Profesor García' row {}"
+
+[[test]]
+id = "es-phase2-spanish-professor-variant-is-local-and-parentheticals-survive-b7b435478d"
+operation = "expand"
+locale = "es"
+input = "Ej. 4"
+outputs = ["Ejemplo 4"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_professor_variant_is_local_and_parentheticals_survive L38: abbr2words('Ej. 4', lang='es') == 'Ejemplo 4' row {}"
+
+[[test]]
+id = "es-phase2-reviewed-sentence-and-proper-name-casing-989c0e08d5"
+operation = "expand"
+locale = "es"
+input = "Av. Reforma"
+outputs = ["Avenida Reforma"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"Avenida Reforma\", \"language\": \"es\", \"source\": \"Av. Reforma\"}"
+
+[[test]]
+id = "es-phase2-reviewed-sentence-and-proper-name-casing-599edc7857"
+operation = "expand"
+locale = "es"
+input = "Vivo en Av. Reforma"
+outputs = ["Vivo en avenida Reforma"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"Vivo en avenida Reforma\", \"language\": \"es\", \"source\": \"Vivo en Av. Reforma\"}"
+
+[[test]]
+id = "es-phase2-reviewed-sentence-and-proper-name-casing-75d4ee354f"
+operation = "expand"
+locale = "es"
+input = "Vol. 2"
+outputs = ["Volumen 2"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"Volumen 2\", \"language\": \"es\", \"source\": \"Vol. 2\"}"
+
+[[test]]
+id = "es-phase2-reviewed-sentence-and-proper-name-casing-d90df46666"
+operation = "expand"
+locale = "es"
+input = "véase vol. 2"
+outputs = ["véase volumen 2"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"véase volumen 2\", \"language\": \"es\", \"source\": \"véase vol. 2\"}"
+
+[[test]]
+id = "es-phase2-reviewed-sentence-and-proper-name-casing-dbec82ba1a"
+operation = "expand"
+locale = "es"
+input = "Cap. 10"
+outputs = ["Capítulo 10"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"Capítulo 10\", \"language\": \"es\", \"source\": \"Cap. 10\"}"
+
+[[test]]
+id = "es-phase2-reviewed-sentence-and-proper-name-casing-f58037356a"
+operation = "expand"
+locale = "es"
+input = "véase cap. 10"
+outputs = ["véase capítulo 10"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"véase capítulo 10\", \"language\": \"es\", \"source\": \"véase cap. 10\"}"
+
+[[test]]
+id = "es-phase2-spanish-ejercicio-variant-is-narrow-and-longest-match-wins-5fe8b245b1"
+operation = "expand"
+locale = "es"
+input = "Ej. 5 resuelto."
+outputs = ["Ejercicio 5 resuelto."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_ejercicio_variant_is_narrow_and_longest_match_wins L77: abbr2words(source, lang='es') == expected row {\"expected\": \"Ejercicio 5 resuelto.\", \"source\": \"Ej. 5 resuelto.\"}"
+
+[[test]]
+id = "es-phase2-spanish-ejercicio-variant-is-narrow-and-longest-match-wins-42e4a35ad2"
+operation = "expand"
+locale = "es"
+input = "véase ej. 5 resuelto"
+outputs = ["véase ejercicio 5 resuelto"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_ejercicio_variant_is_narrow_and_longest_match_wins L77: abbr2words(source, lang='es') == expected row {\"expected\": \"véase ejercicio 5 resuelto\", \"source\": \"véase ej. 5 resuelto\"}"
+
+[[test]]
+id = "es-phase2-spanish-ejercicio-variant-is-narrow-and-longest-match-wins-fddae9e990"
+operation = "expand"
+locale = "es"
+input = "véase ej. 5"
+outputs = ["véase ejemplo 5"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_ejercicio_variant_is_narrow_and_longest_match_wins L77: abbr2words(source, lang='es') == expected row {\"expected\": \"véase ejemplo 5\", \"source\": \"véase ej. 5\"}"
+
+[[test]]
+id = "es-phase2-spanish-ejercicio-variant-is-narrow-and-longest-match-wins-a7e6c3f830"
+operation = "expand"
+locale = "es"
+input = "p.ej. 5"
+outputs = ["por ejemplo 5"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_ejercicio_variant_is_narrow_and_longest_match_wins L77: abbr2words(source, lang='es') == expected row {\"expected\": \"por ejemplo 5\", \"source\": \"p.ej. 5\"}"
+
+[[test]]
+id = "es-phase2-spanish-ejercicio-variant-is-narrow-and-longest-match-wins-4551da7611"
+operation = "expand"
+locale = "es"
+input = "p.ej. 5 resuelto"
+outputs = ["por ejemplo 5 resuelto"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_spanish_ejercicio_variant_is_narrow_and_longest_match_wins L77: abbr2words(source, lang='es') == expected row {\"expected\": \"por ejemplo 5 resuelto\", \"source\": \"p.ej. 5 resuelto\"}"
+
+[[test]]
+id = "es-phase2-language-smoke-cd4f2be413"
+operation = "expand"
+locale = "es"
+input = "Sr. García"
+outputs = ["Señor García"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_language_smoke L19: abbr2words(source, lang=lang) == expected row {\"expected\": \"Señor García\", \"lang\": \"es\", \"source\": \"Sr. García\"}"

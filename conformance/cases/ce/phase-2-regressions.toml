@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "ce-phase2-baseline-languages-have-guarded-meaningful-transformations-fb86376c92"
+operation = "expand"
+locale = "ce"
+input = "стр. 12"
+outputs = ["страница 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"страница 12\", \"lang\": \"ce\", \"neighbor\": \"стр. text\", \"source\": \"стр. 12\"}"
+
+[[test]]
+id = "ce-phase2-baseline-languages-have-guarded-meaningful-transformations-d8abfe8333"
+operation = "expand"
+locale = "ce"
+input = "стр. text"
+outputs = ["стр. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"страница 12\", \"lang\": \"ce\", \"neighbor\": \"стр. text\", \"source\": \"стр. 12\"}"

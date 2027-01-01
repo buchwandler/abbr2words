@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "hy-phase2-baseline-languages-have-guarded-meaningful-transformations-127f8f966f"
+operation = "expand"
+locale = "hy"
+input = "էջ. 12"
+outputs = ["էջ 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"էջ 12\", \"lang\": \"hy\", \"neighbor\": \"էջ. text\", \"source\": \"էջ. 12\"}"
+
+[[test]]
+id = "hy-phase2-baseline-languages-have-guarded-meaningful-transformations-e6bf39de90"
+operation = "expand"
+locale = "hy"
+input = "էջ. text"
+outputs = ["էջ. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"էջ 12\", \"lang\": \"hy\", \"neighbor\": \"էջ. text\", \"source\": \"էջ. 12\"}"

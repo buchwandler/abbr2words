@@ -1,0 +1,361 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "ar-phase2-ar-source-backed-abbreviations-113ee04061"
+operation = "expand"
+locale = "ar"
+input = "م. أحمد"
+outputs = ["مهندس أحمد"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_source_backed_abbreviations L23: abbr2words(source, lang='ar') == expected row {\"expected\": \"مهندس أحمد\", \"source\": \"م. أحمد\"}"
+
+[[test]]
+id = "ar-phase2-ar-source-backed-abbreviations-35185b8072"
+operation = "expand"
+locale = "ar"
+input = "ص. 12"
+outputs = ["صفحة 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_source_backed_abbreviations L23: abbr2words(source, lang='ar') == expected row {\"expected\": \"صفحة 12\", \"source\": \"ص. 12\"}"
+
+[[test]]
+id = "ar-phase2-ar-source-backed-abbreviations-beecd325d5"
+operation = "expand"
+locale = "ar"
+input = "ص. ١٢"
+outputs = ["صفحة ١٢"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_source_backed_abbreviations L23: abbr2words(source, lang='ar') == expected row {\"expected\": \"صفحة ١٢\", \"source\": \"ص. ١٢\"}"
+
+[[test]]
+id = "ar-phase2-ar-source-backed-abbreviations-e39bac2c00"
+operation = "expand"
+locale = "ar"
+input = "ص 12"
+outputs = ["صفحة 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_source_backed_abbreviations L23: abbr2words(source, lang='ar') == expected row {\"expected\": \"صفحة 12\", \"source\": \"ص 12\"}"
+
+[[test]]
+id = "ar-phase2-ar-source-backed-abbreviations-d5c4ceb772"
+operation = "expand"
+locale = "ar"
+input = "ص ١٢"
+outputs = ["صفحة ١٢"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_source_backed_abbreviations L23: abbr2words(source, lang='ar') == expected row {\"expected\": \"صفحة ١٢\", \"source\": \"ص ١٢\"}"
+
+[[test]]
+id = "ar-phase2-ar-ambiguous-tokens-are-preserved-d9f4c90165"
+operation = "expand"
+locale = "ar"
+input = "ص النص"
+outputs = ["ص النص"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_ambiguous_tokens_are_preserved L39: abbr2words(text, lang='ar') == text row {\"text\": \"ص النص\"}"
+
+[[test]]
+id = "ar-phase2-ar-ambiguous-tokens-are-preserved-c9ee8fc58c"
+operation = "expand"
+locale = "ar"
+input = "ص. النص"
+outputs = ["ص. النص"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_ambiguous_tokens_are_preserved L39: abbr2words(text, lang='ar') == text row {\"text\": \"ص. النص\"}"
+
+[[test]]
+id = "ar-phase2-ar-ambiguous-tokens-are-preserved-bf56643872"
+operation = "expand"
+locale = "ar"
+input = "3 م."
+outputs = ["3 م."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_ambiguous_tokens_are_preserved L39: abbr2words(text, lang='ar') == text row {\"text\": \"3 م.\"}"
+
+[[test]]
+id = "ar-phase2-ar-ambiguous-tokens-are-preserved-13e8118a49"
+operation = "expand"
+locale = "ar"
+input = "3 م"
+outputs = ["3 م"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_ambiguous_tokens_are_preserved L39: abbr2words(text, lang='ar') == text row {\"text\": \"3 م\"}"
+
+[[test]]
+id = "ar-phase2-ar-ambiguous-tokens-are-preserved-4b48c08cb5"
+operation = "expand"
+locale = "ar"
+input = "م"
+outputs = ["م"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_ambiguous_tokens_are_preserved L39: abbr2words(text, lang='ar') == text row {\"text\": \"م\"}"
+
+[[test]]
+id = "ar-phase2-ar-ambiguous-tokens-are-preserved-c9c471fcfa"
+operation = "expand"
+locale = "ar"
+input = "هـ"
+outputs = ["هـ"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_ambiguous_tokens_are_preserved L39: abbr2words(text, lang='ar') == text row {\"text\": \"هـ\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-7a4a3bd446"
+operation = "expand"
+locale = "ar"
+input = "1447 هـ"
+outputs = ["1447 هجري"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"1447 هجري\", \"source\": \"1447 هـ\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-a8b980abf9"
+operation = "expand"
+locale = "ar"
+input = "١٤٤٧ هـ"
+outputs = ["١٤٤٧ هجري"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"١٤٤٧ هجري\", \"source\": \"١٤٤٧ هـ\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-3dc45f3ae8"
+operation = "expand"
+locale = "ar"
+input = "2026 م"
+outputs = ["2026 ميلادي"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"2026 ميلادي\", \"source\": \"2026 م\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-ec7931258c"
+operation = "expand"
+locale = "ar"
+input = "٢٠٢٦ م"
+outputs = ["٢٠٢٦ ميلادي"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"٢٠٢٦ ميلادي\", \"source\": \"٢٠٢٦ م\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-aab092c455"
+operation = "expand"
+locale = "ar"
+input = "323 ق.م"
+outputs = ["323 قبل الميلاد"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"323 قبل الميلاد\", \"source\": \"323 ق.م\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-b721563336"
+operation = "expand"
+locale = "ar"
+input = "٣٢٣ ق.م"
+outputs = ["٣٢٣ قبل الميلاد"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"٣٢٣ قبل الميلاد\", \"source\": \"٣٢٣ ق.م\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-a1a692a912"
+operation = "expand"
+locale = "ar"
+input = "1447هـ"
+outputs = ["1447هجري"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"1447هجري\", \"source\": \"1447هـ\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-ea67067e36"
+operation = "expand"
+locale = "ar"
+input = "١٤٤٧هـ"
+outputs = ["١٤٤٧هجري"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"١٤٤٧هجري\", \"source\": \"١٤٤٧هـ\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-29c2bd7f45"
+operation = "expand"
+locale = "ar"
+input = "2026م"
+outputs = ["2026ميلادي"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"2026ميلادي\", \"source\": \"2026م\"}"
+
+[[test]]
+id = "ar-phase2-ar-numeric-era-markers-48ce2776e6"
+operation = "expand"
+locale = "ar"
+input = "٢٠٢٦م"
+outputs = ["٢٠٢٦ميلادي"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_numeric_era_markers L63: abbr2words(source, lang='ar') == expected row {\"expected\": \"٢٠٢٦ميلادي\", \"source\": \"٢٠٢٦م\"}"
+
+[[test]]
+id = "ar-phase2-ar-arabic-indic-quantity-labels-1f66ad7572"
+operation = "expand"
+locale = "ar"
+input = "٥ kg"
+outputs = ["٥ كيلوغرام"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_arabic_indic_quantity_labels L123: abbr2words(source, lang='ar') == expected row {\"expected\": \"٥ كيلوغرام\", \"source\": \"٥ kg\"}"
+
+[[test]]
+id = "ar-phase2-ar-arabic-indic-quantity-labels-1ac150d5c4"
+operation = "expand"
+locale = "ar"
+input = "١٠ cm"
+outputs = ["١٠ سنتيمتر"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_arabic_indic_quantity_labels L123: abbr2words(source, lang='ar') == expected row {\"expected\": \"١٠ سنتيمتر\", \"source\": \"١٠ cm\"}"
+
+[[test]]
+id = "ar-phase2-ar-arabic-indic-quantity-labels-2f3a4439ec"
+operation = "expand"
+locale = "ar"
+input = "٢٠ °C"
+outputs = ["٢٠ درجة مئوية"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_arabic_indic_quantity_labels L123: abbr2words(source, lang='ar') == expected row {\"expected\": \"٢٠ درجة مئوية\", \"source\": \"٢٠ °C\"}"
+
+[[test]]
+id = "ar-phase2-ar-arabic-indic-quantity-labels-6c157c315b"
+operation = "expand"
+locale = "ar"
+input = "٨٠ km/h"
+outputs = ["٨٠ كيلومتر في الساعة"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_arabic_indic_quantity_labels L123: abbr2words(source, lang='ar') == expected row {\"expected\": \"٨٠ كيلومتر في الساعة\", \"source\": \"٨٠ km/h\"}"
+
+[[test]]
+id = "ar-phase2-ar-units-do-not-expand-without-quantity-bfe1301083"
+operation = "expand"
+locale = "ar"
+input = "m is a symbol"
+outputs = ["m is a symbol"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_units_do_not_expand_without_quantity L135: abbr2words(source, lang='ar') == source row {\"source\": \"m is a symbol\"}"
+
+[[test]]
+id = "ar-phase2-ar-units-do-not-expand-without-quantity-fde672d613"
+operation = "expand"
+locale = "ar"
+input = "kg text"
+outputs = ["kg text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_units_do_not_expand_without_quantity L135: abbr2words(source, lang='ar') == source row {\"source\": \"kg text\"}"
+
+[[test]]
+id = "ar-phase2-ar-units-do-not-expand-without-quantity-a5561c2454"
+operation = "expand"
+locale = "ar"
+input = "MB file"
+outputs = ["MB file"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_units_do_not_expand_without_quantity L135: abbr2words(source, lang='ar') == source row {\"source\": \"MB file\"}"
+
+[[test]]
+id = "ar-phase2-ar-units-do-not-expand-without-quantity-36644d2fb0"
+operation = "expand"
+locale = "ar"
+input = "Pa value"
+outputs = ["Pa value"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ar.py::test_ar_units_do_not_expand_without_quantity L135: abbr2words(source, lang='ar') == source row {\"source\": \"Pa value\"}"
+
+[[test]]
+id = "ar-phase2-baseline-languages-have-guarded-meaningful-transformations-0320404bd7"
+operation = "expand"
+locale = "ar"
+input = "ص. text"
+outputs = ["ص. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"صفحة 12\", \"lang\": \"ar\", \"neighbor\": \"ص. text\", \"source\": \"ص. 12\"}"

@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "kz-phase2-baseline-languages-have-guarded-meaningful-transformations-bb0b07c4e2"
+operation = "expand"
+locale = "kz"
+input = "бет. 12"
+outputs = ["бет 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"бет 12\", \"lang\": \"kz\", \"neighbor\": \"бет. text\", \"source\": \"бет. 12\"}"
+
+[[test]]
+id = "kz-phase2-baseline-languages-have-guarded-meaningful-transformations-95e3aa86d6"
+operation = "expand"
+locale = "kz"
+input = "бет. text"
+outputs = ["бет. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"бет 12\", \"lang\": \"kz\", \"neighbor\": \"бет. text\", \"source\": \"бет. 12\"}"

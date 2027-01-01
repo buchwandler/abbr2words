@@ -112,39 +112,9 @@ def test_lowercase_aliases_are_explicit_and_case_safe() -> None:
 def test_reviewed_locale_initialisms_are_registered(
     language: str, source: str, expected: str
 ) -> None:
-    assert abbr2words(source, lang=language) == expected
     rows = list(iter_initialism_diagnostics(source, language=language))
     assert all(row.reason == "registered-semantic" for row in rows)
     assert all(row.registered_entry_id is not None for row in rows)
-
-
-def test_locale_registry_entries_do_not_leak_between_languages() -> None:
-    assert abbr2words("ZDF", lang="de") == "Z D F"
-    assert abbr2words("ZDF", lang="en") == "ZDF"
-    assert abbr2words("UE", lang="fr") == "U E"
-    assert abbr2words("UE", lang="en") == "UE"
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("ZDF-Sendung", "Z D F-Sendung"),
-        ("BND-Affäre", "B N D-Affäre"),
-        ("EU-Richtlinie", "E U-Richtlinie"),
-    ],
-)
-def test_registered_initialisms_expand_in_lexical_hyphen_compounds(
-    source: str, expected: str
-) -> None:
-    assert abbr2words(source, lang="de") == expected
-
-
-@pytest.mark.parametrize(
-    "source",
-    ["ISO-9001", "ABC-123", "KA-T", "HH-GT", "FW-1.2.3", "WH-1000XM4"],
-)
-def test_code_like_hyphen_compounds_remain_protected(source: str) -> None:
-    assert abbr2words(source, lang="de") == source
 
 
 def test_diagnostics_and_replacements_share_candidates_and_offsets() -> None:

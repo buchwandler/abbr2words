@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "no-phase2-baseline-languages-have-guarded-meaningful-transformations-fa550113ab"
+operation = "expand"
+locale = "no"
+input = "s. 12"
+outputs = ["side 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"side 12\", \"lang\": \"no\", \"neighbor\": \"s. text\", \"source\": \"s. 12\"}"
+
+[[test]]
+id = "no-phase2-baseline-languages-have-guarded-meaningful-transformations-b8dab80fab"
+operation = "expand"
+locale = "no"
+input = "s. text"
+outputs = ["s. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"side 12\", \"lang\": \"no\", \"neighbor\": \"s. text\", \"source\": \"s. 12\"}"

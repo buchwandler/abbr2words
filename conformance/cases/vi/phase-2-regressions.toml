@@ -1,0 +1,877 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "vi-phase2-baseline-languages-have-guarded-meaningful-transformations-ed4a10949b"
+operation = "expand"
+locale = "vi"
+input = "tr. text"
+outputs = ["tr. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"trang 12\", \"lang\": \"vi\", \"neighbor\": \"tr. text\", \"source\": \"tr. 12\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-reviewed-abbreviations-0470d026ea"
+operation = "expand"
+locale = "vi"
+input = "ĐT: 0914.858.982"
+outputs = ["điện thoại: 0914.858.982"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations L24: abbr2words(source, lang='vi') == expected row {\"expected\": \"điện thoại: 0914.858.982\", \"source\": \"ĐT: 0914.858.982\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-reviewed-abbreviations-b91bf17333"
+operation = "expand"
+locale = "vi"
+input = "ĐT. 0914.858.982"
+outputs = ["điện thoại 0914.858.982"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations L24: abbr2words(source, lang='vi') == expected row {\"expected\": \"điện thoại 0914.858.982\", \"source\": \"ĐT. 0914.858.982\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-reviewed-abbreviations-65dc0c79af"
+operation = "expand"
+locale = "vi"
+input = "SĐT: 0914.858.982"
+outputs = ["số điện thoại: 0914.858.982"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations L24: abbr2words(source, lang='vi') == expected row {\"expected\": \"số điện thoại: 0914.858.982\", \"source\": \"SĐT: 0914.858.982\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-reviewed-abbreviations-eced2f3cda"
+operation = "expand"
+locale = "vi"
+input = "SĐT. 0914.858.982"
+outputs = ["số điện thoại 0914.858.982"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations L24: abbr2words(source, lang='vi') == expected row {\"expected\": \"số điện thoại 0914.858.982\", \"source\": \"SĐT. 0914.858.982\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-reviewed-abbreviations-9d44ef9014"
+operation = "expand"
+locale = "vi"
+input = "TP. Hồ Chí Minh"
+outputs = ["thành phố Hồ Chí Minh"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations L24: abbr2words(source, lang='vi') == expected row {\"expected\": \"thành phố Hồ Chí Minh\", \"source\": \"TP. Hồ Chí Minh\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-reviewed-abbreviations-e7af4dd0af"
+operation = "expand"
+locale = "vi"
+input = "TP. Đà Nẵng"
+outputs = ["thành phố Đà Nẵng"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_reviewed_abbreviations L24: abbr2words(source, lang='vi') == expected row {\"expected\": \"thành phố Đà Nẵng\", \"source\": \"TP. Đà Nẵng\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-388696fa5e"
+operation = "expand"
+locale = "vi"
+input = "tr. văn bản"
+outputs = ["tr. văn bản"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"tr. văn bản\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-4550232120"
+operation = "expand"
+locale = "vi"
+input = "ĐT: văn phòng"
+outputs = ["ĐT: văn phòng"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"ĐT: văn phòng\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-4ab56cf343"
+operation = "expand"
+locale = "vi"
+input = "SĐT: chưa cập nhật"
+outputs = ["SĐT: chưa cập nhật"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"SĐT: chưa cập nhật\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-ffc2087853"
+operation = "expand"
+locale = "vi"
+input = "đt: 0914.858.982"
+outputs = ["đt: 0914.858.982"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"đt: 0914.858.982\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-90d9cdcfdc"
+operation = "expand"
+locale = "vi"
+input = "sđt: 0914.858.982"
+outputs = ["sđt: 0914.858.982"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"sđt: 0914.858.982\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-d85c20c8eb"
+operation = "expand"
+locale = "vi"
+input = "tp. Hà Nội"
+outputs = ["tp. Hà Nội"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"tp. Hà Nội\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-b4d9da1844"
+operation = "expand"
+locale = "vi"
+input = "TP. 123"
+outputs = ["TP. 123"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"TP. 123\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-6efbd94596"
+operation = "expand"
+locale = "vi"
+input = "TP. = 0.8"
+outputs = ["TP. = 0.8"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"TP. = 0.8\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-4d5cfaf7be"
+operation = "expand"
+locale = "vi"
+input = "TP. abc"
+outputs = ["TP. abc"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"TP. abc\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-4aa9546413"
+operation = "expand"
+locale = "vi"
+input = "Số 30/2020/NĐ-CP"
+outputs = ["Số 30/2020/NĐ-CP"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"Số 30/2020/NĐ-CP\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-7753ad5b12"
+operation = "expand"
+locale = "vi"
+input = "QĐ-TTg"
+outputs = ["QĐ-TTg"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"QĐ-TTg\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-dcd1082abb"
+operation = "expand"
+locale = "vi"
+input = "UBND"
+outputs = ["UBND"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"UBND\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-ambiguous-or-structured-tokens-are-preserved-06a524ef29"
+operation = "expand"
+locale = "vi"
+input = "HĐND"
+outputs = ["HĐND"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_ambiguous_or_structured_tokens_are_preserved L46: abbr2words(source, lang='vi') == source row {\"source\": \"HĐND\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-academic-titles-539e12f0c4"
+operation = "expand"
+locale = "vi"
+input = "PGS.TS. Trần Văn Quy"
+outputs = ["phó giáo sư tiến sĩ Trần Văn Quy"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_academic_titles L61: abbr2words(source, lang='vi') == expected row {\"expected\": \"phó giáo sư tiến sĩ Trần Văn Quy\", \"source\": \"PGS.TS. Trần Văn Quy\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-academic-titles-aadb22d1f6"
+operation = "expand"
+locale = "vi"
+input = "TS. Nguyễn Xuân Huân"
+outputs = ["tiến sĩ Nguyễn Xuân Huân"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_academic_titles L61: abbr2words(source, lang='vi') == expected row {\"expected\": \"tiến sĩ Nguyễn Xuân Huân\", \"source\": \"TS. Nguyễn Xuân Huân\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-academic-title-false-positives-3bd825d8c0"
+operation = "expand"
+locale = "vi"
+input = "TS. văn bản"
+outputs = ["TS. văn bản"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_academic_title_false_positives L66: abbr2words(source, lang='vi') == source row {\"source\": \"TS. văn bản\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-academic-title-false-positives-1ffbeb1c48"
+operation = "expand"
+locale = "vi"
+input = "ts. Nguyễn Văn A"
+outputs = ["ts. Nguyễn Văn A"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_academic_title_false_positives L66: abbr2words(source, lang='vi') == source row {\"source\": \"ts. Nguyễn Văn A\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-academic-title-false-positives-5cb1917a7a"
+operation = "expand"
+locale = "vi"
+input = "TS. 123"
+outputs = ["TS. 123"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_academic_title_false_positives L66: abbr2words(source, lang='vi') == source row {\"source\": \"TS. 123\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-cfddb00835"
+operation = "expand"
+locale = "vi"
+input = "1 s"
+outputs = ["1 giây"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"1 giây\", \"source\": \"1 s\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-5e1ebb0b16"
+operation = "expand"
+locale = "vi"
+input = "2 min"
+outputs = ["2 phút"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 phút\", \"source\": \"2 min\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-e45e6fa1ea"
+operation = "expand"
+locale = "vi"
+input = "3 h"
+outputs = ["3 giờ"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"3 giờ\", \"source\": \"3 h\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-e12702ffef"
+operation = "expand"
+locale = "vi"
+input = "4 d"
+outputs = ["4 ngày"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"4 ngày\", \"source\": \"4 d\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-5836b1bd6b"
+operation = "expand"
+locale = "vi"
+input = "5 mm"
+outputs = ["5 milimét"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"5 milimét\", \"source\": \"5 mm\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-6d130ed66f"
+operation = "expand"
+locale = "vi"
+input = "6 cm"
+outputs = ["6 xentimét"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"6 xentimét\", \"source\": \"6 cm\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-4ac66c5c3b"
+operation = "expand"
+locale = "vi"
+input = "7 m"
+outputs = ["7 mét"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"7 mét\", \"source\": \"7 m\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-31f935267b"
+operation = "expand"
+locale = "vi"
+input = "8 km"
+outputs = ["8 kilômét"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"8 kilômét\", \"source\": \"8 km\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-d26c25b03d"
+operation = "expand"
+locale = "vi"
+input = "9 mL"
+outputs = ["9 mililít"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"9 mililít\", \"source\": \"9 mL\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-373b6d0f2e"
+operation = "expand"
+locale = "vi"
+input = "10 L"
+outputs = ["10 lít"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"10 lít\", \"source\": \"10 L\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-65b9a477c3"
+operation = "expand"
+locale = "vi"
+input = "11 µg"
+outputs = ["11 micrôgam"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"11 micrôgam\", \"source\": \"11 µg\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-902d096c37"
+operation = "expand"
+locale = "vi"
+input = "12 mg"
+outputs = ["12 miligam"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"12 miligam\", \"source\": \"12 mg\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-0031471dbc"
+operation = "expand"
+locale = "vi"
+input = "13 g"
+outputs = ["13 gam"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"13 gam\", \"source\": \"13 g\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-278fc7df05"
+operation = "expand"
+locale = "vi"
+input = "14 kg"
+outputs = ["14 kilôgam"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"14 kilôgam\", \"source\": \"14 kg\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-31158b060b"
+operation = "expand"
+locale = "vi"
+input = "15 t"
+outputs = ["15 tấn"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"15 tấn\", \"source\": \"15 t\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-5573262e90"
+operation = "expand"
+locale = "vi"
+input = "273 K"
+outputs = ["273 kenvin"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"273 kenvin\", \"source\": \"273 K\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-33e6c632d9"
+operation = "expand"
+locale = "vi"
+input = "20 °C"
+outputs = ["20 độ Celsius"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"20 độ Celsius\", \"source\": \"20 °C\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-e746901345"
+operation = "expand"
+locale = "vi"
+input = "70 °F"
+outputs = ["70 độ Fahrenheit"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"70 độ Fahrenheit\", \"source\": \"70 °F\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-164a602bd7"
+operation = "expand"
+locale = "vi"
+input = "5 m/s"
+outputs = ["5 mét trên giây"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"5 mét trên giây\", \"source\": \"5 m/s\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-245d152257"
+operation = "expand"
+locale = "vi"
+input = "80 km/h"
+outputs = ["80 kilômét trên giờ"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"80 kilômét trên giờ\", \"source\": \"80 km/h\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-781db7d8e7"
+operation = "expand"
+locale = "vi"
+input = "60 mph"
+outputs = ["60 dặm trên giờ"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"60 dặm trên giờ\", \"source\": \"60 mph\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-336f764fe8"
+operation = "expand"
+locale = "vi"
+input = "100 Pa"
+outputs = ["100 pascan"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"100 pascan\", \"source\": \"100 Pa\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-0c9012c5a7"
+operation = "expand"
+locale = "vi"
+input = "100 kPa"
+outputs = ["100 kilôpascan"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"100 kilôpascan\", \"source\": \"100 kPa\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-289745e934"
+operation = "expand"
+locale = "vi"
+input = "1 atm"
+outputs = ["1 átmốtphe"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"1 átmốtphe\", \"source\": \"1 atm\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-08148824e0"
+operation = "expand"
+locale = "vi"
+input = "1 B"
+outputs = ["1 byte"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"1 byte\", \"source\": \"1 B\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-13b0ac629c"
+operation = "expand"
+locale = "vi"
+input = "2 kB"
+outputs = ["2 kilobyte"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 kilobyte\", \"source\": \"2 kB\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-945fd0ae6e"
+operation = "expand"
+locale = "vi"
+input = "3 MB"
+outputs = ["3 megabyte"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"3 megabyte\", \"source\": \"3 MB\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-cc3407dde1"
+operation = "expand"
+locale = "vi"
+input = "4 GB"
+outputs = ["4 gigabyte"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"4 gigabyte\", \"source\": \"4 GB\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-c5c4f739cf"
+operation = "expand"
+locale = "vi"
+input = "6 L/100km"
+outputs = ["6 lít trên 100 kilômét"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"6 lít trên 100 kilômét\", \"source\": \"6 L/100km\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-b107df5234"
+operation = "expand"
+locale = "vi"
+input = "2 m³/s"
+outputs = ["2 mét khối trên giây"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 mét khối trên giây\", \"source\": \"2 m³/s\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-ba9f845506"
+operation = "expand"
+locale = "vi"
+input = "2 mm²"
+outputs = ["2 milimét vuông"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 milimét vuông\", \"source\": \"2 mm²\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-0184d86a00"
+operation = "expand"
+locale = "vi"
+input = "2 cm²"
+outputs = ["2 xentimét vuông"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 xentimét vuông\", \"source\": \"2 cm²\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-b9a315c7a0"
+operation = "expand"
+locale = "vi"
+input = "2 m²"
+outputs = ["2 mét vuông"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 mét vuông\", \"source\": \"2 m²\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-45df04be21"
+operation = "expand"
+locale = "vi"
+input = "2 km²"
+outputs = ["2 kilômét vuông"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 kilômét vuông\", \"source\": \"2 km²\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-5f332d3fa7"
+operation = "expand"
+locale = "vi"
+input = "2 ha"
+outputs = ["2 héc-ta"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 héc-ta\", \"source\": \"2 ha\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-b0e46e26e9"
+operation = "expand"
+locale = "vi"
+input = "2 mm³"
+outputs = ["2 milimét khối"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 milimét khối\", \"source\": \"2 mm³\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-c62bbeb595"
+operation = "expand"
+locale = "vi"
+input = "2 cm³"
+outputs = ["2 xentimét khối"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 xentimét khối\", \"source\": \"2 cm³\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-labels-60298027e1"
+operation = "expand"
+locale = "vi"
+input = "2 m³"
+outputs = ["2 mét khối"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_labels L113: abbr2words(source, lang='vi') == expected row {\"expected\": \"2 mét khối\", \"source\": \"2 m³\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-3a569d1d8e"
+operation = "expand"
+locale = "vi"
+input = "2 ug"
+outputs = ["2 micrôgam"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"micrôgam\", \"source\": \"ug\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-b06074adb2"
+operation = "expand"
+locale = "vi"
+input = "2 μg"
+outputs = ["2 micrôgam"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"micrôgam\", \"source\": \"μg\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-128bcd5c33"
+operation = "expand"
+locale = "vi"
+input = "2 ml"
+outputs = ["2 mililít"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"mililít\", \"source\": \"ml\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-cb2587aeaf"
+operation = "expand"
+locale = "vi"
+input = "2 l"
+outputs = ["2 lít"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"lít\", \"source\": \"l\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-b2745a9e34"
+operation = "expand"
+locale = "vi"
+input = "2 m3/s"
+outputs = ["2 mét khối trên giây"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"mét khối trên giây\", \"source\": \"m3/s\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-f7114c41e9"
+operation = "expand"
+locale = "vi"
+input = "2 m2"
+outputs = ["2 mét vuông"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"mét vuông\", \"source\": \"m2\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-unit-aliases-1f19814cc3"
+operation = "expand"
+locale = "vi"
+input = "2 m3"
+outputs = ["2 mét khối"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_unit_aliases L129: abbr2words(f'2 {source}', lang='vi') == f'2 {expected}' row {\"expected\": \"mét khối\", \"source\": \"m3\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-standalone-unit-symbols-are-preserved-4fbf9ff5cb"
+operation = "expand"
+locale = "vi"
+input = "m is a letter"
+outputs = ["m is a letter"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_standalone_unit_symbols_are_preserved L134: abbr2words(source, lang='vi') == source row {\"source\": \"m is a letter\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-standalone-unit-symbols-are-preserved-9741b8d4cd"
+operation = "expand"
+locale = "vi"
+input = "L is a label"
+outputs = ["L is a label"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_standalone_unit_symbols_are_preserved L134: abbr2words(source, lang='vi') == source row {\"source\": \"L is a label\"}"
+
+[[test]]
+id = "vi-phase2-vietnamese-standalone-unit-symbols-are-preserved-2723d59c4d"
+operation = "expand"
+locale = "vi"
+input = "Pa is a name"
+outputs = ["Pa is a name"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_vi.py::test_vietnamese_standalone_unit_symbols_are_preserved L134: abbr2words(source, lang='vi') == source row {\"source\": \"Pa is a name\"}"

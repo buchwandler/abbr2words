@@ -17,10 +17,6 @@ from abbr2words.annotations import AnnotationIndex, normalize_annotations
 from abbr2words.core import AbbreviationEntry
 
 
-def test_annotations_are_optional() -> None:
-    assert abbr2words("Dr. Smith", lang="en") == "Doctor Smith"
-
-
 def test_token_annotation_is_immutable_and_public() -> None:
     annotation = TokenAnnotation(0, 2, "noun", "NN")
     assert annotation.pos == "noun"
@@ -169,14 +165,6 @@ def test_compound_alias_replacement_preserves_original_source_span() -> None:
     assert replacement.abbreviation == "Tel. Nr."
 
 
-@pytest.mark.parametrize(
-    "source",
-    ("They wandered around in.", "He looked around in.", "Log in."),
-)
-def test_sentence_final_in_is_not_an_inch(source: str) -> None:
-    assert abbr2words(source, lang="en") == source
-
-
 def test_sentence_final_in_stays_unchanged_with_pos_annotations() -> None:
     text = "They wandered around in."
     annotations = [
@@ -202,19 +190,6 @@ def test_numeric_inch_expands_even_when_general_tagger_marks_in_as_adp() -> None
         TokenAnnotation(24, 25, "PUNCT"),
     ]
     assert abbr2words(text, lang="en", annotations=annotations) == "The board is 10 inch wide."
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    (
-        ("10 in.", "10 inch"),
-        ("10in.", "10 inch"),
-        ("A10 in.", "A10 in."),
-        ("The board is ten in. wide.", "The board is ten in. wide."),
-    ),
-)
-def test_numeric_inch_matrix(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="en") == expected
 
 
 @dataclass

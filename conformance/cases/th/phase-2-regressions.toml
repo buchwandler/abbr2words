@@ -1,0 +1,925 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "th-phase2-baseline-languages-have-guarded-meaningful-transformations-471c80202c"
+operation = "expand"
+locale = "th"
+input = "กข. สมชาย"
+outputs = ["กข. สมชาย"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"นายแพทย์ สมชาย\", \"lang\": \"th\", \"neighbor\": \"กข. สมชาย\", \"source\": \"นพ. สมชาย\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-2d2ab00211"
+operation = "expand"
+locale = "th"
+input = "นพ.สมชาย"
+outputs = ["นายแพทย์สมชาย"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"นายแพทย์สมชาย\", \"source\": \"นพ.สมชาย\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-c470ec22e0"
+operation = "expand"
+locale = "th"
+input = "พญ. สมหญิง"
+outputs = ["แพทย์หญิง สมหญิง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"แพทย์หญิง สมหญิง\", \"source\": \"พญ. สมหญิง\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-65812a8818"
+operation = "expand"
+locale = "th"
+input = "พญ.สมหญิง"
+outputs = ["แพทย์หญิงสมหญิง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"แพทย์หญิงสมหญิง\", \"source\": \"พญ.สมหญิง\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-33a3ded03c"
+operation = "expand"
+locale = "th"
+input = "ทพ. สมชาย"
+outputs = ["ทันตแพทย์ สมชาย"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"ทันตแพทย์ สมชาย\", \"source\": \"ทพ. สมชาย\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-0b0747269f"
+operation = "expand"
+locale = "th"
+input = "ทพญ. สมหญิง"
+outputs = ["ทันตแพทย์หญิง สมหญิง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"ทันตแพทย์หญิง สมหญิง\", \"source\": \"ทพญ. สมหญิง\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-eb41ad8e55"
+operation = "expand"
+locale = "th"
+input = "รศ. สมชาย"
+outputs = ["รองศาสตราจารย์ สมชาย"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"รองศาสตราจารย์ สมชาย\", \"source\": \"รศ. สมชาย\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-8b7412f286"
+operation = "expand"
+locale = "th"
+input = "ผศ.ดร.สมหญิง"
+outputs = ["ผู้ช่วยศาสตราจารย์ดร.สมหญิง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"ผู้ช่วยศาสตราจารย์ดร.สมหญิง\", \"source\": \"ผศ.ดร.สมหญิง\"}"
+
+[[test]]
+id = "th-phase2-th-source-backed-titles-40416764e1"
+operation = "expand"
+locale = "th"
+input = "ดร.สมชาย"
+outputs = ["ดอกเตอร์สมชาย"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_source_backed_titles L25: abbr2words(source, lang='th') == expected row {\"expected\": \"ดอกเตอร์สมชาย\", \"source\": \"ดร.สมชาย\"}"
+
+[[test]]
+id = "th-phase2-th-eras-c19ad4e2e5"
+operation = "expand"
+locale = "th"
+input = "พ.ศ. ๒๕๖๙"
+outputs = ["พุทธศักราช ๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_eras L37: abbr2words(source, lang='th') == expected row {\"expected\": \"พุทธศักราช ๒๕๖๙\", \"source\": \"พ.ศ. ๒๕๖๙\"}"
+
+[[test]]
+id = "th-phase2-th-eras-02dbf4c607"
+operation = "expand"
+locale = "th"
+input = "ค.ศ. 2026"
+outputs = ["คริสต์ศักราช 2026"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_eras L37: abbr2words(source, lang='th') == expected row {\"expected\": \"คริสต์ศักราช 2026\", \"source\": \"ค.ศ. 2026\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-ccc4039b8a"
+operation = "expand"
+locale = "th"
+input = "27 ม.ค. 2569"
+outputs = ["27 มกราคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ม.ค.\", \"expansion\": \"มกราคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-0899752aa1"
+operation = "expand"
+locale = "th"
+input = "27 ก.พ. 2569"
+outputs = ["27 กุมภาพันธ์ 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ก.พ.\", \"expansion\": \"กุมภาพันธ์\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-75da47aebb"
+operation = "expand"
+locale = "th"
+input = "27 มี.ค. 2569"
+outputs = ["27 มีนาคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"มี.ค.\", \"expansion\": \"มีนาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-ee073b4c0b"
+operation = "expand"
+locale = "th"
+input = "27 เม.ย. 2569"
+outputs = ["27 เมษายน 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"เม.ย.\", \"expansion\": \"เมษายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-b46313bf9c"
+operation = "expand"
+locale = "th"
+input = "27 พ.ค. 2569"
+outputs = ["27 พฤษภาคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"พ.ค.\", \"expansion\": \"พฤษภาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-b0793bb1e2"
+operation = "expand"
+locale = "th"
+input = "27 มิ.ย. 2569"
+outputs = ["27 มิถุนายน 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"มิ.ย.\", \"expansion\": \"มิถุนายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-076ae6656a"
+operation = "expand"
+locale = "th"
+input = "27 ก.ค. 2569"
+outputs = ["27 กรกฎาคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ก.ค.\", \"expansion\": \"กรกฎาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-d22bfe9e05"
+operation = "expand"
+locale = "th"
+input = "27 ส.ค. 2569"
+outputs = ["27 สิงหาคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ส.ค.\", \"expansion\": \"สิงหาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-d27573562c"
+operation = "expand"
+locale = "th"
+input = "27 ก.ย. 2569"
+outputs = ["27 กันยายน 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ก.ย.\", \"expansion\": \"กันยายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-a4dd265fcd"
+operation = "expand"
+locale = "th"
+input = "27 ต.ค. 2569"
+outputs = ["27 ตุลาคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ต.ค.\", \"expansion\": \"ตุลาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-cba2bb9cfd"
+operation = "expand"
+locale = "th"
+input = "27 พ.ย. 2569"
+outputs = ["27 พฤศจิกายน 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"พ.ย.\", \"expansion\": \"พฤศจิกายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-0a1b39cfee"
+operation = "expand"
+locale = "th"
+input = "27 ธ.ค. 2569"
+outputs = ["27 ธันวาคม 2569"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L58: abbr2words(f'27 {abbreviation} 2569', lang='th') == f'27 {expansion} 2569' row {\"abbreviation\": \"ธ.ค.\", \"expansion\": \"ธันวาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-a386a48ce6"
+operation = "expand"
+locale = "th"
+input = "๒๗ม.ค.๒๕๖๙"
+outputs = ["๒๗มกราคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ม.ค.\", \"expansion\": \"มกราคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-c32bd5ef65"
+operation = "expand"
+locale = "th"
+input = "๒๗ก.พ.๒๕๖๙"
+outputs = ["๒๗กุมภาพันธ์๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ก.พ.\", \"expansion\": \"กุมภาพันธ์\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-fec988ed08"
+operation = "expand"
+locale = "th"
+input = "๒๗มี.ค.๒๕๖๙"
+outputs = ["๒๗มีนาคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"มี.ค.\", \"expansion\": \"มีนาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-7173788aee"
+operation = "expand"
+locale = "th"
+input = "๒๗เม.ย.๒๕๖๙"
+outputs = ["๒๗เมษายน๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"เม.ย.\", \"expansion\": \"เมษายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-a35d03113d"
+operation = "expand"
+locale = "th"
+input = "๒๗พ.ค.๒๕๖๙"
+outputs = ["๒๗พฤษภาคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"พ.ค.\", \"expansion\": \"พฤษภาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-b76cf4f3bb"
+operation = "expand"
+locale = "th"
+input = "๒๗มิ.ย.๒๕๖๙"
+outputs = ["๒๗มิถุนายน๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"มิ.ย.\", \"expansion\": \"มิถุนายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-8e41bd93ef"
+operation = "expand"
+locale = "th"
+input = "๒๗ก.ค.๒๕๖๙"
+outputs = ["๒๗กรกฎาคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ก.ค.\", \"expansion\": \"กรกฎาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-a5fd529d4b"
+operation = "expand"
+locale = "th"
+input = "๒๗ส.ค.๒๕๖๙"
+outputs = ["๒๗สิงหาคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ส.ค.\", \"expansion\": \"สิงหาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-a76ad9415b"
+operation = "expand"
+locale = "th"
+input = "๒๗ก.ย.๒๕๖๙"
+outputs = ["๒๗กันยายน๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ก.ย.\", \"expansion\": \"กันยายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-389afb5a40"
+operation = "expand"
+locale = "th"
+input = "๒๗ต.ค.๒๕๖๙"
+outputs = ["๒๗ตุลาคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ต.ค.\", \"expansion\": \"ตุลาคม\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-037b1a9227"
+operation = "expand"
+locale = "th"
+input = "๒๗พ.ย.๒๕๖๙"
+outputs = ["๒๗พฤศจิกายน๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"พ.ย.\", \"expansion\": \"พฤศจิกายน\"}"
+
+[[test]]
+id = "th-phase2-th-months-require-date-context-5f6564c2e0"
+operation = "expand"
+locale = "th"
+input = "๒๗ธ.ค.๒๕๖๙"
+outputs = ["๒๗ธันวาคม๒๕๖๙"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_months_require_date_context L59: abbr2words(f'๒๗{abbreviation}๒๕๖๙', lang='th') == f'๒๗{expansion}๒๕๖๙' row {\"abbreviation\": \"ธ.ค.\", \"expansion\": \"ธันวาคม\"}"
+
+[[test]]
+id = "th-phase2-th-ambiguous-or-unknown-forms-are-preserved-22016142df"
+operation = "expand"
+locale = "th"
+input = "ก.พ. รายงานผล"
+outputs = ["ก.พ. รายงานผล"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_ambiguous_or_unknown_forms_are_preserved L67: abbr2words(source, lang='th') == source row {\"source\": \"ก.พ. รายงานผล\"}"
+
+[[test]]
+id = "th-phase2-th-ambiguous-or-unknown-forms-are-preserved-c37b4b2348"
+operation = "expand"
+locale = "th"
+input = "ABCก.พ.XYZ"
+outputs = ["ABCก.พ.XYZ"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_ambiguous_or_unknown_forms_are_preserved L67: abbr2words(source, lang='th') == source row {\"source\": \"ABCก.พ.XYZ\"}"
+
+[[test]]
+id = "th-phase2-th-ambiguous-or-unknown-forms-are-preserved-2fedb66f15"
+operation = "expand"
+locale = "th"
+input = "กข."
+outputs = ["กข."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_ambiguous_or_unknown_forms_are_preserved L67: abbr2words(source, lang='th') == source row {\"source\": \"กข.\"}"
+
+[[test]]
+id = "th-phase2-th-ambiguous-or-unknown-forms-are-preserved-fc49475aac"
+operation = "expand"
+locale = "th"
+input = "xyz."
+outputs = ["xyz."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_ambiguous_or_unknown_forms_are_preserved L67: abbr2words(source, lang='th') == source row {\"source\": \"xyz.\"}"
+
+[[test]]
+id = "th-phase2-th-clock-marker-9dd7943e15"
+operation = "expand"
+locale = "th"
+input = "05.00 น."
+outputs = ["05.00 นาฬิกา"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_clock_marker L80: abbr2words(source, lang='th') == expected row {\"expected\": \"05.00 นาฬิกา\", \"source\": \"05.00 น.\"}"
+
+[[test]]
+id = "th-phase2-th-clock-marker-2038dc3677"
+operation = "expand"
+locale = "th"
+input = "05:00 น."
+outputs = ["05:00 นาฬิกา"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_clock_marker L80: abbr2words(source, lang='th') == expected row {\"expected\": \"05:00 นาฬิกา\", \"source\": \"05:00 น.\"}"
+
+[[test]]
+id = "th-phase2-th-clock-marker-e98d1ce785"
+operation = "expand"
+locale = "th"
+input = "๐๕.๐๐ น."
+outputs = ["๐๕.๐๐ นาฬิกา"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_clock_marker L80: abbr2words(source, lang='th') == expected row {\"expected\": \"๐๕.๐๐ นาฬิกา\", \"source\": \"๐๕.๐๐ น.\"}"
+
+[[test]]
+id = "th-phase2-th-clock-marker-7d717613e6"
+operation = "expand"
+locale = "th"
+input = "๐๕:๐๐ น."
+outputs = ["๐๕:๐๐ นาฬิกา"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_clock_marker L80: abbr2words(source, lang='th') == expected row {\"expected\": \"๐๕:๐๐ นาฬิกา\", \"source\": \"๐๕:๐๐ น.\"}"
+
+[[test]]
+id = "th-phase2-th-clock-marker-requires-time-context-5040e92b35"
+operation = "expand"
+locale = "th"
+input = "น. สมชาย"
+outputs = ["น. สมชาย"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_clock_marker_requires_time_context L85: abbr2words(source, lang='th') == source row {\"source\": \"น. สมชาย\"}"
+
+[[test]]
+id = "th-phase2-th-clock-marker-requires-time-context-0fc9a01780"
+operation = "expand"
+locale = "th"
+input = "ตัวอักษร น."
+outputs = ["ตัวอักษร น."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_clock_marker_requires_time_context L85: abbr2words(source, lang='th') == source row {\"source\": \"ตัวอักษร น.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-0e266273fd"
+operation = "expand"
+locale = "th"
+input = "5 ม."
+outputs = ["5 เมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"length-meter\", \"expected\": \"5 เมตร\", \"source\": \"5 ม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-e8ccde3ff4"
+operation = "expand"
+locale = "th"
+input = "๕ ม."
+outputs = ["๕ เมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"length-meter\", \"expected\": \"๕ เมตร\", \"source\": \"๕ ม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-bdd4ad47a4"
+operation = "expand"
+locale = "th"
+input = "5 กม."
+outputs = ["5 กิโลเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"length-kilometer\", \"expected\": \"5 กิโลเมตร\", \"source\": \"5 กม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-9ee338f08b"
+operation = "expand"
+locale = "th"
+input = "๕ กม."
+outputs = ["๕ กิโลเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"length-kilometer\", \"expected\": \"๕ กิโลเมตร\", \"source\": \"๕ กม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-08115ded8d"
+operation = "expand"
+locale = "th"
+input = "10 ซม."
+outputs = ["10 เซนติเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"length-centimeter\", \"expected\": \"10 เซนติเมตร\", \"source\": \"10 ซม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-090f35bcd4"
+operation = "expand"
+locale = "th"
+input = "10 มม."
+outputs = ["10 มิลลิเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"length-millimeter\", \"expected\": \"10 มิลลิเมตร\", \"source\": \"10 มม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-4bcb950d39"
+operation = "expand"
+locale = "th"
+input = "2 กก."
+outputs = ["2 กิโลกรัม"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"mass-kilogram\", \"expected\": \"2 กิโลกรัม\", \"source\": \"2 กก.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-0e424d518d"
+operation = "expand"
+locale = "th"
+input = "250 ก."
+outputs = ["250 กรัม"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"mass-gram\", \"expected\": \"250 กรัม\", \"source\": \"250 ก.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-3f7ee7e330"
+operation = "expand"
+locale = "th"
+input = "5 มก."
+outputs = ["5 มิลลิกรัม"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"mass-milligram\", \"expected\": \"5 มิลลิกรัม\", \"source\": \"5 มก.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-22f9506fb0"
+operation = "expand"
+locale = "th"
+input = "2 ล."
+outputs = ["2 ลิตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"volume-liter\", \"expected\": \"2 ลิตร\", \"source\": \"2 ล.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-5538b561cf"
+operation = "expand"
+locale = "th"
+input = "3 ชม."
+outputs = ["3 ชั่วโมง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"duration-hour\", \"expected\": \"3 ชั่วโมง\", \"source\": \"3 ชม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-82f0138a6d"
+operation = "expand"
+locale = "th"
+input = "25 ตร.ม."
+outputs = ["25 ตารางเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"area-square-meter\", \"expected\": \"25 ตารางเมตร\", \"source\": \"25 ตร.ม.\"}"
+
+[[test]]
+id = "th-phase2-th-native-unit-aliases-b0a6594136"
+operation = "expand"
+locale = "th"
+input = "4 ลบ.ม."
+outputs = ["4 ลูกบาศก์เมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_native_unit_aliases L107: abbr2words(source, lang='th') == expected row {\"canonical_id\": \"volume-cubic-meter\", \"expected\": \"4 ลูกบาศก์เมตร\", \"source\": \"4 ลบ.ม.\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-f5b6ceb7d5"
+operation = "expand"
+locale = "th"
+input = "5 m"
+outputs = ["5 เมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"5 เมตร\", \"source\": \"5 m\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-20faa9194e"
+operation = "expand"
+locale = "th"
+input = "10 cm"
+outputs = ["10 เซนติเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"10 เซนติเมตร\", \"source\": \"10 cm\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-93dfe195a6"
+operation = "expand"
+locale = "th"
+input = "20 mm"
+outputs = ["20 มิลลิเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"20 มิลลิเมตร\", \"source\": \"20 mm\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-f8643c89b4"
+operation = "expand"
+locale = "th"
+input = "2 h"
+outputs = ["2 ชั่วโมง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"2 ชั่วโมง\", \"source\": \"2 h\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-85c2548da7"
+operation = "expand"
+locale = "th"
+input = "3 s"
+outputs = ["3 วินาที"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"3 วินาที\", \"source\": \"3 s\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-e55dbb65fd"
+operation = "expand"
+locale = "th"
+input = "25 °C"
+outputs = ["25 องศาเซลเซียส"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"25 องศาเซลเซียส\", \"source\": \"25 °C\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-d6d389ffea"
+operation = "expand"
+locale = "th"
+input = "100 kPa"
+outputs = ["100 กิโลปาสกาล"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"100 กิโลปาสกาล\", \"source\": \"100 kPa\"}"
+
+[[test]]
+id = "th-phase2-th-latin-units-use-localized-labels-8277571179"
+operation = "expand"
+locale = "th"
+input = "1 GB"
+outputs = ["1 กิกะไบต์"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_latin_units_use_localized_labels L126: abbr2words(source, lang='th') == expected row {\"expected\": \"1 กิกะไบต์\", \"source\": \"1 GB\"}"
+
+[[test]]
+id = "th-phase2-th-baht-currency-identity-0821fcac49"
+operation = "expand"
+locale = "th"
+input = "฿100"
+outputs = ["฿100"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_baht_currency_identity L159: abbr2words(source, lang='th') == source row {\"source\": \"฿100\"}"
+
+[[test]]
+id = "th-phase2-th-baht-currency-identity-f1aa9de57b"
+operation = "expand"
+locale = "th"
+input = "100 ฿"
+outputs = ["100 ฿"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_baht_currency_identity L159: abbr2words(source, lang='th') == source row {\"source\": \"100 ฿\"}"
+
+[[test]]
+id = "th-phase2-th-baht-currency-identity-6f54c7f7b6"
+operation = "expand"
+locale = "th"
+input = "THB 100"
+outputs = ["THB 100"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_baht_currency_identity L159: abbr2words(source, lang='th') == source row {\"source\": \"THB 100\"}"
+
+[[test]]
+id = "th-phase2-th-baht-currency-identity-b8b3daa138"
+operation = "expand"
+locale = "th"
+input = "100 THB"
+outputs = ["100 THB"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_baht_currency_identity L159: abbr2words(source, lang='th') == source row {\"source\": \"100 THB\"}"
+
+[[test]]
+id = "th-phase2-th-unit-punctuation-and-no-space-rendering-6ee70305e3"
+operation = "expand"
+locale = "th"
+input = "ระยะ 5 ม."
+outputs = ["ระยะ 5 เมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_unit_punctuation_and_no_space_rendering L174: abbr2words(source, lang='th') == expected row {\"expected\": \"ระยะ 5 เมตร\", \"source\": \"ระยะ 5 ม.\"}"
+
+[[test]]
+id = "th-phase2-th-unit-punctuation-and-no-space-rendering-f72d1fc37c"
+operation = "expand"
+locale = "th"
+input = "น้ำหนัก 2 กก."
+outputs = ["น้ำหนัก 2 กิโลกรัม"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_unit_punctuation_and_no_space_rendering L174: abbr2words(source, lang='th') == expected row {\"expected\": \"น้ำหนัก 2 กิโลกรัม\", \"source\": \"น้ำหนัก 2 กก.\"}"
+
+[[test]]
+id = "th-phase2-th-unit-punctuation-and-no-space-rendering-ef98c6ac03"
+operation = "expand"
+locale = "th"
+input = "ใช้เวลา 3 ชม."
+outputs = ["ใช้เวลา 3 ชั่วโมง"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_unit_punctuation_and_no_space_rendering L174: abbr2words(source, lang='th') == expected row {\"expected\": \"ใช้เวลา 3 ชั่วโมง\", \"source\": \"ใช้เวลา 3 ชม.\"}"
+
+[[test]]
+id = "th-phase2-th-unit-punctuation-and-no-space-rendering-17655355b3"
+operation = "expand"
+locale = "th"
+input = "5กม."
+outputs = ["5 กิโลเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_unit_punctuation_and_no_space_rendering L174: abbr2words(source, lang='th') == expected row {\"expected\": \"5 กิโลเมตร\", \"source\": \"5กม.\"}"
+
+[[test]]
+id = "th-phase2-th-unit-punctuation-and-no-space-rendering-cf31cb802d"
+operation = "expand"
+locale = "th"
+input = "๕กม."
+outputs = ["๕ กิโลเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_unit_punctuation_and_no_space_rendering L174: abbr2words(source, lang='th') == expected row {\"expected\": \"๕ กิโลเมตร\", \"source\": \"๕กม.\"}"
+
+[[test]]
+id = "th-phase2-th-unit-punctuation-and-no-space-rendering-2a6918d933"
+operation = "expand"
+locale = "th"
+input = "25ตร.ม."
+outputs = ["25 ตารางเมตร"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_unit_punctuation_and_no_space_rendering L174: abbr2words(source, lang='th') == expected row {\"expected\": \"25 ตารางเมตร\", \"source\": \"25ตร.ม.\"}"
+
+[[test]]
+id = "th-phase2-th-meter-alias-is-not-guessed-as-university-39399d0222"
+operation = "expand"
+locale = "th"
+input = "ม.เชียงใหม่"
+outputs = ["ม.เชียงใหม่"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_th.py::test_th_meter_alias_is_not_guessed_as_university L180: abbr2words('ม.เชียงใหม่', lang='th') == 'ม.เชียงใหม่' row {}"

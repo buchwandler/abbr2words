@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "az-phase2-baseline-languages-have-guarded-meaningful-transformations-c82a2add72"
+operation = "expand"
+locale = "az"
+input = "səh. 12"
+outputs = ["səhifə 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"səhifə 12\", \"lang\": \"az\", \"neighbor\": \"səh. text\", \"source\": \"səh. 12\"}"
+
+[[test]]
+id = "az-phase2-baseline-languages-have-guarded-meaningful-transformations-c50993ac7c"
+operation = "expand"
+locale = "az"
+input = "səh. text"
+outputs = ["səh. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"səhifə 12\", \"lang\": \"az\", \"neighbor\": \"səh. text\", \"source\": \"səh. 12\"}"

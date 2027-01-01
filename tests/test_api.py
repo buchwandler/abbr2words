@@ -31,17 +31,6 @@ def test_supported_languages() -> None:
     assert set(supported_languages(include_locales=False)) <= set(supported_languages())
 
 
-def test_german_expansion() -> None:
-    assert (
-        abbr2words("Prof. Klein kommt ggf. für ca. 1 Min.", lang="de")
-        == "Professor Klein kommt gegebenenfalls für zirka 1 Minute"
-    )
-
-
-def test_locale_alias() -> None:
-    assert abbr2words("Prof. Klein", lang="de-DE") == "Professor Klein"
-
-
 def test_locale_resolution_falls_back_to_base() -> None:
     assert normalize_language("fr_FR") == "fr"
     assert normalize_language("en_GB") == "en_GB"
@@ -56,11 +45,6 @@ def test_canonical_language_input_and_malformed_tags() -> None:
         normalize_language("xx__YY")
 
 
-def test_german_context_for_fr() -> None:
-    assert abbr2words("Fr. Klein", lang="de") == "Frau Klein"
-    assert abbr2words("am Fr.", lang="de") == "am Freitag."
-
-
 def test_context_mode_is_respected_independent_of_call_order() -> None:
     assert abbr2words("Fr. Klein", lang="de", context=True) == "Frau Klein"
     assert abbr2words("Fr. Klein", lang="de", context=False) == "Freitag Klein"
@@ -69,11 +53,6 @@ def test_context_mode_is_respected_independent_of_call_order() -> None:
 
     assert abbr2words("Fr. Klein", lang="de", context=False) == "Freitag Klein"
     assert abbr2words("Fr. Klein", lang="de", context=True) == "Frau Klein"
-
-
-def test_english_guard_does_not_expand_sentence_final_in() -> None:
-    assert abbr2words("They wandered around in.", lang="en") == "They wandered around in."
-    assert abbr2words("The board is 10 in. wide.", lang="en") == "The board is 10 inch wide."
 
 
 def test_isolated_custom_expander() -> None:
@@ -95,10 +74,6 @@ def test_expander_add_validates_aliases_through_the_entry_contract() -> None:
         expander.add("abbr.", "abbreviation", aliases=["abbr"])  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="aliases must differ"):
         expander.add("abbr.", "abbreviation", aliases=("abbr.",))
-
-
-def test_context_can_be_disabled() -> None:
-    assert abbr2words("Fr. Klein", lang="de", context=False) == "Freitag Klein"
 
 
 def test_invalid_language() -> None:

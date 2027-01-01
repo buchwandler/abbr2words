@@ -145,7 +145,6 @@ def test_reviewed_scientific_units_preserve_identity_metadata(
 @pytest.mark.parametrize("source", ["7B", "2B", "45B", "3A", "5K"])
 def test_separator_required_units_do_not_claim_compact_identifier_codes(source: str) -> None:
     assert list(iter_unit_matches(source, "en")) == []
-    assert abbr2words(source, lang="en") == source
 
 
 @pytest.mark.parametrize(
@@ -230,7 +229,6 @@ def test_english_currency_matches_preserve_identity_and_offsets(
     assert match.canonical_symbol == canonical_symbol
     assert match.category == "currency"
     assert match.language == "en"
-    assert abbr2words(source, lang="en") == source
 
 
 def test_english_currency_alias_normalizes_language() -> None:
@@ -380,7 +378,6 @@ def test_unit_diagnostic_carries_ambiguity_and_exact_separator() -> None:
 )
 def test_english_temperature_aliases_require_numeric_evidence(source: str) -> None:
     assert list(iter_unit_matches(source, "en")) == []
-    assert abbr2words(source, lang="en") == source
 
 
 def test_english_temperature_protected_spans_suppress_only_protected_quantity() -> None:
@@ -391,10 +388,6 @@ def test_english_temperature_protected_spans_suppress_only_protected_quantity() 
         iter_unit_matches(source, "en", protected_spans=[(protected_start, protected_end)])
     )
     assert [source[item.start : item.end] for item in matches] == ["98 F."]
-
-
-def test_english_temperature_repeated_occurrences_expand_independently() -> None:
-    assert abbr2words("37 c. and 37 c.", lang="en") == ("37 degree Celsius and 37 degree Celsius.")
 
 
 def test_english_in_sentence_is_not_a_unit_match() -> None:
@@ -432,7 +425,6 @@ def test_french_currency_matches_preserve_source_identity(
     )
     assert match.language == "fr"
     assert match.category == "currency"
-    assert abbr2words(source, lang="fr") == source
 
 
 @pytest.mark.parametrize(
@@ -468,7 +460,6 @@ def test_spanish_currency_matches_preserve_source_identity(
     assert match.canonical_symbol == canonical_symbol
     assert match.language == "es"
     assert match.category == "currency"
-    assert abbr2words(source, lang="es") == source
 
 
 @pytest.mark.parametrize(
@@ -522,7 +513,6 @@ def test_italian_structured_currency_matches_preserve_identity_and_offsets(
     assert match.canonical_symbol == canonical_symbol
     assert match.category == "currency"
     assert match.language == "it"
-    assert abbr2words(source, lang="it") == source
 
 
 @pytest.mark.parametrize(
@@ -741,7 +731,6 @@ def test_french_dotted_duration_matches_include_complete_symbol(
 
 def test_french_numeric_and_lexical_minimum_cases_remain_distinct() -> None:
     assert list(iter_unit_matches("min. requis", "fr")) == []
-    assert abbr2words("min. requis", lang="fr") == "minimum requis"
     assert [match.canonical_id for match in iter_unit_matches("45 min. requis", "fr")] == [
         "duration-minute"
     ]
@@ -810,7 +799,6 @@ def test_magnitude_structured_match_wins_over_lexical_abbreviation() -> None:
     assert result.text == "1 Millionen"
     assert len(result.replacements) == 1
     assert result.replacements[0].kind == "unit"
-    assert abbr2words("Mio.", lang="de") == "Millionen."
 
 
 def test_protected_spans_suppress_only_the_protected_quantity() -> None:

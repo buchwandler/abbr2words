@@ -1,0 +1,253 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "de-phase2-german-expansion-5c4ca4bb1a"
+operation = "expand"
+locale = "de"
+input = "Prof. Klein kommt ggf. für ca. 1 Min."
+outputs = ["Professor Klein kommt gegebenenfalls für zirka 1 Minute"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_api.py::test_german_expansion L35: abbr2words('Prof. Klein kommt ggf. für ca. 1 Min.', lang='de') == 'Professor Klein kommt gegebenenfalls für zirka 1 Minute' row {}"
+
+[[test]]
+id = "de-phase2-locale-alias-6183d55053"
+operation = "expand"
+locale = "de-DE"
+input = "Prof. Klein"
+outputs = ["Professor Klein"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_api.py::test_locale_alias L42: abbr2words('Prof. Klein', lang='de-DE') == 'Professor Klein' row {}"
+
+[[test]]
+id = "de-phase2-reviewed-technical-initialisms-use-source-graphemes-3e2d65cd73"
+operation = "expand"
+locale = "de"
+input = "HTML ISO IEC ISBN TV"
+outputs = ["H T M L I S O I E C I S B N T V"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_technical_initialisms_use_source_graphemes L24: abbr2words('HTML ISO IEC ISBN TV', lang=language) == 'H T M L I S O I E C I S B N T V' row {\"language\": \"de\"}"
+
+[[test]]
+id = "de-phase2-dotted-abbreviations-accept-non-word-delimiters-e696919c5c"
+operation = "expand"
+locale = "de"
+input = "(Prof.) Klein"
+outputs = ["(Professor) Klein"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"(Professor) Klein\", \"lang\": \"de\", \"source\": \"(Prof.) Klein\"}"
+
+[[test]]
+id = "de-phase2-dotted-abbreviations-accept-non-word-delimiters-ed560461bb"
+operation = "expand"
+locale = "de"
+input = "Er sagte \"etc.\""
+outputs = ["Er sagte \"et cetera.\""]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"Er sagte \\\"et cetera.\\\"\", \"lang\": \"de\", \"source\": \"Er sagte \\\"etc.\\\"\"}"
+
+[[test]]
+id = "de-phase2-dotted-abbreviations-accept-non-word-delimiters-2f46f98d22"
+operation = "expand"
+locale = "de"
+input = "Er sagte \"ggf.\""
+outputs = ["Er sagte \"gegebenenfalls.\""]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"Er sagte \\\"gegebenenfalls.\\\"\", \"lang\": \"de\", \"source\": \"Er sagte \\\"ggf.\\\"\"}"
+
+[[test]]
+id = "de-phase2-dotted-abbreviations-accept-non-word-delimiters-1a558f7a58"
+operation = "expand"
+locale = "de"
+input = "Prof.–Klein"
+outputs = ["Professor–Klein"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"Professor–Klein\", \"lang\": \"de\", \"source\": \"Prof.–Klein\"}"
+
+[[test]]
+id = "de-phase2-dotted-abbreviations-reject-attached-words-440e27d020"
+operation = "expand"
+locale = "de"
+input = "Dr.foo"
+outputs = ["Dr.foo"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_reject_attached_words L33: abbr2words('Dr.foo', lang=lang) == 'Dr.foo' row {\"lang\": \"de\"}"
+
+[[test]]
+id = "de-phase2-german-compound-aliases-preserve-word-boundaries-99f0368fa0"
+operation = "expand"
+locale = "de"
+input = "pizzaB"
+outputs = ["pizzaB"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_de.py::test_german_compound_aliases_preserve_word_boundaries L64: abbr2words(source, lang='de') == source row {\"source\": \"pizzaB\"}"
+
+[[test]]
+id = "de-phase2-german-compound-aliases-preserve-word-boundaries-3f1670446a"
+operation = "expand"
+locale = "de"
+input = "ModellzB12"
+outputs = ["ModellzB12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_de.py::test_german_compound_aliases_preserve_word_boundaries L64: abbr2words(source, lang='de') == source row {\"source\": \"ModellzB12\"}"
+
+[[test]]
+id = "de-phase2-german-compound-aliases-preserve-word-boundaries-c50343f302"
+operation = "expand"
+locale = "de"
+input = "du.a.test"
+outputs = ["du.a.test"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_de.py::test_german_compound_aliases_preserve_word_boundaries L64: abbr2words(source, lang='de') == source row {\"source\": \"du.a.test\"}"
+
+[[test]]
+id = "de-phase2-unicode-context-profiles-disambiguate-names-and-addresses-ee59b7daa7"
+operation = "expand"
+locale = "de"
+input = "Fr. Müller kommt."
+outputs = ["Frau Müller kommt."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_context_profiles_disambiguate_names_and_addresses L225: abbr2words('Fr. Müller kommt.', lang='de') == 'Frau Müller kommt.' row {}"
+
+[[test]]
+id = "de-phase2-unicode-context-profiles-disambiguate-names-and-addresses-2e8bb7bc50"
+operation = "expand"
+locale = "de"
+input = "Fr. Élodie kommt."
+outputs = ["Frau Élodie kommt."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_context_profiles_disambiguate_names_and_addresses L226: abbr2words('Fr. Élodie kommt.', lang='de') == 'Frau Élodie kommt.' row {}"
+
+[[test]]
+id = "de-phase2-unicode-context-profiles-disambiguate-names-and-addresses-aa3b9b19ab"
+operation = "expand"
+locale = "de"
+input = "Fr. O'Neil kommt."
+outputs = ["Frau O'Neil kommt."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_context_profiles_disambiguate_names_and_addresses L227: abbr2words(\"Fr. O'Neil kommt.\", lang='de') == \"Frau O'Neil kommt.\" row {}"
+
+[[test]]
+id = "de-phase2-anchored-followed-by-guard-is-relative-to-candidate-2ac30c5721"
+operation = "expand"
+locale = "de"
+input = "S. 12"
+outputs = ["Seite 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_guards.py::test_anchored_followed_by_guard_is_relative_to_candidate L92: get_shared_expander('de').expand(source) == expected row {\"expected\": \"Seite 12\", \"source\": \"S. 12\"}"
+
+[[test]]
+id = "de-phase2-anchored-followed-by-guard-is-relative-to-candidate-e3d36a2aab"
+operation = "expand"
+locale = "de"
+input = "Siehe S. 12"
+outputs = ["Siehe Seite 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_guards.py::test_anchored_followed_by_guard_is_relative_to_candidate L92: get_shared_expander('de').expand(source) == expected row {\"expected\": \"Siehe Seite 12\", \"source\": \"Siehe S. 12\"}"
+
+[[test]]
+id = "de-phase2-anchored-followed-by-guard-is-relative-to-candidate-83e7362495"
+operation = "expand"
+locale = "de"
+input = "S. Beispiel"
+outputs = ["S. Beispiel"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_guards.py::test_anchored_followed_by_guard_is_relative_to_candidate L92: get_shared_expander('de').expand(source) == expected row {\"expected\": \"S. Beispiel\", \"source\": \"S. Beispiel\"}"
+
+[[test]]
+id = "de-phase2-german-attributive-variants-are-conservative-f2271829ce"
+operation = "expand"
+locale = "de"
+input = "Die max. Teilnehmerzahl"
+outputs = ["Die maximale Teilnehmerzahl"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_german_attributive_variants_are_conservative L90: abbr2words(source, lang='de') == expected row {\"expected\": \"Die maximale Teilnehmerzahl\", \"source\": \"Die max. Teilnehmerzahl\"}"
+
+[[test]]
+id = "de-phase2-german-attributive-variants-are-conservative-ef0fffe946"
+operation = "expand"
+locale = "de"
+input = "Die evtl. Verspätung"
+outputs = ["Die eventuelle Verspätung"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_german_attributive_variants_are_conservative L90: abbr2words(source, lang='de') == expected row {\"expected\": \"Die eventuelle Verspätung\", \"source\": \"Die evtl. Verspätung\"}"
+
+[[test]]
+id = "de-phase2-german-attributive-variants-are-conservative-9f83003b03"
+operation = "expand"
+locale = "de"
+input = "max. 5 Teilnehmer"
+outputs = ["maximal 5 Teilnehmer"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_german_attributive_variants_are_conservative L90: abbr2words(source, lang='de') == expected row {\"expected\": \"maximal 5 Teilnehmer\", \"source\": \"max. 5 Teilnehmer\"}"
+
+[[test]]
+id = "de-phase2-german-attributive-variants-are-conservative-89fccbb59e"
+operation = "expand"
+locale = "de"
+input = "ggf. maximal"
+outputs = ["gegebenenfalls maximal"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_german_attributive_variants_are_conservative L90: abbr2words(source, lang='de') == expected row {\"expected\": \"gegebenenfalls maximal\", \"source\": \"ggf. maximal\"}"

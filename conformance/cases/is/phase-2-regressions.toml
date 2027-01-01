@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "is-phase2-baseline-languages-have-guarded-meaningful-transformations-2ecb17508f"
+operation = "expand"
+locale = "is"
+input = "bls. 12"
+outputs = ["blaðsíða 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"blaðsíða 12\", \"lang\": \"is\", \"neighbor\": \"bls. text\", \"source\": \"bls. 12\"}"
+
+[[test]]
+id = "is-phase2-baseline-languages-have-guarded-meaningful-transformations-8a3c38758b"
+operation = "expand"
+locale = "is"
+input = "bls. text"
+outputs = ["bls. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"blaðsíða 12\", \"lang\": \"is\", \"neighbor\": \"bls. text\", \"source\": \"bls. 12\"}"

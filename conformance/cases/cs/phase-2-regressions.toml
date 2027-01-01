@@ -1,0 +1,13 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "cs-phase2-language-smoke-841a0d3bf4"
+operation = "expand"
+locale = "cs"
+input = "např."
+outputs = ["například."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_language_smoke L19: abbr2words(source, lang=lang) == expected row {\"expected\": \"například.\", \"lang\": \"cs\", \"source\": \"např.\"}"

@@ -59,7 +59,3 @@ def test_bibliographic_entries_keep_semantic_default_expansion(source: str, expe
 )
 def test_bibliographic_entries_can_spell_the_source_form(source: str, expected: str) -> None:
     assert abbr2words(source, lang="en", registered_initialism_mode="spell") == expected
-
-
-def test_bibliographic_eds_requires_a_reviewed_context_shape() -> None:
-    assert abbr2words("eds. discussed below", lang="en") == "eds. discussed below"

@@ -17,21 +17,6 @@ from abbr2words import (
 from abbr2words.units import UnitEntry, validate_unit_registry
 
 
-@pytest.mark.parametrize(
-    ("lang", "source", "expected"),
-    [
-        ("es", "C/ Mayor", "Calle Mayor"),
-        ("es", "N° 5", "número 5"),
-        ("fr", "N° 5", "numéro 5"),
-        ("it", "n° 5", "numero 5"),
-    ],
-)
-def test_punctuation_ending_builtins_use_symmetric_boundaries(
-    lang: str, source: str, expected: str
-):
-    assert abbr2words(source, lang=lang) == expected
-
-
 @pytest.mark.parametrize("abbreviation", ["(R)", "C++", ".NET", "#1"])
 def test_custom_punctuation_spellings_and_word_attachment(abbreviation: str):
     expander = Expander("en")
@@ -39,27 +24,6 @@ def test_custom_punctuation_spellings_and_word_attachment(abbreviation: str):
     assert "CUSTOM" in expander(f"Use {abbreviation} now.")
     assert expander(f"x{abbreviation}") == f"x{abbreviation}"
     assert expander(f"{abbreviation}x") == f"{abbreviation}x"
-
-
-def test_initialism_period_guard_allows_ellipsis_but_preserves_embedded_initialisms():
-    assert abbr2words("A.B.S.", lang="en") == "A B S."
-    assert abbr2words("Hello.Dr.", lang="en") == "Hello.Dr."
-    assert abbr2words("...Dr. Smith", lang="en") == "...Doctor Smith"
-    assert abbr2words(".Dr. Smith", lang="en") == ".Doctor Smith"
-
-
-@pytest.mark.parametrize(
-    "source",
-    ["5 km / h", "1 m^2", "2kg-rated", "5 km/hx", "5 kg*m", "5 kg·m", "5 in.x"],
-)
-def test_unsupported_unit_expressions_fail_closed(source: str):
-    assert abbr2words(source, lang="en") == source
-
-
-def test_unicode_micro_alias_and_complete_units():
-    assert abbr2words("37 µg", lang="en") == "37 microgram"
-    assert abbr2words("37 μg", lang="en") == "37 microgram"
-    assert abbr2words("5 km/h", lang="en") == "5 kilometer per hour"
 
 
 @pytest.mark.parametrize(
@@ -219,14 +183,6 @@ def test_replacement_result_handles_custom_and_unchanged_input():
     assert unchanged.source_text == unchanged.text == ""
     assert unchanged.replacements == ()
     assert expander.expand_with_trace("X. X.").replacements == custom.replacements
-
-
-def test_unicode_context_profiles_disambiguate_names_and_addresses():
-    assert abbr2words("Fr. Müller kommt.", lang="de") == "Frau Müller kommt."
-    assert abbr2words("Fr. Élodie kommt.", lang="de") == "Frau Élodie kommt."
-    assert abbr2words("Fr. O'Neil kommt.", lang="de") == "Frau O'Neil kommt."
-    assert abbr2words("Main St. is closed.", lang="en") == "Main Street is closed."
-    assert abbr2words("Oak Dr. is nearby.", lang="en") == "Oak Drive is nearby."
 
 
 def test_registry_invariants_and_casing_audit():

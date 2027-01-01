@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "cy-phase2-baseline-languages-have-guarded-meaningful-transformations-bdbf65f56e"
+operation = "expand"
+locale = "cy"
+input = "tud. 12"
+outputs = ["tudalen 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"tudalen 12\", \"lang\": \"cy\", \"neighbor\": \"tud. text\", \"source\": \"tud. 12\"}"
+
+[[test]]
+id = "cy-phase2-baseline-languages-have-guarded-meaningful-transformations-d1ed466632"
+operation = "expand"
+locale = "cy"
+input = "tud. text"
+outputs = ["tud. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"tudalen 12\", \"lang\": \"cy\", \"neighbor\": \"tud. text\", \"source\": \"tud. 12\"}"

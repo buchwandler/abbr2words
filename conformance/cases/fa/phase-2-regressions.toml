@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "fa-phase2-baseline-languages-have-guarded-meaningful-transformations-2affc403a0"
+operation = "expand"
+locale = "fa"
+input = "ص. 12"
+outputs = ["صفحه 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"صفحه 12\", \"lang\": \"fa\", \"neighbor\": \"ص. text\", \"source\": \"ص. 12\"}"
+
+[[test]]
+id = "fa-phase2-baseline-languages-have-guarded-meaningful-transformations-4c05bb6d5d"
+operation = "expand"
+locale = "fa"
+input = "ص. text"
+outputs = ["ص. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"صفحه 12\", \"lang\": \"fa\", \"neighbor\": \"ص. text\", \"source\": \"ص. 12\"}"

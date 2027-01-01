@@ -1,0 +1,217 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "it-phase2-reviewed-technical-initialisms-use-source-graphemes-2c1df33144"
+operation = "expand"
+locale = "it"
+input = "HTML ISO IEC ISBN TV"
+outputs = ["H T M L I S O I E C I S B N T V"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_technical_initialisms_use_source_graphemes L24: abbr2words('HTML ISO IEC ISBN TV', lang=language) == 'H T M L I S O I E C I S B N T V' row {\"language\": \"it\"}"
+
+[[test]]
+id = "it-phase2-punctuation-ending-builtins-use-symmetric-boundaries-2bfdd44214"
+operation = "expand"
+locale = "it"
+input = "n° 5"
+outputs = ["numero 5"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_punctuation_ending_builtins_use_symmetric_boundaries L32: abbr2words(source, lang=lang) == expected row {\"expected\": \"numero 5\", \"lang\": \"it\", \"source\": \"n° 5\"}"
+
+[[test]]
+id = "it-phase2-italian-reviewed-titles-and-organization-entries-fa50b5cfc5"
+operation = "expand"
+locale = "it"
+input = "La Rag. Viola"
+outputs = ["La ragioniera Viola"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_reviewed_titles_and_organization_entries L22: abbr2words('La Rag. Viola', lang='it') == 'La ragioniera Viola' row {}"
+
+[[test]]
+id = "it-phase2-italian-reviewed-titles-and-organization-entries-0d0d858baf"
+operation = "expand"
+locale = "it"
+input = "Rag. Rossi"
+outputs = ["Ragioniere Rossi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_reviewed_titles_and_organization_entries L23: abbr2words('Rag. Rossi', lang='it') == 'Ragioniere Rossi' row {}"
+
+[[test]]
+id = "it-phase2-italian-reviewed-titles-and-organization-entries-94a6897fc4"
+operation = "expand"
+locale = "it"
+input = "La Onlus Solidarietà"
+outputs = ["La organizzazione non lucrativa di utilità sociale Solidarietà"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_reviewed_titles_and_organization_entries L24: abbr2words('La Onlus Solidarietà', lang='it') == 'La organizzazione non lucrativa di utilità sociale Solidarietà' row {}"
+
+[[test]]
+id = "it-phase2-italian-reviewed-titles-and-organization-entries-a3f521a112"
+operation = "expand"
+locale = "it"
+input = "Il Dott. Mag. Bianchi"
+outputs = ["Il dottor magistrato Bianchi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_reviewed_titles_and_organization_entries L28: abbr2words('Il Dott. Mag. Bianchi', lang='it') == 'Il dottor magistrato Bianchi' row {}"
+
+[[test]]
+id = "it-phase2-italian-reviewed-titles-and-organization-entries-d1c2dec7aa"
+operation = "expand"
+locale = "it"
+input = "L'Ing. Verdi"
+outputs = ["L'ingegnere Verdi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_reviewed_titles_and_organization_entries L30: abbr2words(\"L'Ing. Verdi\", lang='it') == \"L'ingegnere Verdi\" row {}"
+
+[[test]]
+id = "it-phase2-italian-reviewed-titles-and-organization-entries-a11a1c68ed"
+operation = "expand"
+locale = "it"
+input = "Il Prof. Emerito"
+outputs = ["Il professore Emerito"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_reviewed_titles_and_organization_entries L31: abbr2words('Il Prof. Emerito', lang='it') == 'Il professore Emerito' row {}"
+
+[[test]]
+id = "it-phase2-reviewed-sentence-and-proper-name-casing-4dfab069e6"
+operation = "expand"
+locale = "it"
+input = "Avv. Rossi"
+outputs = ["Avvocato Rossi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"Avvocato Rossi\", \"language\": \"it\", \"source\": \"Avv. Rossi\"}"
+
+[[test]]
+id = "it-phase2-reviewed-sentence-and-proper-name-casing-19df36394d"
+operation = "expand"
+locale = "it"
+input = "con l'Avv. Rossi"
+outputs = ["con l'avvocato Rossi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"con l'avvocato Rossi\", \"language\": \"it\", \"source\": \"con l'Avv. Rossi\"}"
+
+[[test]]
+id = "it-phase2-reviewed-sentence-and-proper-name-casing-cb773c1729"
+operation = "expand"
+locale = "it"
+input = "Arch. Rossi"
+outputs = ["Architetto Rossi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"Architetto Rossi\", \"language\": \"it\", \"source\": \"Arch. Rossi\"}"
+
+[[test]]
+id = "it-phase2-reviewed-sentence-and-proper-name-casing-37d44bd0c5"
+operation = "expand"
+locale = "it"
+input = "con l'Arch. Rossi"
+outputs = ["con l'architetto Rossi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_reviewed_sentence_and_proper_name_casing L61: abbr2words(source, lang=language) == expected row {\"expected\": \"con l'architetto Rossi\", \"language\": \"it\", \"source\": \"con l'Arch. Rossi\"}"
+
+[[test]]
+id = "it-phase2-italian-number-marker-requires-numeric-following-context-ffecfc01b0"
+operation = "expand"
+locale = "it"
+input = "n. 10"
+outputs = ["numero 10"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_number_marker_requires_numeric_following_context L123: abbr2words(source, lang='it') == source.replace('n.', 'numero') row {\"source\": \"n. 10\"}"
+
+[[test]]
+id = "it-phase2-italian-number-marker-requires-numeric-following-context-379245f950"
+operation = "expand"
+locale = "it"
+input = "n. 25"
+outputs = ["numero 25"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_number_marker_requires_numeric_following_context L123: abbr2words(source, lang='it') == source.replace('n.', 'numero') row {\"source\": \"n. 25\"}"
+
+[[test]]
+id = "it-phase2-italian-number-marker-does-not-steal-units-or-biological-initials-2b3694bc31"
+operation = "expand"
+locale = "it"
+input = "20 N."
+outputs = ["20 N."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_number_marker_does_not_steal_units_or_biological_initials L133: abbr2words(source, lang='it') == expected row {\"expected\": \"20 N.\", \"source\": \"20 N.\"}"
+
+[[test]]
+id = "it-phase2-italian-number-marker-does-not-steal-units-or-biological-initials-056f7f4098"
+operation = "expand"
+locale = "it"
+input = "30 N"
+outputs = ["30 newton"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_number_marker_does_not_steal_units_or_biological_initials L133: abbr2words(source, lang='it') == expected row {\"expected\": \"30 newton\", \"source\": \"30 N\"}"
+
+[[test]]
+id = "it-phase2-italian-number-marker-does-not-steal-units-or-biological-initials-3b2759efcd"
+operation = "expand"
+locale = "it"
+input = "N. meningitidis"
+outputs = ["N. meningitidis"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_italian_number_marker_does_not_steal_units_or_biological_initials L133: abbr2words(source, lang='it') == expected row {\"expected\": \"N. meningitidis\", \"source\": \"N. meningitidis\"}"
+
+[[test]]
+id = "it-phase2-language-smoke-6ff6916f7d"
+operation = "expand"
+locale = "it"
+input = "Dott. Rossi"
+outputs = ["Dottor Rossi"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_language_smoke L19: abbr2words(source, lang=lang) == expected row {\"expected\": \"Dottor Rossi\", \"lang\": \"it\", \"source\": \"Dott. Rossi\"}"

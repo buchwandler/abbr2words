@@ -28,97 +28,6 @@ def test_minimum_and_minute_are_distinct_case_sensitive_entries() -> None:
     assert minute.case_sensitive is True
 
 
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("min. 5 Zeichen", "minimal 5 Zeichen"),
-        ("Min. Beispiel", "Min. Beispiel"),
-        ("MIN. warten", "MIN. warten"),
-    ],
-)
-def test_german_minimum_and_minute_expansion(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="de") == expected
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("Lfd. Nr.", "laufende Nummer."),
-        ("Lfd.Nr.", "laufende Nummer."),
-        ("z.B.", "zum Beispiel."),
-        ("z. B.", "zum Beispiel."),
-        ("z . b .", "zum Beispiel."),
-        ("zB", "zum Beispiel"),
-        ("d.h.", "das heißt."),
-        ("d. h.", "das heißt."),
-        ("u.a.", "unter anderem."),
-        ("u. a.", "unter anderem."),
-    ],
-)
-def test_german_compound_aliases(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="de") == expected
-
-
-@pytest.mark.parametrize("source", ["pizzaB", "ModellzB12", "du.a.test"])
-def test_german_compound_aliases_preserve_word_boundaries(source: str) -> None:
-    assert abbr2words(source, lang="de") == source
-
-
-def test_german_compound_aliases_work_at_punctuation_and_sentence_boundaries() -> None:
-    source = '(z.B.), "d. h."; u. a.! Lfd.Nr.'
-    assert abbr2words(source, lang="de") == (
-        '(zum Beispiel), "das heißt"; unter anderem! laufende Nummer.'
-    )
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("Abschn. 2", "Abschnitt 2"),
-        ("Univ. Berlin", "Universität Berlin"),
-        ("Fa. Müller", "Firma Müller"),
-        ("Dipl.-Kfm. Weber", "Diplom-Kaufmann Weber"),
-        ("Tab. 3", "Tabelle 3"),
-        ("Tel. Nr. 12", "Telefonnummer 12"),
-        ("Tel.Nr. 12", "Telefonnummer 12"),
-        ("Tel.-Nr. 12", "Telefonnummer 12"),
-    ],
-)
-def test_german_high_confidence_entries_and_compounds(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="de") == expected
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("gem. 12 BGB", "gemäß 12 BGB"),
-        ("Abt. 3", "Abteilung 3"),
-        ("(gem.; Abt.)", "(gemäß; Abteilung.)"),
-        ("GEM. und ABT.", "gemäß und Abteilung."),
-    ],
-)
-def test_german_reviewed_ordinary_abbreviations_expand_with_case_and_punctuation(
-    source: str, expected: str
-) -> None:
-    assert abbr2words(source, lang="de") == expected
-
-
-@pytest.mark.parametrize(
-    "source",
-    [
-        "angem.",
-        "gemäß",
-        "Gemäß",
-        "Abteilung",
-        "Abteilung.",
-        "xAbt.",
-        "AbtX",
-    ],
-)
-def test_german_reviewed_ordinary_abbreviations_preserve_non_abbreviations(source: str) -> None:
-    assert abbr2words(source, lang="de") == source
-
-
 def test_german_reviewed_ordinary_abbreviations_are_registered_once() -> None:
     expander = get_shared_expander("de")
     gem = expander.get_abbreviation("gem.")
@@ -132,27 +41,6 @@ def test_german_reviewed_ordinary_abbreviations_are_registered_once() -> None:
     assert absatz is not None
     assert sum(entry.abbreviation == "gem." for entry in expander.entries.values()) == 1
     assert sum(entry.abbreviation == "Abt." for entry in expander.entries.values()) == 1
-
-
-def test_german_st_is_guarded_by_name_context() -> None:
-    assert abbr2words("St. Pauli", lang="de") == "Sankt Pauli"
-    assert abbr2words("St. ist eine Abkürzung", lang="de") == "St. ist eine Abkürzung"
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("vgl. Abschnitt 2", "vergleiche Abschnitt 2"),
-        ("i.d.R. reicht das.", "in der Regel reicht das."),
-        ("i. d. R. reicht das.", "in der Regel reicht das."),
-        ("o.ä. Geräte", "oder ähnliches Geräte"),
-        ("o. ä. Geräte", "oder ähnliches Geräte"),
-        ("u.U. später", "unter Umständen später"),
-        ("u. U. später", "unter Umständen später"),
-    ],
-)
-def test_german_missing_reviewed_abbreviations(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="de") == expected
 
 
 @pytest.mark.parametrize(
@@ -170,38 +58,6 @@ def test_german_missing_abbreviations_preserve_sentence_final_period(
     result = abbr2words(source, lang="de")
     assert result == expected
     assert result.count(".") == 1
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("(vgl. Abschnitt 2)", "(vergleiche Abschnitt 2)"),
-        ('"i.d.R.", sagte er', '"in der Regel", sagte er'),
-        ("o.ä.;", "oder ähnliches;"),
-        ("u.U.!", "unter Umständen!"),
-    ],
-)
-def test_german_missing_abbreviations_preserve_adjacent_punctuation(
-    source: str, expected: str
-) -> None:
-    assert abbr2words(source, lang="de") == expected
-
-
-@pytest.mark.parametrize(
-    "source",
-    [
-        "vergleich",
-        "Vergleich",
-        "xvgl.",
-        "foo.i.d.R.example",
-        "domain.o.ä.test",
-        "xu.U.",
-        "https://example.o.ä.test",
-        "mail@example.o.ä.test",
-    ],
-)
-def test_german_missing_abbreviations_do_not_match_longer_tokens(source: str) -> None:
-    assert abbr2words(source, lang="de") == source
 
 
 def test_german_missing_abbreviations_are_atomic_and_registered_once() -> None:
@@ -229,19 +85,6 @@ def test_german_missing_abbreviations_are_atomic_and_registered_once() -> None:
             sum(candidate.abbreviation == abbreviation for candidate in expander.entries.values())
             == 1
         )
-
-
-def test_german_source_spelling_policy_remains_explicit() -> None:
-    assert abbr2words("Muster GmbH", lang="de") == "Muster G m b H"
-    assert abbr2words("Siemens AG", lang="de") == "Siemens A G"
-
-
-@pytest.mark.parametrize(
-    "source",
-    ["GitHub", "PyTorch", "CUDA", "JSON", "HuggingFace", "Disney+", "zero-shot"],
-)
-def test_german_model_pronunciation_tokens_are_not_semantically_rewritten(source: str) -> None:
-    assert abbr2words(source, lang="de") == source
 
 
 @pytest.mark.parametrize(

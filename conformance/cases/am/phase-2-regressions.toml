@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "am-phase2-baseline-languages-have-guarded-meaningful-transformations-95abee2e35"
+operation = "expand"
+locale = "am"
+input = "ቁ. 12"
+outputs = ["ቁጥር 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"ቁጥር 12\", \"lang\": \"am\", \"neighbor\": \"ቁ. text\", \"source\": \"ቁ. 12\"}"
+
+[[test]]
+id = "am-phase2-baseline-languages-have-guarded-meaningful-transformations-5ecba3b77a"
+operation = "expand"
+locale = "am"
+input = "ቁ. text"
+outputs = ["ቁ. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"ቁጥር 12\", \"lang\": \"am\", \"neighbor\": \"ቁ. text\", \"source\": \"ቁ. 12\"}"

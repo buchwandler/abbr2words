@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "ca-phase2-baseline-languages-have-guarded-meaningful-transformations-73503cae9a"
+operation = "expand"
+locale = "ca"
+input = "pàg. 12"
+outputs = ["pàgina 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"pàgina 12\", \"lang\": \"ca\", \"neighbor\": \"pàg. text\", \"source\": \"pàg. 12\"}"
+
+[[test]]
+id = "ca-phase2-baseline-languages-have-guarded-meaningful-transformations-52f1877b42"
+operation = "expand"
+locale = "ca"
+input = "pàg. text"
+outputs = ["pàg. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"pàgina 12\", \"lang\": \"ca\", \"neighbor\": \"pàg. text\", \"source\": \"pàg. 12\"}"

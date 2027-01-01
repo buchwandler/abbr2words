@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "hi-phase2-baseline-languages-have-guarded-meaningful-transformations-ddad8172df"
+operation = "expand"
+locale = "hi"
+input = "पृ. 12"
+outputs = ["पृष्ठ 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"पृष्ठ 12\", \"lang\": \"hi\", \"neighbor\": \"पृ. text\", \"source\": \"पृ. 12\"}"
+
+[[test]]
+id = "hi-phase2-baseline-languages-have-guarded-meaningful-transformations-cea1dbd49d"
+operation = "expand"
+locale = "hi"
+input = "पृ. text"
+outputs = ["पृ. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"पृष्ठ 12\", \"lang\": \"hi\", \"neighbor\": \"पृ. text\", \"source\": \"पृ. 12\"}"

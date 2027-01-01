@@ -81,18 +81,6 @@ def test_guard_matcher_rejects_invalid_offsets() -> None:
 
 
 @pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("S. 12", "Seite 12"),
-        ("Siehe S. 12", "Siehe Seite 12"),
-        ("S. Beispiel", "S. Beispiel"),
-    ],
-)
-def test_anchored_followed_by_guard_is_relative_to_candidate(source: str, expected: str) -> None:
-    assert get_shared_expander("de").expand(source) == expected
-
-
-@pytest.mark.parametrize(
     ("pattern", "text", "expected"),
     [
         (r"^\s*\d", "Ref. 8", True),

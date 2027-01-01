@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "tet-phase2-baseline-languages-have-guarded-meaningful-transformations-731610b0b2"
+operation = "expand"
+locale = "tet"
+input = "pág. 12"
+outputs = ["pájina 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"pájina 12\", \"lang\": \"tet\", \"neighbor\": \"pág. text\", \"source\": \"pág. 12\"}"
+
+[[test]]
+id = "tet-phase2-baseline-languages-have-guarded-meaningful-transformations-b81d6c8c66"
+operation = "expand"
+locale = "tet"
+input = "pág. text"
+outputs = ["pág. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"pájina 12\", \"lang\": \"tet\", \"neighbor\": \"pág. text\", \"source\": \"pág. 12\"}"

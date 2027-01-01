@@ -1,0 +1,985 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-fb3d44c753"
+operation = "expand"
+locale = "ru"
+input = "и т. д."
+outputs = ["и так далее."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"и так далее.\", \"text\": \"и т. д.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-59ef1ea401"
+operation = "expand"
+locale = "ru"
+input = "и т. п."
+outputs = ["и тому подобное."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"и тому подобное.\", \"text\": \"и т. п.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-eb8e41d854"
+operation = "expand"
+locale = "ru"
+input = "ж. д."
+outputs = ["железная дорога."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"железная дорога.\", \"text\": \"ж. д.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-5cc1325a54"
+operation = "expand"
+locale = "ru"
+input = "и др."
+outputs = ["и другие."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"и другие.\", \"text\": \"и др.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-ed4ac58f00"
+operation = "expand"
+locale = "ru"
+input = "и пр."
+outputs = ["и прочие."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"и прочие.\", \"text\": \"и пр.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-fd6a22e2b7"
+operation = "expand"
+locale = "ru"
+input = "напр."
+outputs = ["например."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"например.\", \"text\": \"напр.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-619c01aa2f"
+operation = "expand"
+locale = "ru"
+input = "проф."
+outputs = ["профессор."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"профессор.\", \"text\": \"проф.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-dc47cf3c14"
+operation = "expand"
+locale = "ru"
+input = "доц."
+outputs = ["доцент."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"доцент.\", \"text\": \"доц.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-2a85415b68"
+operation = "expand"
+locale = "ru"
+input = "акад."
+outputs = ["академик."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"академик.\", \"text\": \"акад.\"}"
+
+[[test]]
+id = "ru-phase2-russian-lexical-entries-e7ddc7ab90"
+operation = "expand"
+locale = "ru"
+input = "д-р"
+outputs = ["доктор"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_lexical_entries L26: abbr2words(text, lang='ru') == expected row {\"expected\": \"доктор\", \"text\": \"д-р\"}"
+
+[[test]]
+id = "ru-phase2-russian-alias-and-flexible-horizontal-whitespace-e96651ee40"
+operation = "expand"
+locale = "ru"
+input = "т. е. и т. д. и т. п."
+outputs = ["то есть и так далее и тому подобное."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_alias_and_flexible_horizontal_whitespace L31: abbr2words('т. е. и т.\\xa0д. и\\u202fт.\\u202fп.', lang='ru') == 'то есть и так далее и тому подобное.' row {}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-e9339acd6c"
+operation = "expand"
+locale = "ru"
+input = "стр. 4"
+outputs = ["страница 4"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries L48: abbr2words(text, lang='ru') == expected row {\"expected\": \"страница 4\", \"text\": \"стр. 4\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-853e6f0b5d"
+operation = "expand"
+locale = "ru"
+input = "см. 7"
+outputs = ["смотри 7"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries L48: abbr2words(text, lang='ru') == expected row {\"expected\": \"смотри 7\", \"text\": \"см. 7\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-416b223139"
+operation = "expand"
+locale = "ru"
+input = "см. № 7"
+outputs = ["смотри номер 7"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries L48: abbr2words(text, lang='ru') == expected row {\"expected\": \"смотри номер 7\", \"text\": \"см. № 7\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-620e3b9d3f"
+operation = "expand"
+locale = "ru"
+input = "им. Пушкина"
+outputs = ["имени Пушкина"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries L48: abbr2words(text, lang='ru') == expected row {\"expected\": \"имени Пушкина\", \"text\": \"им. Пушкина\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-5de3bb4a43"
+operation = "expand"
+locale = "ru"
+input = "обл. Московская"
+outputs = ["область Московская"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries L48: abbr2words(text, lang='ru') == expected row {\"expected\": \"область Московская\", \"text\": \"обл. Московская\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-reject-weak-context-76a8781c47"
+operation = "expand"
+locale = "ru"
+input = "стр. тест"
+outputs = ["стр. тест"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries_reject_weak_context L55: abbr2words(text, lang='ru') == text row {\"text\": \"стр. тест\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-reject-weak-context-1ddb10c782"
+operation = "expand"
+locale = "ru"
+input = "см. внимательно"
+outputs = ["см. внимательно"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries_reject_weak_context L55: abbr2words(text, lang='ru') == text row {\"text\": \"см. внимательно\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-reject-weak-context-1f74d1169a"
+operation = "expand"
+locale = "ru"
+input = "ср. показатель"
+outputs = ["ср. показатель"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries_reject_weak_context L55: abbr2words(text, lang='ru') == text row {\"text\": \"ср. показатель\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-reject-weak-context-3017d05103"
+operation = "expand"
+locale = "ru"
+input = "им. значение"
+outputs = ["им. значение"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries_reject_weak_context L55: abbr2words(text, lang='ru') == text row {\"text\": \"им. значение\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-entries-reject-weak-context-c5f34669ff"
+operation = "expand"
+locale = "ru"
+input = "обл. данные"
+outputs = ["обл. данные"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_entries_reject_weak_context L55: abbr2words(text, lang='ru') == text row {\"text\": \"обл. данные\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-a3a723de17"
+operation = "expand"
+locale = "ru"
+input = "№ 7"
+outputs = ["номер 7"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"номер 7\", \"text\": \"№ 7\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-6016c68e35"
+operation = "expand"
+locale = "ru"
+input = "г-н Иванов"
+outputs = ["господин Иванов"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"господин Иванов\", \"text\": \"г-н Иванов\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-3b1dbe7d7a"
+operation = "expand"
+locale = "ru"
+input = "г-жа Петрова"
+outputs = ["госпожа Петрова"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"госпожа Петрова\", \"text\": \"г-жа Петрова\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-718812bed2"
+operation = "expand"
+locale = "ru"
+input = "тел.: +7 495 123-45-67"
+outputs = ["телефон: +7 495 123-45-67"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"телефон: +7 495 123-45-67\", \"text\": \"тел.: +7 495 123-45-67\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-e9eae4073c"
+operation = "expand"
+locale = "ru"
+input = "тел. 8 800 123-45-67"
+outputs = ["телефон 8 800 123-45-67"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"телефон 8 800 123-45-67\", \"text\": \"тел. 8 800 123-45-67\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-7a9d8e9b8f"
+operation = "expand"
+locale = "ru"
+input = "рис. 2"
+outputs = ["рисунок 2"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"рисунок 2\", \"text\": \"рис. 2\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-a30604d998"
+operation = "expand"
+locale = "ru"
+input = "табл. 3"
+outputs = ["таблица 3"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"таблица 3\", \"text\": \"табл. 3\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-e1469f4c0b"
+operation = "expand"
+locale = "ru"
+input = "разд. № 4"
+outputs = ["раздел номер 4"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions L72: abbr2words(text, lang='ru') == expected row {\"expected\": \"раздел номер 4\", \"text\": \"разд. № 4\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-9402023f7b"
+operation = "expand"
+locale = "ru"
+input = "№ дома"
+outputs = ["№ дома"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"№ дома\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-2a41209fec"
+operation = "expand"
+locale = "ru"
+input = "г-н"
+outputs = ["г-н"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"г-н\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-562bfd6278"
+operation = "expand"
+locale = "ru"
+input = "г-жа."
+outputs = ["г-жа."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"г-жа.\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-68bd6421ad"
+operation = "expand"
+locale = "ru"
+input = "тел. версия"
+outputs = ["тел. версия"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"тел. версия\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-bdb66a60c7"
+operation = "expand"
+locale = "ru"
+input = "тел.: нет"
+outputs = ["тел.: нет"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"тел.: нет\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-6311e850ba"
+operation = "expand"
+locale = "ru"
+input = "рис. текст"
+outputs = ["рис. текст"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"рис. текст\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-55571dc0e4"
+operation = "expand"
+locale = "ru"
+input = "табл. данные"
+outputs = ["табл. данные"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"табл. данные\"}"
+
+[[test]]
+id = "ru-phase2-russian-safe-guarded-additions-reject-weak-context-034d756cd7"
+operation = "expand"
+locale = "ru"
+input = "разд. содержание"
+outputs = ["разд. содержание"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_safe_guarded_additions_reject_weak_context L89: abbr2words(text, lang='ru') == text row {\"text\": \"разд. содержание\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-df82b4ffb6"
+operation = "expand"
+locale = "ru"
+input = "5 кг"
+outputs = ["5 килограмм"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"5 килограмм\", \"text\": \"5 кг\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-46fef9bf02"
+operation = "expand"
+locale = "ru"
+input = "500 г"
+outputs = ["500 грамм"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"500 грамм\", \"text\": \"500 г\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-468320c66d"
+operation = "expand"
+locale = "ru"
+input = "3 м"
+outputs = ["3 метр"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"3 метр\", \"text\": \"3 м\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-a5a939bff2"
+operation = "expand"
+locale = "ru"
+input = "12 км"
+outputs = ["12 километр"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"12 километр\", \"text\": \"12 км\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-e79087837f"
+operation = "expand"
+locale = "ru"
+input = "10 с"
+outputs = ["10 секунда"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"10 секунда\", \"text\": \"10 с\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-9d6cbdc941"
+operation = "expand"
+locale = "ru"
+input = "2 ч"
+outputs = ["2 час"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"2 час\", \"text\": \"2 ч\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-f2e99642a6"
+operation = "expand"
+locale = "ru"
+input = "20 км/ч"
+outputs = ["20 километр в час"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"20 километр в час\", \"text\": \"20 км/ч\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-f8ce40f7de"
+operation = "expand"
+locale = "ru"
+input = "15 м/с"
+outputs = ["15 метр в секунду"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"15 метр в секунду\", \"text\": \"15 м/с\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-93948c8c21"
+operation = "expand"
+locale = "ru"
+input = "20 °С"
+outputs = ["20 градус Цельсия"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"20 градус Цельсия\", \"text\": \"20 °С\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-81ca3fc27b"
+operation = "expand"
+locale = "ru"
+input = "20 °C"
+outputs = ["20 градус Цельсия"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"20 градус Цельсия\", \"text\": \"20 °C\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-9ea887241f"
+operation = "expand"
+locale = "ru"
+input = "1 га"
+outputs = ["1 гектар"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"1 гектар\", \"text\": \"1 га\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-eff748c6a1"
+operation = "expand"
+locale = "ru"
+input = "100 м²"
+outputs = ["100 квадратный метр"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"100 квадратный метр\", \"text\": \"100 м²\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-c35a11f0f6"
+operation = "expand"
+locale = "ru"
+input = "2 м³"
+outputs = ["2 кубический метр"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"2 кубический метр\", \"text\": \"2 м³\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-839afbc08c"
+operation = "expand"
+locale = "ru"
+input = "100 Вт"
+outputs = ["100 ватт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"100 ватт\", \"text\": \"100 Вт\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-6ff88db3da"
+operation = "expand"
+locale = "ru"
+input = "5 кВт"
+outputs = ["5 киловатт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"5 киловатт\", \"text\": \"5 кВт\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-d5972ad0d1"
+operation = "expand"
+locale = "ru"
+input = "2 кВт·ч"
+outputs = ["2 киловатт-час"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"2 киловатт-час\", \"text\": \"2 кВт·ч\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-fcb3571cb4"
+operation = "expand"
+locale = "ru"
+input = "60 Гц"
+outputs = ["60 герц"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"60 герц\", \"text\": \"60 Гц\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-ab5701d43c"
+operation = "expand"
+locale = "ru"
+input = "2 кГц"
+outputs = ["2 килогерц"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"2 килогерц\", \"text\": \"2 кГц\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-ba4795e142"
+operation = "expand"
+locale = "ru"
+input = "3 МГц"
+outputs = ["3 мегагерц"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"3 мегагерц\", \"text\": \"3 МГц\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-90a4e0a79d"
+operation = "expand"
+locale = "ru"
+input = "4 ГГц"
+outputs = ["4 гигагерц"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"4 гигагерц\", \"text\": \"4 ГГц\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-817a2379f3"
+operation = "expand"
+locale = "ru"
+input = "220 В"
+outputs = ["220 вольт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"220 вольт\", \"text\": \"220 В\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-be7773df79"
+operation = "expand"
+locale = "ru"
+input = "10 А"
+outputs = ["10 ампер"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"10 ампер\", \"text\": \"10 А\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-84a598bc71"
+operation = "expand"
+locale = "ru"
+input = "500 мА"
+outputs = ["500 миллиампер"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"500 миллиампер\", \"text\": \"500 мА\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-65a177ac8c"
+operation = "expand"
+locale = "ru"
+input = "101 кПа"
+outputs = ["101 килопаскаль"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"101 килопаскаль\", \"text\": \"101 кПа\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-ab92d680dd"
+operation = "expand"
+locale = "ru"
+input = "1 Па"
+outputs = ["1 паскаль"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"1 паскаль\", \"text\": \"1 Па\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-004a2edc53"
+operation = "expand"
+locale = "ru"
+input = "1 моль"
+outputs = ["1 моль"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"1 моль\", \"text\": \"1 моль\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-13faaf2cf0"
+operation = "expand"
+locale = "ru"
+input = "100 Н"
+outputs = ["100 ньютон"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"100 ньютон\", \"text\": \"100 Н\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-abe55a4bb3"
+operation = "expand"
+locale = "ru"
+input = "12 Дж"
+outputs = ["12 джоуль"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"12 джоуль\", \"text\": \"12 Дж\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-63c04a3b23"
+operation = "expand"
+locale = "ru"
+input = "500 лм"
+outputs = ["500 люмен"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"500 люмен\", \"text\": \"500 лм\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-d2ef8439d7"
+operation = "expand"
+locale = "ru"
+input = "5 МБ"
+outputs = ["5 мегабайт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"5 мегабайт\", \"text\": \"5 МБ\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-ba87f98862"
+operation = "expand"
+locale = "ru"
+input = "100 W"
+outputs = ["100 ватт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"100 ватт\", \"text\": \"100 W\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-4171550ec4"
+operation = "expand"
+locale = "ru"
+input = "5 kW"
+outputs = ["5 киловатт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"5 киловатт\", \"text\": \"5 kW\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-00b3c67798"
+operation = "expand"
+locale = "ru"
+input = "2 kWh"
+outputs = ["2 киловатт-час"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"2 киловатт-час\", \"text\": \"2 kWh\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-fdd3fd1232"
+operation = "expand"
+locale = "ru"
+input = "60 Hz"
+outputs = ["60 герц"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"60 герц\", \"text\": \"60 Hz\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-5bf87b8efa"
+operation = "expand"
+locale = "ru"
+input = "220 V"
+outputs = ["220 вольт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"220 вольт\", \"text\": \"220 V\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-30e2ca20d9"
+operation = "expand"
+locale = "ru"
+input = "101 kPa"
+outputs = ["101 килопаскаль"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"101 килопаскаль\", \"text\": \"101 kPa\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-508eb9ed34"
+operation = "expand"
+locale = "ru"
+input = "1 mol"
+outputs = ["1 моль"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"1 моль\", \"text\": \"1 mol\"}"
+
+[[test]]
+id = "ru-phase2-russian-unit-expansions-6745a6ecb1"
+operation = "expand"
+locale = "ru"
+input = "5 MB"
+outputs = ["5 мегабайт"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_unit_expansions L140: abbr2words(text, lang='ru') == expected row {\"expected\": \"5 мегабайт\", \"text\": \"5 MB\"}"
+
+[[test]]
+id = "ru-phase2-russian-single-letter-unit-symbols-require-quantity-eb7afb0dc1"
+operation = "expand"
+locale = "ru"
+input = "м"
+outputs = ["м"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_single_letter_unit_symbols_require_quantity L145: abbr2words(text, lang='ru') == text row {\"text\": \"м\"}"
+
+[[test]]
+id = "ru-phase2-russian-single-letter-unit-symbols-require-quantity-ea47e10e64"
+operation = "expand"
+locale = "ru"
+input = "с"
+outputs = ["с"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_single_letter_unit_symbols_require_quantity L145: abbr2words(text, lang='ru') == text row {\"text\": \"с\"}"
+
+[[test]]
+id = "ru-phase2-russian-single-letter-unit-symbols-require-quantity-068652a842"
+operation = "expand"
+locale = "ru"
+input = "г"
+outputs = ["г"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_single_letter_unit_symbols_require_quantity L145: abbr2words(text, lang='ru') == text row {\"text\": \"г\"}"
+
+[[test]]
+id = "ru-phase2-russian-single-letter-unit-symbols-require-quantity-02aa49ed84"
+operation = "expand"
+locale = "ru"
+input = "т"
+outputs = ["т"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_single_letter_unit_symbols_require_quantity L145: abbr2words(text, lang='ru') == text row {\"text\": \"т\"}"
+
+[[test]]
+id = "ru-phase2-russian-single-letter-unit-symbols-require-quantity-58f33a2a6f"
+operation = "expand"
+locale = "ru"
+input = "В"
+outputs = ["В"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_single_letter_unit_symbols_require_quantity L145: abbr2words(text, lang='ru') == text row {\"text\": \"В\"}"
+
+[[test]]
+id = "ru-phase2-russian-single-letter-unit-symbols-require-quantity-dd1dc95ecd"
+operation = "expand"
+locale = "ru"
+input = "А"
+outputs = ["А"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_single_letter_unit_symbols_require_quantity L145: abbr2words(text, lang='ru') == text row {\"text\": \"А\"}"
+
+[[test]]
+id = "ru-phase2-russian-guarded-reference-and-units-7788cd713b"
+operation = "expand"
+locale = "ru"
+input = "стр. 4; 5 kg; 20 km/h"
+outputs = ["страница 4; 5 килограмм; 20 километр в час"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ru.py::test_russian_guarded_reference_and_units L164: abbr2words('стр. 4; 5 kg; 20 km/h', lang='ru') == 'страница 4; 5 килограмм; 20 километр в час' row {}"

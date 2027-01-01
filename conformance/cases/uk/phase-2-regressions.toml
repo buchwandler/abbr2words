@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "uk-phase2-baseline-languages-have-guarded-meaningful-transformations-d68313ff66"
+operation = "expand"
+locale = "uk"
+input = "стор. 12"
+outputs = ["сторінка 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"сторінка 12\", \"lang\": \"uk\", \"neighbor\": \"стор. text\", \"source\": \"стор. 12\"}"
+
+[[test]]
+id = "uk-phase2-baseline-languages-have-guarded-meaningful-transformations-273d3b2f10"
+operation = "expand"
+locale = "uk"
+input = "стор. text"
+outputs = ["стор. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"сторінка 12\", \"lang\": \"uk\", \"neighbor\": \"стор. text\", \"source\": \"стор. 12\"}"

@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "eo-phase2-baseline-languages-have-guarded-meaningful-transformations-f0cc9e4d82"
+operation = "expand"
+locale = "eo"
+input = "p. 12"
+outputs = ["paĝo 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"paĝo 12\", \"lang\": \"eo\", \"neighbor\": \"p. text\", \"source\": \"p. 12\"}"
+
+[[test]]
+id = "eo-phase2-baseline-languages-have-guarded-meaningful-transformations-e0cb765978"
+operation = "expand"
+locale = "eo"
+input = "p. text"
+outputs = ["p. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"paĝo 12\", \"lang\": \"eo\", \"neighbor\": \"p. text\", \"source\": \"p. 12\"}"

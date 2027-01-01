@@ -1,0 +1,853 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "zh-phase2-baseline-languages-have-guarded-meaningful-transformations-4807cf4109"
+operation = "expand"
+locale = "zh"
+input = "№ 12"
+outputs = ["编号 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"编号 12\", \"lang\": \"zh\", \"neighbor\": \"№ text\", \"source\": \"№ 12\"}"
+
+[[test]]
+id = "zh-phase2-baseline-languages-have-guarded-meaningful-transformations-aa7e5712bf"
+operation = "expand"
+locale = "zh"
+input = "№ text"
+outputs = ["№ text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"编号 12\", \"lang\": \"zh\", \"neighbor\": \"№ text\", \"source\": \"№ 12\"}"
+
+[[test]]
+id = "zh-phase2-chinese-reviewed-abbreviations-6afab1aa33"
+operation = "expand"
+locale = "zh_CN"
+input = "№ 12"
+outputs = ["编号 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_reviewed_abbreviations L14: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"编号 12\", \"source\": \"№ 12\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-ef85c59c50"
+operation = "expand"
+locale = "zh_CN"
+input = "号 12"
+outputs = ["号 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"号 12\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-7afc6c394b"
+operation = "expand"
+locale = "zh_CN"
+input = "12页"
+outputs = ["12页"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"12页\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-8e228e9d26"
+operation = "expand"
+locale = "zh_CN"
+input = "12号"
+outputs = ["12号"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"12号\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-7a10d0745c"
+operation = "expand"
+locale = "zh_CN"
+input = "第12页"
+outputs = ["第12页"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"第12页\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-d6fa34079a"
+operation = "expand"
+locale = "zh_CN"
+input = "编号12"
+outputs = ["编号12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"编号12\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-066ebe0649"
+operation = "expand"
+locale = "zh_CN"
+input = "页码12"
+outputs = ["页码12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"页码12\"}"
+
+[[test]]
+id = "zh-phase2-chinese-plain-reference-words-are-not-abbreviations-cd67ceb9ff"
+operation = "expand"
+locale = "zh_CN"
+input = "号码12"
+outputs = ["号码12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_plain_reference_words_are_not_abbreviations L22: abbr2words(text, lang='zh_CN') == text row {\"text\": \"号码12\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-afdf9d4aaf"
+operation = "expand"
+locale = "zh_CN"
+input = "5 s"
+outputs = ["5 秒"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 秒\", \"source\": \"5 s\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-34f2ae3e13"
+operation = "expand"
+locale = "zh_CN"
+input = "5 min"
+outputs = ["5 分钟"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 分钟\", \"source\": \"5 min\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-bb8f0e9047"
+operation = "expand"
+locale = "zh_CN"
+input = "5 h"
+outputs = ["5 小时"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 小时\", \"source\": \"5 h\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-793e824b11"
+operation = "expand"
+locale = "zh_CN"
+input = "5 d"
+outputs = ["5 天"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 天\", \"source\": \"5 d\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-3b4ef9aaee"
+operation = "expand"
+locale = "zh_CN"
+input = "5 mm"
+outputs = ["5 毫米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 毫米\", \"source\": \"5 mm\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-4922971488"
+operation = "expand"
+locale = "zh_CN"
+input = "5 cm"
+outputs = ["5 厘米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 厘米\", \"source\": \"5 cm\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-82ddc6af98"
+operation = "expand"
+locale = "zh_CN"
+input = "5 m"
+outputs = ["5 米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 米\", \"source\": \"5 m\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-cb18c38ca6"
+operation = "expand"
+locale = "zh_CN"
+input = "250 mL"
+outputs = ["250 毫升"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"250 毫升\", \"source\": \"250 mL\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-b3513518c7"
+operation = "expand"
+locale = "zh_CN"
+input = "2 L"
+outputs = ["2 升"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 升\", \"source\": \"2 L\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-7fdca13240"
+operation = "expand"
+locale = "zh_CN"
+input = "10 µg"
+outputs = ["10 微克"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"10 微克\", \"source\": \"10 µg\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-d9db4f4139"
+operation = "expand"
+locale = "zh_CN"
+input = "10 mg"
+outputs = ["10 毫克"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"10 毫克\", \"source\": \"10 mg\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-786c273fed"
+operation = "expand"
+locale = "zh_CN"
+input = "500 g"
+outputs = ["500 克"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"500 克\", \"source\": \"500 g\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-c3596ad0a7"
+operation = "expand"
+locale = "zh_CN"
+input = "2 kg"
+outputs = ["2 千克"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 千克\", \"source\": \"2 kg\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-10b45326ff"
+operation = "expand"
+locale = "zh_CN"
+input = "3 t"
+outputs = ["3 吨"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"3 吨\", \"source\": \"3 t\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-a667b291be"
+operation = "expand"
+locale = "zh_CN"
+input = "300 K"
+outputs = ["300 开尔文"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"300 开尔文\", \"source\": \"300 K\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-b4d294a6e2"
+operation = "expand"
+locale = "zh_CN"
+input = "20°C"
+outputs = ["20 摄氏度"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"20 摄氏度\", \"source\": \"20°C\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-28ca098d73"
+operation = "expand"
+locale = "zh_CN"
+input = "68°F"
+outputs = ["68 华氏度"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"68 华氏度\", \"source\": \"68°F\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-bdfc407355"
+operation = "expand"
+locale = "zh_CN"
+input = "100 Pa"
+outputs = ["100 帕斯卡"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"100 帕斯卡\", \"source\": \"100 Pa\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-43ac2159bc"
+operation = "expand"
+locale = "zh_CN"
+input = "101.3 kPa"
+outputs = ["101.3 千帕斯卡"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"101.3 千帕斯卡\", \"source\": \"101.3 kPa\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-e93ec4e95c"
+operation = "expand"
+locale = "zh_CN"
+input = "2 atm"
+outputs = ["2 标准大气压"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 标准大气压\", \"source\": \"2 atm\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-a2141d2ba3"
+operation = "expand"
+locale = "zh_CN"
+input = "2 B"
+outputs = ["2 字节"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 字节\", \"source\": \"2 B\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-a4d7a9d1b8"
+operation = "expand"
+locale = "zh_CN"
+input = "2 kB"
+outputs = ["2 千字节"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 千字节\", \"source\": \"2 kB\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-c8f8dcd573"
+operation = "expand"
+locale = "zh_CN"
+input = "500 MB"
+outputs = ["500 兆字节"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"500 兆字节\", \"source\": \"500 MB\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-b5c66959b5"
+operation = "expand"
+locale = "zh_CN"
+input = "16 GB"
+outputs = ["16 吉字节"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"16 吉字节\", \"source\": \"16 GB\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-a78c828929"
+operation = "expand"
+locale = "zh_CN"
+input = "2 mm²"
+outputs = ["2 平方毫米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 平方毫米\", \"source\": \"2 mm²\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-e1947b8d14"
+operation = "expand"
+locale = "zh_CN"
+input = "2 cm²"
+outputs = ["2 平方厘米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 平方厘米\", \"source\": \"2 cm²\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-5f0f5df138"
+operation = "expand"
+locale = "zh_CN"
+input = "2 m²"
+outputs = ["2 平方米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 平方米\", \"source\": \"2 m²\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-4e71a92596"
+operation = "expand"
+locale = "zh_CN"
+input = "2 km²"
+outputs = ["2 平方公里"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 平方公里\", \"source\": \"2 km²\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-89c29d07ad"
+operation = "expand"
+locale = "zh_CN"
+input = "5 ha"
+outputs = ["5 公顷"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"5 公顷\", \"source\": \"5 ha\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-f08ca94c90"
+operation = "expand"
+locale = "zh_CN"
+input = "2 mm³"
+outputs = ["2 立方毫米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 立方毫米\", \"source\": \"2 mm³\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-89f29c47d7"
+operation = "expand"
+locale = "zh_CN"
+input = "2 cm³"
+outputs = ["2 立方厘米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"2 立方厘米\", \"source\": \"2 cm³\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unit-labels-e6a256749b"
+operation = "expand"
+locale = "zh_CN"
+input = "3 m³"
+outputs = ["3 立方米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unit_labels L64: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"3 立方米\", \"source\": \"3 m³\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-quantity-templates-d897513a17"
+operation = "expand"
+locale = "zh_CN"
+input = "5 m/s"
+outputs = ["每秒5米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_quantity_templates L78: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"每秒5米\", \"source\": \"5 m/s\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-quantity-templates-e462ce77c3"
+operation = "expand"
+locale = "zh_CN"
+input = "80 km/h"
+outputs = ["每小时80公里"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_quantity_templates L78: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"每小时80公里\", \"source\": \"80 km/h\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-quantity-templates-2233f9c190"
+operation = "expand"
+locale = "zh_CN"
+input = "60 mph"
+outputs = ["每小时60英里"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_quantity_templates L78: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"每小时60英里\", \"source\": \"60 mph\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-quantity-templates-cc8be9f133"
+operation = "expand"
+locale = "zh_CN"
+input = "7 L/100km"
+outputs = ["每100公里7升"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_quantity_templates L78: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"每100公里7升\", \"source\": \"7 L/100km\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-quantity-templates-d0238f3a90"
+operation = "expand"
+locale = "zh_CN"
+input = "5 m³/s"
+outputs = ["每秒5立方米"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_quantity_templates L78: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"每秒5立方米\", \"source\": \"5 m³/s\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-does-not-localize-sibling-units-f98ffeb035"
+operation = "expand"
+locale = "zh_HK"
+input = "16 GB"
+outputs = ["16 GB"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_does_not_localize_sibling_units L131: abbr2words('16 GB', lang='zh_HK') == '16 GB' row {}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-does-not-localize-sibling-units-3c03d3ff29"
+operation = "expand"
+locale = "zh_TW"
+input = "16 GB"
+outputs = ["16 GB"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_does_not_localize_sibling_units L132: abbr2words('16 GB', lang='zh_TW') == '16 GB' row {}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-8a33ef4386"
+operation = "expand"
+locale = "zh_CN"
+input = "AI"
+outputs = ["人工智能"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"人工智能\", \"source\": \"AI\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-fd5a01ef62"
+operation = "expand"
+locale = "zh_CN"
+input = "AI技术"
+outputs = ["人工智能技术"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"人工智能技术\", \"source\": \"AI技术\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-77c2ad85f6"
+operation = "expand"
+locale = "zh_CN"
+input = "生成式AI模型"
+outputs = ["生成式人工智能模型"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"生成式人工智能模型\", \"source\": \"生成式AI模型\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-4d25418770"
+operation = "expand"
+locale = "zh_CN"
+input = "AIDS患者"
+outputs = ["艾滋病患者"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"艾滋病患者\", \"source\": \"AIDS患者\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-3566017fe5"
+operation = "expand"
+locale = "zh_CN"
+input = "GDP增长"
+outputs = ["国内生产总值增长"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"国内生产总值增长\", \"source\": \"GDP增长\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-100ca5629d"
+operation = "expand"
+locale = "zh_CN"
+input = "IQ测试"
+outputs = ["智商测试"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"智商测试\", \"source\": \"IQ测试\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-f090a099fd"
+operation = "expand"
+locale = "zh_CN"
+input = "IT行业"
+outputs = ["信息技术行业"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"信息技术行业\", \"source\": \"IT行业\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-0208318fec"
+operation = "expand"
+locale = "zh_CN"
+input = "OECD报告"
+outputs = ["经济合作与发展组织报告"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"经济合作与发展组织报告\", \"source\": \"OECD报告\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-0af7ac3251"
+operation = "expand"
+locale = "zh_CN"
+input = "OPEC会议"
+outputs = ["石油输出国组织会议"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"石油输出国组织会议\", \"source\": \"OPEC会议\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-23c66586b1"
+operation = "expand"
+locale = "zh_CN"
+input = "WHO发布"
+outputs = ["世界卫生组织发布"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"世界卫生组织发布\", \"source\": \"WHO发布\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-reviewed-latin-abbreviations-510006022a"
+operation = "expand"
+locale = "zh_CN"
+input = "WTO规则"
+outputs = ["世界贸易组织规则"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_reviewed_latin_abbreviations L152: abbr2words(source, lang='zh_CN') == expected row {\"expected\": \"世界贸易组织规则\", \"source\": \"WTO规则\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-4dec8ebb58"
+operation = "expand"
+locale = "zh_CN"
+input = "OpenAI"
+outputs = ["OpenAI"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"OpenAI\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-a95a9c3d8c"
+operation = "expand"
+locale = "zh_CN"
+input = "AIGC"
+outputs = ["AIGC"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"AIGC\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-1aaafbb2aa"
+operation = "expand"
+locale = "zh_CN"
+input = "GDP2"
+outputs = ["GDP2"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"GDP2\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-6ce3f0aaea"
+operation = "expand"
+locale = "zh_CN"
+input = "WHO.int"
+outputs = ["WHO.int"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"WHO.int\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-b06dae10fa"
+operation = "expand"
+locale = "zh_CN"
+input = "AI-model"
+outputs = ["AI-model"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"AI-model\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-4099299f54"
+operation = "expand"
+locale = "zh_CN"
+input = "A320"
+outputs = ["A320"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"A320\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-4a381691dd"
+operation = "expand"
+locale = "zh_CN"
+input = "H100"
+outputs = ["H100"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"H100\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-eaf35c05ec"
+operation = "expand"
+locale = "zh_CN"
+input = "AAPL"
+outputs = ["AAPL"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"AAPL\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-1ecf397ff5"
+operation = "expand"
+locale = "zh_CN"
+input = "NVDA"
+outputs = ["NVDA"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"NVDA\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-unreviewed-or-embedded-tokens-are-unchanged-663257f9e9"
+operation = "expand"
+locale = "zh_CN"
+input = "NASA"
+outputs = ["NASA"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_unreviewed_or_embedded_tokens_are_unchanged L160: abbr2words(source, lang='zh_CN') == source row {\"source\": \"NASA\"}"
+
+[[test]]
+id = "zh-phase2-chinese-mainland-language-aliases-4e481ed61f"
+operation = "expand"
+locale = "zh-CN"
+input = "5 km"
+outputs = ["5 公里"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_zh.py::test_chinese_mainland_language_aliases L165: abbr2words('5 km', lang=language) == '5 公里' row {\"language\": \"zh-CN\"}"

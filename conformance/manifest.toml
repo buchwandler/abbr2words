@@ -4,22 +4,22 @@ case_version = 1
 [locales.am]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/am/phase-2-regressions.toml"]
 required_ids = []
 [locales.ar]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/ar/unicode-pilot.toml"]
+optional_files = ["cases/ar/unicode-pilot.toml", "cases/ar/phase-2-regressions.toml"]
 required_ids = []
 [locales.az]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/az/phase-2-regressions.toml"]
 required_ids = []
 [locales.be]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/be/phase-2-regressions.toml"]
 required_ids = []
 [locales.bg]
 maturity = "planned"
@@ -29,36 +29,36 @@ required_ids = []
 [locales.bn]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/bn/phase-2-regressions.toml"]
 required_ids = []
 [locales.ca]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/ca/phase-2-regressions.toml"]
 required_ids = []
 [locales.ce]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/ce/phase-2-regressions.toml"]
 required_ids = []
 [locales.cs]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/cs/phase-2-regressions.toml"]
 required_ids = []
 [locales.cy]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/cy/phase-2-regressions.toml"]
 required_ids = []
 [locales.da]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/da/phase-2-regressions.toml"]
 required_ids = []
 [locales.de]
 maturity = "stable"
-required_files = ["cases/de/context.toml", "cases/de/guards.toml", "cases/de/initialism-regression.toml", "cases/de/units-regression.toml", "cases/de/quantity-output.toml", "cases/de/regression-outputs.toml", "cases/de/spokenform-regressions.toml"]
+required_files = ["cases/de/context.toml", "cases/de/guards.toml", "cases/de/initialism-regression.toml", "cases/de/units-regression.toml", "cases/de/quantity-output.toml", "cases/de/regression-outputs.toml", "cases/de/spokenform-regressions.toml", "cases/de/phase-2-regressions.toml"]
 optional_files = []
 required_ids = ["de-fr-person-context", "de-fr-weekday-context", "de-fr-context-disabled", "de-minimum-context", "de-minute-name-preserved", "de-minimum-upper-guard", "de-st-name-context", "de-st-ordinary-word-guard", "de-locale-initialisms-registered", "de-hyphen-zdf-sendung", "de-code-fw-version", "de-unit-dotted-min-comma", "de-quantity-code-lower-ma", "de-quantity-magnitude-context", "de-compound-zb-attached", "de-high-confidence-section", "de-missing-guard-url", "de-model-github", "de-spoken-ip-address", "de-spoken-century"]
 [locales.el]
@@ -68,7 +68,7 @@ optional_files = []
 required_ids = []
 [locales.en]
 maturity = "stable"
-required_files = ["cases/en/abbreviations.toml", "cases/en/guards.toml", "cases/en/initialisms.toml", "cases/en/initialisms-regression.toml", "cases/en/conservative-initialisms.toml", "cases/en/initialism-false-positives.toml", "cases/en/initialism-default-policy.toml", "cases/en/units-regression.toml", "cases/en/quantity-output.toml", "cases/en/undotted-initialisms.toml"]
+required_files = ["cases/en/abbreviations.toml", "cases/en/guards.toml", "cases/en/initialisms.toml", "cases/en/initialisms-regression.toml", "cases/en/conservative-initialisms.toml", "cases/en/initialism-false-positives.toml", "cases/en/initialism-default-policy.toml", "cases/en/units-regression.toml", "cases/en/quantity-output.toml", "cases/en/undotted-initialisms.toml", "cases/en/phase-2-regressions.toml"]
 optional_files = []
 required_ids = [
   "en-mr-doron", "en-title-doctor", "en-title-doctor-ann", "en-title-mrs", "en-title-ms",
@@ -90,12 +90,12 @@ required_ids = [
 [locales.eo]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/eo/phase-2-regressions.toml"]
 required_ids = []
 [locales.es]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/es/initialism-regression.toml", "cases/es/locale-overlay.toml", "cases/es/quantity-output.toml"]
+optional_files = ["cases/es/initialism-regression.toml", "cases/es/locale-overlay.toml", "cases/es/quantity-output.toml", "cases/es/phase-2-regressions.toml"]
 required_ids = []
 [locales.et]
 maturity = "planned"
@@ -110,57 +110,57 @@ required_ids = []
 [locales.fa]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/fa/phase-2-regressions.toml"]
 required_ids = []
 [locales.fi]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/fi/phase-2-regressions.toml"]
 required_ids = []
 [locales.fr]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/fr/initialism-regression.toml", "cases/fr/units-regression.toml", "cases/fr/quantity-output.toml"]
+optional_files = ["cases/fr/initialism-regression.toml", "cases/fr/units-regression.toml", "cases/fr/quantity-output.toml", "cases/fr/phase-2-regressions.toml"]
 required_ids = []
 [locales.he]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/he/phase-2-regressions.toml"]
 required_ids = []
 [locales.hi]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/hi/phase-2-regressions.toml"]
 required_ids = []
 [locales.hu]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/hu/phase-2-regressions.toml"]
 required_ids = []
 [locales.hy]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/hy/phase-2-regressions.toml"]
 required_ids = []
 [locales.id]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/id/phase-2-regressions.toml"]
 required_ids = []
 [locales.is]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/is/phase-2-regressions.toml"]
 required_ids = []
 [locales.it]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/it/initialism-regression.toml", "cases/it/date-context.toml", "cases/it/quantity-output.toml"]
+optional_files = ["cases/it/initialism-regression.toml", "cases/it/date-context.toml", "cases/it/quantity-output.toml", "cases/it/phase-2-regressions.toml"]
 required_ids = []
 [locales.ja]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/ja/unicode-pilot.toml"]
+optional_files = ["cases/ja/unicode-pilot.toml", "cases/ja/phase-2-regressions.toml"]
 required_ids = []
 [locales.ka]
 maturity = "planned"
@@ -170,12 +170,12 @@ required_ids = []
 [locales.kn]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/kn/phase-2-regressions.toml"]
 required_ids = []
 [locales.ko]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/ko/unicode-pilot.toml"]
+optional_files = ["cases/ko/unicode-pilot.toml", "cases/ko/phase-2-regressions.toml"]
 required_ids = []
 [locales.ku]
 maturity = "planned"
@@ -185,7 +185,7 @@ required_ids = []
 [locales.kz]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/kz/phase-2-regressions.toml"]
 required_ids = []
 [locales.lb]
 maturity = "planned"
@@ -195,12 +195,12 @@ required_ids = []
 [locales.lt]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/lt/phase-2-regressions.toml"]
 required_ids = []
 [locales.lv]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/lv/phase-2-regressions.toml"]
 required_ids = []
 [locales.ml]
 maturity = "planned"
@@ -210,7 +210,7 @@ required_ids = []
 [locales.mn]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/mn/phase-2-regressions.toml"]
 required_ids = []
 [locales.mr]
 maturity = "planned"
@@ -230,7 +230,7 @@ required_ids = []
 [locales.no]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/no/phase-2-regressions.toml"]
 required_ids = []
 [locales.pl]
 maturity = "planned"
@@ -240,27 +240,27 @@ required_ids = []
 [locales.pt]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/pt/phase-2-regressions.toml"]
 required_ids = []
 [locales.ro]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/ro/phase-2-regressions.toml"]
 required_ids = []
 [locales.ru]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/ru/unicode-pilot.toml"]
+optional_files = ["cases/ru/unicode-pilot.toml", "cases/ru/phase-2-regressions.toml"]
 required_ids = []
 [locales.sk]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/sk/phase-2-regressions.toml"]
 required_ids = []
 [locales.sl]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/sl/phase-2-regressions.toml"]
 required_ids = []
 [locales.sq]
 maturity = "planned"
@@ -270,7 +270,7 @@ required_ids = []
 [locales.sr]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/sr/phase-2-regressions.toml"]
 required_ids = []
 [locales.sv]
 maturity = "planned"
@@ -285,22 +285,22 @@ required_ids = []
 [locales.te]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/te/phase-2-regressions.toml"]
 required_ids = []
 [locales.tet]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/tet/phase-2-regressions.toml"]
 required_ids = []
 [locales.tg]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/tg/phase-2-regressions.toml"]
 required_ids = []
 [locales.th]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/th/unicode-pilot.toml"]
+optional_files = ["cases/th/unicode-pilot.toml", "cases/th/phase-2-regressions.toml"]
 required_ids = []
 [locales.tr]
 maturity = "planned"
@@ -310,7 +310,7 @@ required_ids = []
 [locales.uk]
 maturity = "planned"
 required_files = []
-optional_files = []
+optional_files = ["cases/uk/phase-2-regressions.toml"]
 required_ids = []
 [locales.ur]
 maturity = "planned"
@@ -320,12 +320,12 @@ required_ids = []
 [locales.vi]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/vi/unicode-pilot.toml"]
+optional_files = ["cases/vi/unicode-pilot.toml", "cases/vi/phase-2-regressions.toml"]
 required_ids = []
 [locales.zh]
 maturity = "planned"
 required_files = []
-optional_files = ["cases/zh/unicode-pilot.toml"]
+optional_files = ["cases/zh/unicode-pilot.toml", "cases/zh/phase-2-regressions.toml"]
 required_ids = []
 
 [locale_aliases]

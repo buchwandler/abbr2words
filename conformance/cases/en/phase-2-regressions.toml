@@ -1,0 +1,1117 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "en-phase2-annotations-are-optional-85b9ee79df"
+operation = "expand"
+locale = "en"
+input = "Dr. Smith"
+outputs = ["Doctor Smith"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_annotations_are_optional L21: abbr2words('Dr. Smith', lang='en') == 'Doctor Smith' row {}"
+
+[[test]]
+id = "en-phase2-sentence-final-in-is-not-an-inch-5cb61082c3"
+operation = "expand"
+locale = "en"
+input = "They wandered around in."
+outputs = ["They wandered around in."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_sentence_final_in_is_not_an_inch L177: abbr2words(source, lang='en') == source row {\"source\": \"They wandered around in.\"}"
+
+[[test]]
+id = "en-phase2-sentence-final-in-is-not-an-inch-c007251d21"
+operation = "expand"
+locale = "en"
+input = "He looked around in."
+outputs = ["He looked around in."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_sentence_final_in_is_not_an_inch L177: abbr2words(source, lang='en') == source row {\"source\": \"He looked around in.\"}"
+
+[[test]]
+id = "en-phase2-sentence-final-in-is-not-an-inch-ffd6377a8a"
+operation = "expand"
+locale = "en"
+input = "Log in."
+outputs = ["Log in."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_sentence_final_in_is_not_an_inch L177: abbr2words(source, lang='en') == source row {\"source\": \"Log in.\"}"
+
+[[test]]
+id = "en-phase2-numeric-inch-matrix-3a16a004c2"
+operation = "expand"
+locale = "en"
+input = "10 in."
+outputs = ["10 inch"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_numeric_inch_matrix L217: abbr2words(source, lang='en') == expected row {\"expected\": \"10 inch\", \"source\": \"10 in.\"}"
+
+[[test]]
+id = "en-phase2-numeric-inch-matrix-29ee07b859"
+operation = "expand"
+locale = "en"
+input = "10in."
+outputs = ["10 inch"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_numeric_inch_matrix L217: abbr2words(source, lang='en') == expected row {\"expected\": \"10 inch\", \"source\": \"10in.\"}"
+
+[[test]]
+id = "en-phase2-numeric-inch-matrix-3ce73dd9a5"
+operation = "expand"
+locale = "en"
+input = "A10 in."
+outputs = ["A10 in."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_numeric_inch_matrix L217: abbr2words(source, lang='en') == expected row {\"expected\": \"A10 in.\", \"source\": \"A10 in.\"}"
+
+[[test]]
+id = "en-phase2-numeric-inch-matrix-65bb68af5f"
+operation = "expand"
+locale = "en"
+input = "The board is ten in. wide."
+outputs = ["The board is ten in. wide."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_annotations.py::test_numeric_inch_matrix L217: abbr2words(source, lang='en') == expected row {\"expected\": \"The board is ten in. wide.\", \"source\": \"The board is ten in. wide.\"}"
+
+[[test]]
+id = "en-phase2-english-guard-does-not-expand-sentence-final-in-0009ea63cf"
+operation = "expand"
+locale = "en"
+input = "The board is 10 in. wide."
+outputs = ["The board is 10 inch wide."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_api.py::test_english_guard_does_not_expand_sentence_final_in L76: abbr2words('The board is 10 in. wide.', lang='en') == 'The board is 10 inch wide.' row {}"
+
+[[test]]
+id = "en-phase2-reviewed-english-initialisms-are-owned-by-the-registry-9f2167ef9b"
+operation = "expand"
+locale = "en"
+input = "BBC News"
+outputs = ["B B C News"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_english_initialisms_are_owned_by_the_registry L19: abbr2words(source, lang='en') == expected row {\"expected\": \"B B C News\", \"source\": \"BBC News\"}"
+
+[[test]]
+id = "en-phase2-reviewed-english-initialisms-are-owned-by-the-registry-53ca1753b1"
+operation = "expand"
+locale = "en"
+input = "The US and UK"
+outputs = ["The U S and U K"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_english_initialisms_are_owned_by_the_registry L19: abbr2words(source, lang='en') == expected row {\"expected\": \"The U S and U K\", \"source\": \"The US and UK\"}"
+
+[[test]]
+id = "en-phase2-reviewed-english-initialisms-are-owned-by-the-registry-8a2259844f"
+operation = "expand"
+locale = "en"
+input = "ISBN PDF TV"
+outputs = ["I S B N P D F T V"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_english_initialisms_are_owned_by_the_registry L19: abbr2words(source, lang='en') == expected row {\"expected\": \"I S B N P D F T V\", \"source\": \"ISBN PDF TV\"}"
+
+[[test]]
+id = "en-phase2-reviewed-english-initialisms-are-owned-by-the-registry-ee3a449556"
+operation = "expand"
+locale = "en"
+input = "ABC, CBS, CBC."
+outputs = ["A B C, C B S, C B C."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_english_initialisms_are_owned_by_the_registry L19: abbr2words(source, lang='en') == expected row {\"expected\": \"A B C, C B S, C B C.\", \"source\": \"ABC, CBS, CBC.\"}"
+
+[[test]]
+id = "en-phase2-reviewed-english-initialisms-are-owned-by-the-registry-9704206313"
+operation = "expand"
+locale = "en"
+input = "NFL NHL MLB IUCN ITV MTV LLC"
+outputs = ["N F L N H L M L B I U C N I T V M T V L L C"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_reviewed_english_initialisms_are_owned_by_the_registry L19: abbr2words(source, lang='en') == expected row {\"expected\": \"N F L N H L M L B I U C N I T V M T V L L C\", \"source\": \"NFL NHL MLB IUCN ITV MTV LLC\"}"
+
+[[test]]
+id = "en-phase2-lexical-acronyms-and-uppercase-words-are-not-registered-3005cf9f40"
+operation = "expand"
+locale = "en"
+input = "NASA"
+outputs = ["NASA"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_lexical_acronyms_and_uppercase_words_are_not_registered L29: abbr2words(source, lang='en') == source row {\"source\": \"NASA\"}"
+
+[[test]]
+id = "en-phase2-lexical-acronyms-and-uppercase-words-are-not-registered-0799ca62e9"
+operation = "expand"
+locale = "en"
+input = "NATO"
+outputs = ["NATO"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_lexical_acronyms_and_uppercase_words_are_not_registered L29: abbr2words(source, lang='en') == source row {\"source\": \"NATO\"}"
+
+[[test]]
+id = "en-phase2-lexical-acronyms-and-uppercase-words-are-not-registered-8cee779eb2"
+operation = "expand"
+locale = "en"
+input = "FIFA"
+outputs = ["FIFA"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_lexical_acronyms_and_uppercase_words_are_not_registered L29: abbr2words(source, lang='en') == source row {\"source\": \"FIFA\"}"
+
+[[test]]
+id = "en-phase2-lexical-acronyms-and-uppercase-words-are-not-registered-22470ca3c0"
+operation = "expand"
+locale = "en"
+input = "UNESCO"
+outputs = ["UNESCO"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_lexical_acronyms_and_uppercase_words_are_not_registered L29: abbr2words(source, lang='en') == source row {\"source\": \"UNESCO\"}"
+
+[[test]]
+id = "en-phase2-lexical-acronyms-and-uppercase-words-are-not-registered-9ca00ee123"
+operation = "expand"
+locale = "en"
+input = "WORLD"
+outputs = ["WORLD"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_lexical_acronyms_and_uppercase_words_are_not_registered L29: abbr2words(source, lang='en') == source row {\"source\": \"WORLD\"}"
+
+[[test]]
+id = "en-phase2-lexical-acronyms-and-uppercase-words-are-not-registered-90364d69d9"
+operation = "expand"
+locale = "en"
+input = "FIRST"
+outputs = ["FIRST"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_lexical_acronyms_and_uppercase_words_are_not_registered L29: abbr2words(source, lang='en') == source row {\"source\": \"FIRST\"}"
+
+[[test]]
+id = "en-phase2-registered-semantic-and-spell-modes-remain-distinct-01a60c6466"
+operation = "expand"
+locale = "en"
+input = "MIT CEO"
+outputs = ["Massachusetts Institute of Technology chief executive officer"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_registered_semantic_and_spell_modes_remain_distinct L33: abbr2words('MIT CEO', lang='en') == 'Massachusetts Institute of Technology chief executive officer' row {}"
+
+[[test]]
+id = "en-phase2-registered-semantic-and-spell-modes-remain-distinct-051a4744b7"
+operation = "expand"
+locale = "en"
+input = "MIT CEO"
+outputs = ["M I T C E O"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "spell"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_registered_semantic_and_spell_modes_remain_distinct L36: abbr2words('MIT CEO', lang='en', registered_initialism_mode='spell') == 'M I T C E O' row {}"
+
+[[test]]
+id = "en-phase2-aliases-and-sentence-punctuation-are-source-aligned-e2479821c8"
+operation = "expand"
+locale = "en"
+input = "U.S.A."
+outputs = ["U S A."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_aliases_and_sentence_punctuation_are_source_aligned L40: abbr2words('U.S.A.', lang='en') == 'U S A.' row {}"
+
+[[test]]
+id = "en-phase2-aliases-and-sentence-punctuation-are-source-aligned-cfe53de227"
+operation = "expand"
+locale = "en"
+input = "USA."
+outputs = ["U S A."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_aliases_and_sentence_punctuation_are_source_aligned L41: abbr2words('USA.', lang='en') == 'U S A.' row {}"
+
+[[test]]
+id = "en-phase2-aliases-and-sentence-punctuation-are-source-aligned-f3a31aad4b"
+operation = "expand"
+locale = "en"
+input = "(BBC),"
+outputs = ["(B B C),"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_aliases_and_sentence_punctuation_are_source_aligned L42: abbr2words('(BBC),', lang='en') == '(B B C),' row {}"
+
+[[test]]
+id = "en-phase2-default-unknown-uppercase-and-headlines-remain-conservative-0927ae0cb3"
+operation = "expand"
+locale = "en"
+input = "ZXQK WORLD FIRST FILM GETS TOP PRIZE AT CANNES"
+outputs = ["ZXQK WORLD FIRST FILM GETS TOP PRIZE AT CANNES"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_default_unknown_uppercase_and_headlines_remain_conservative L59: abbr2words(source, lang='en') == source row {\"source\": \"ZXQK WORLD FIRST FILM GETS TOP PRIZE AT CANNES\"}"
+
+[[test]]
+id = "en-phase2-roman-numerals-and-identifier-fragments-remain-unchanged-f491bdef6c"
+operation = "expand"
+locale = "en"
+input = "XIX"
+outputs = ["XIX"]
+context = true
+initialism_mode = "spell_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_roman_numerals_and_identifier_fragments_remain_unchanged L64: abbr2words(source, lang='en', initialism_mode='spell_undotted') == source row {\"source\": \"XIX\"}"
+
+[[test]]
+id = "en-phase2-roman-numerals-and-identifier-fragments-remain-unchanged-db33756879"
+operation = "expand"
+locale = "en"
+input = "MCMLXXXIX"
+outputs = ["MCMLXXXIX"]
+context = true
+initialism_mode = "spell_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_roman_numerals_and_identifier_fragments_remain_unchanged L64: abbr2words(source, lang='en', initialism_mode='spell_undotted') == source row {\"source\": \"MCMLXXXIX\"}"
+
+[[test]]
+id = "en-phase2-roman-numerals-and-identifier-fragments-remain-unchanged-91fb345dbe"
+operation = "expand"
+locale = "en"
+input = "ISO-9001"
+outputs = ["ISO-9001"]
+context = true
+initialism_mode = "spell_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_roman_numerals_and_identifier_fragments_remain_unchanged L64: abbr2words(source, lang='en', initialism_mode='spell_undotted') == source row {\"source\": \"ISO-9001\"}"
+
+[[test]]
+id = "en-phase2-roman-numerals-and-identifier-fragments-remain-unchanged-16a73feffd"
+operation = "expand"
+locale = "en"
+input = "A-123"
+outputs = ["A-123"]
+context = true
+initialism_mode = "spell_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_roman_numerals_and_identifier_fragments_remain_unchanged L64: abbr2words(source, lang='en', initialism_mode='spell_undotted') == source row {\"source\": \"A-123\"}"
+
+[[test]]
+id = "en-phase2-roman-numerals-and-identifier-fragments-remain-unchanged-77930e5b22"
+operation = "expand"
+locale = "en"
+input = "HH-GT"
+outputs = ["HH-GT"]
+context = true
+initialism_mode = "spell_undotted"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_benchmark_initialism_regressions.py::test_roman_numerals_and_identifier_fragments_remain_unchanged L64: abbr2words(source, lang='en', initialism_mode='spell_undotted') == source row {\"source\": \"HH-GT\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-accept-non-word-delimiters-fb8bce282e"
+operation = "expand"
+locale = "en"
+input = "(Dr.) Smith"
+outputs = ["(Doctor) Smith"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"(Doctor) Smith\", \"lang\": \"en\", \"source\": \"(Dr.) Smith\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-accept-non-word-delimiters-156771fa83"
+operation = "expand"
+locale = "en"
+input = "Mrs. Smith"
+outputs = ["Missus Smith"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"Missus Smith\", \"lang\": \"en\", \"source\": \"Mrs. Smith\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-accept-non-word-delimiters-ee6f37cce8"
+operation = "expand"
+locale = "en"
+input = "He said \"etc.\""
+outputs = ["He said \"et cetera.\""]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_accept_non_word_delimiters L28: abbr2words(source, lang=lang) == expected row {\"expected\": \"He said \\\"et cetera.\\\"\", \"lang\": \"en\", \"source\": \"He said \\\"etc.\\\"\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-reject-attached-words-d8b571fc9d"
+operation = "expand"
+locale = "en"
+input = "Dr.foo"
+outputs = ["Dr.foo"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_core_boundaries.py::test_dotted_abbreviations_reject_attached_words L33: abbr2words('Dr.foo', lang=lang) == 'Dr.foo' row {\"lang\": \"en\"}"
+
+[[test]]
+id = "en-phase2-initialism-period-guard-allows-ellipsis-but-preserves-embedded-initialisms-3135859774"
+operation = "expand"
+locale = "en"
+input = "A.B.S."
+outputs = ["A B S."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_initialism_period_guard_allows_ellipsis_but_preserves_embedded_initialisms L45: abbr2words('A.B.S.', lang='en') == 'A B S.' row {}"
+
+[[test]]
+id = "en-phase2-initialism-period-guard-allows-ellipsis-but-preserves-embedded-initialisms-b8ae3324ec"
+operation = "expand"
+locale = "en"
+input = "Hello.Dr."
+outputs = ["Hello.Dr."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_initialism_period_guard_allows_ellipsis_but_preserves_embedded_initialisms L46: abbr2words('Hello.Dr.', lang='en') == 'Hello.Dr.' row {}"
+
+[[test]]
+id = "en-phase2-initialism-period-guard-allows-ellipsis-but-preserves-embedded-initialisms-dc00dcca7d"
+operation = "expand"
+locale = "en"
+input = "...Dr. Smith"
+outputs = ["...Doctor Smith"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_initialism_period_guard_allows_ellipsis_but_preserves_embedded_initialisms L47: abbr2words('...Dr. Smith', lang='en') == '...Doctor Smith' row {}"
+
+[[test]]
+id = "en-phase2-initialism-period-guard-allows-ellipsis-but-preserves-embedded-initialisms-dcdbc04153"
+operation = "expand"
+locale = "en"
+input = ".Dr. Smith"
+outputs = [".Doctor Smith"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_initialism_period_guard_allows_ellipsis_but_preserves_embedded_initialisms L48: abbr2words('.Dr. Smith', lang='en') == '.Doctor Smith' row {}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-511fa46425"
+operation = "expand"
+locale = "en"
+input = "5 km / h"
+outputs = ["5 km / h"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"5 km / h\"}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-9b16bfc6ee"
+operation = "expand"
+locale = "en"
+input = "1 m^2"
+outputs = ["1 m^2"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"1 m^2\"}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-c375521c86"
+operation = "expand"
+locale = "en"
+input = "2kg-rated"
+outputs = ["2kg-rated"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"2kg-rated\"}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-1833b81019"
+operation = "expand"
+locale = "en"
+input = "5 km/hx"
+outputs = ["5 km/hx"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"5 km/hx\"}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-dc9a9c00bf"
+operation = "expand"
+locale = "en"
+input = "5 kg*m"
+outputs = ["5 kg*m"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"5 kg*m\"}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-ad11a0c2d2"
+operation = "expand"
+locale = "en"
+input = "5 kg·m"
+outputs = ["5 kg·m"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"5 kg·m\"}"
+
+[[test]]
+id = "en-phase2-unsupported-unit-expressions-fail-closed-a3958886e7"
+operation = "expand"
+locale = "en"
+input = "5 in.x"
+outputs = ["5 in.x"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unsupported_unit_expressions_fail_closed L56: abbr2words(source, lang='en') == source row {\"source\": \"5 in.x\"}"
+
+[[test]]
+id = "en-phase2-unicode-micro-alias-and-complete-units-abbe9f9618"
+operation = "expand"
+locale = "en"
+input = "37 µg"
+outputs = ["37 microgram"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_micro_alias_and_complete_units L60: abbr2words('37 µg', lang='en') == '37 microgram' row {}"
+
+[[test]]
+id = "en-phase2-unicode-micro-alias-and-complete-units-c6cd335243"
+operation = "expand"
+locale = "en"
+input = "37 μg"
+outputs = ["37 microgram"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_micro_alias_and_complete_units L61: abbr2words('37 μg', lang='en') == '37 microgram' row {}"
+
+[[test]]
+id = "en-phase2-unicode-context-profiles-disambiguate-names-and-addresses-0c29384f0e"
+operation = "expand"
+locale = "en"
+input = "Main St. is closed."
+outputs = ["Main Street is closed."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_context_profiles_disambiguate_names_and_addresses L228: abbr2words('Main St. is closed.', lang='en') == 'Main Street is closed.' row {}"
+
+[[test]]
+id = "en-phase2-unicode-context-profiles-disambiguate-names-and-addresses-d41d458fdd"
+operation = "expand"
+locale = "en"
+input = "Oak Dr. is nearby."
+outputs = ["Oak Drive is nearby."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_edge_case_robustness.py::test_unicode_context_profiles_disambiguate_names_and_addresses L229: abbr2words('Oak Dr. is nearby.', lang='en') == 'Oak Drive is nearby.' row {}"
+
+[[test]]
+id = "en-phase2-english-directional-initials-do-not-rewrite-biological-names-270319e88c"
+operation = "expand"
+locale = "en"
+input = "E. coli"
+outputs = ["E. coli"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_directional_initials_do_not_rewrite_biological_names L108: abbr2words(source, lang='en') == source row {\"source\": \"E. coli\"}"
+
+[[test]]
+id = "en-phase2-english-directional-initials-do-not-rewrite-biological-names-95c2eaae0d"
+operation = "expand"
+locale = "en"
+input = "E. faecalis"
+outputs = ["E. faecalis"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_directional_initials_do_not_rewrite_biological_names L108: abbr2words(source, lang='en') == source row {\"source\": \"E. faecalis\"}"
+
+[[test]]
+id = "en-phase2-english-lowercase-versus-abbreviation-remains-supported-9dbcf629b5"
+operation = "expand"
+locale = "en"
+input = "Brown v. Board"
+outputs = ["Brown versus Board"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_lowercase_versus_abbreviation_remains_supported L113: abbr2words(source, lang='en') == source.replace(' v. ', ' versus ') row {\"source\": \"Brown v. Board\"}"
+
+[[test]]
+id = "en-phase2-english-lowercase-versus-abbreviation-remains-supported-9612fda7db"
+operation = "expand"
+locale = "en"
+input = "A v. B"
+outputs = ["A versus B"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_lowercase_versus_abbreviation_remains_supported L113: abbr2words(source, lang='en') == source.replace(' v. ', ' versus ') row {\"source\": \"A v. B\"}"
+
+[[test]]
+id = "en-phase2-english-uppercase-roman-or-musical-v-is-not-versus-3fe2a73104"
+operation = "expand"
+locale = "en"
+input = "I-IV-V."
+outputs = ["I-IV-V."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_uppercase_roman_or_musical_v_is_not_versus L118: abbr2words(source, lang='en') == source row {\"source\": \"I-IV-V.\"}"
+
+[[test]]
+id = "en-phase2-english-uppercase-roman-or-musical-v-is-not-versus-f51cf827c6"
+operation = "expand"
+locale = "en"
+input = "Chapter V."
+outputs = ["Chapter V."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_uppercase_roman_or_musical_v_is_not_versus L118: abbr2words(source, lang='en') == source row {\"source\": \"Chapter V.\"}"
+
+[[test]]
+id = "en-phase2-english-uppercase-roman-or-musical-v-is-not-versus-6509f585a4"
+operation = "expand"
+locale = "en"
+input = "V. Allegro"
+outputs = ["V. Allegro"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_english_uppercase_roman_or_musical_v_is_not_versus L118: abbr2words(source, lang='en') == source row {\"source\": \"V. Allegro\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-93dbbe1535"
+operation = "expand"
+locale = "en"
+input = "Main St."
+outputs = ["Main Street."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"Main Street.\", \"source\": \"Main St.\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-db98d311b4"
+operation = "expand"
+locale = "en"
+input = "Dec."
+outputs = ["December."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"December.\", \"source\": \"Dec.\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-c4b2400395"
+operation = "expand"
+locale = "en"
+input = "Dr.\""
+outputs = ["Doctor.\""]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"Doctor.\\\"\", \"source\": \"Dr.\\\"\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-793b0d40d6"
+operation = "expand"
+locale = "en"
+input = "Dr.)"
+outputs = ["Doctor.)"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"Doctor.)\", \"source\": \"Dr.)\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-07754fccfc"
+operation = "expand"
+locale = "en"
+input = "Co.,"
+outputs = ["company,"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"company,\", \"source\": \"Co.,\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-2fe7362b08"
+operation = "expand"
+locale = "en"
+input = "Inc.;"
+outputs = ["incorporated;"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"incorporated;\", \"source\": \"Inc.;\"}"
+
+[[test]]
+id = "en-phase2-dotted-abbreviations-preserve-only-sentence-final-period-3a783bccdb"
+operation = "expand"
+locale = "en"
+input = "St. Martin"
+outputs = ["Saint Martin"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_polynorm_abbreviations.py::test_dotted_abbreviations_preserve_only_sentence_final_period L151: abbr2words(source, lang='en') == expected row {\"expected\": \"Saint Martin\", \"source\": \"St. Martin\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-c58ab1a94c"
+operation = "expand"
+locale = "en-us"
+input = "Bring your I.D. card."
+outputs = ["Bring your I D card."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"Bring your I D card.\", \"source\": \"Bring your I.D. card.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-9d66c44295"
+operation = "expand"
+locale = "en-us"
+input = "Reply ASAP."
+outputs = ["Reply as soon as possible."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"Reply as soon as possible.\", \"source\": \"Reply ASAP.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-1228e32d35"
+operation = "expand"
+locale = "en-us"
+input = "15 yrs."
+outputs = ["15 year"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"15 year\", \"source\": \"15 yrs.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-4cbccdf0f8"
+operation = "expand"
+locale = "en-us"
+input = "He studied at MIT."
+outputs = ["He studied at Massachusetts Institute of Technology."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"He studied at Massachusetts Institute of Technology.\", \"source\": \"He studied at MIT.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-38f855351b"
+operation = "expand"
+locale = "en-us"
+input = "The CEO spoke."
+outputs = ["The chief executive officer spoke."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"The chief executive officer spoke.\", \"source\": \"The CEO spoke.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-baa3a5c628"
+operation = "expand"
+locale = "en-us"
+input = "A Q&A session."
+outputs = ["A questions and answers session."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"A questions and answers session.\", \"source\": \"A Q&A session.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-92c22c784f"
+operation = "expand"
+locale = "en-us"
+input = "R.S.V.P. by Friday."
+outputs = ["respond by Friday."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"respond by Friday.\", \"source\": \"R.S.V.P. by Friday.\"}"
+
+[[test]]
+id = "en-phase2-supplied-english-entries-f83aef1096"
+operation = "expand"
+locale = "en-us"
+input = "P.S. Bring a laptop."
+outputs = ["postscript Bring a laptop."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_supplied_english_entries L24: abbr2words(source, lang='en-us') == expected row {\"expected\": \"postscript Bring a laptop.\", \"source\": \"P.S. Bring a laptop.\"}"
+
+[[test]]
+id = "en-phase2-direction-guards-do-not-rewrite-dotted-initialisms-71a4515e67"
+operation = "expand"
+locale = "en"
+input = "123 E. Main St."
+outputs = ["123 East Main Street."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_direction_guards_do_not_rewrite_dotted_initialisms L69: abbr2words(source, lang='en') == expected row {\"expected\": \"123 East Main Street.\", \"source\": \"123 E. Main St.\"}"
+
+[[test]]
+id = "en-phase2-direction-guards-do-not-rewrite-dotted-initialisms-3ad82a9c92"
+operation = "expand"
+locale = "en"
+input = "P.S."
+outputs = ["postscript."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_direction_guards_do_not_rewrite_dotted_initialisms L69: abbr2words(source, lang='en') == expected row {\"expected\": \"postscript.\", \"source\": \"P.S.\"}"
+
+[[test]]
+id = "en-phase2-celsius-and-circa-are-distinct-b8206c6b14"
+operation = "expand"
+locale = "en"
+input = "c. 1995"
+outputs = ["circa 1995"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_celsius_and_circa_are_distinct L73: abbr2words('c. 1995', lang='en') == 'circa 1995' row {}"
+
+[[test]]
+id = "en-phase2-celsius-and-circa-are-distinct-ababffbcbe"
+operation = "expand"
+locale = "en"
+input = "37°C."
+outputs = ["37 degree Celsius."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_celsius_and_circa_are_distinct L74: abbr2words('37°C.', lang='en') == '37 degree Celsius.' row {}"
+
+[[test]]
+id = "en-phase2-celsius-and-circa-are-distinct-dccc287b59"
+operation = "expand"
+locale = "en"
+input = "37 c."
+outputs = ["37 degree Celsius."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_celsius_and_circa_are_distinct L75: abbr2words('37 c.', lang='en') == '37 degree Celsius.' row {}"
+
+[[test]]
+id = "en-phase2-celsius-and-circa-are-distinct-d619010423"
+operation = "expand"
+locale = "en"
+input = "The value is C."
+outputs = ["The value is C."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_celsius_and_circa_are_distinct L76: abbr2words('The value is C.', lang='en') == 'The value is C.' row {}"
+
+[[test]]
+id = "en-phase2-celsius-and-circa-are-distinct-0d628b9641"
+operation = "expand"
+locale = "en"
+input = "Code P.S. remains readable."
+outputs = ["Code postscript remains readable."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_celsius_and_circa_are_distinct L77: abbr2words('Code P.S. remains readable.', lang='en') == 'Code postscript remains readable.' row {}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-70e62923b4"
+operation = "expand"
+locale = "en"
+input = "123 Main St."
+outputs = ["123 Main Street."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"123 Main Street.\", \"source\": \"123 Main St.\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-a652ab169e"
+operation = "expand"
+locale = "en"
+input = "456 Oak St. is here"
+outputs = ["456 Oak Street is here"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"456 Oak Street is here\", \"source\": \"456 Oak St. is here\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-8b320528b6"
+operation = "expand"
+locale = "en"
+input = "100 N. Elm St."
+outputs = ["100 North Elm Street."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"100 North Elm Street.\", \"source\": \"100 N. Elm St.\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-2f1eb5a3a2"
+operation = "expand"
+locale = "en"
+input = "I live at 5 Park St."
+outputs = ["I live at 5 Park Street."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"I live at 5 Park Street.\", \"source\": \"I live at 5 Park St.\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-f5f5cb9489"
+operation = "expand"
+locale = "en"
+input = "The shop on 5th St."
+outputs = ["The shop on 5th Street."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"The shop on 5th Street.\", \"source\": \"The shop on 5th St.\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-5dff58c04c"
+operation = "expand"
+locale = "en"
+input = "St. Patrick's Day"
+outputs = ["Saint Patrick's Day"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"Saint Patrick's Day\", \"source\": \"St. Patrick's Day\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-e5758c5612"
+operation = "expand"
+locale = "en"
+input = "St. Peter was an apostle"
+outputs = ["Saint Peter was an apostle"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"Saint Peter was an apostle\", \"source\": \"St. Peter was an apostle\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-460f5f2186"
+operation = "expand"
+locale = "en"
+input = "The church of St. John"
+outputs = ["The church of Saint John"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"The church of Saint John\", \"source\": \"The church of St. John\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-d4ec5d6a91"
+operation = "expand"
+locale = "en"
+input = "Visit St. Louis"
+outputs = ["Visit Saint Louis"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"Visit Saint Louis\", \"source\": \"Visit St. Louis\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-c67fed9050"
+operation = "expand"
+locale = "en"
+input = "St. Paul, Minnesota"
+outputs = ["Saint Paul, Minnesota"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"Saint Paul, Minnesota\", \"source\": \"St. Paul, Minnesota\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-45b819fe05"
+operation = "expand"
+locale = "en"
+input = "123 St. Louis Avenue"
+outputs = ["123 Saint Louis Avenue"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"123 Saint Louis Avenue\", \"source\": \"123 St. Louis Avenue\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-519e76aa52"
+operation = "expand"
+locale = "en"
+input = "I live on St. Patrick Street"
+outputs = ["I live on Saint Patrick Street"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"I live on Saint Patrick Street\", \"source\": \"I live on St. Patrick Street\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-905afdf726"
+operation = "expand"
+locale = "en"
+input = "St. Christopher"
+outputs = ["Saint Christopher"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"Saint Christopher\", \"source\": \"St. Christopher\"}"
+
+[[test]]
+id = "en-phase2-english-st-compatibility-matrix-0c9cfba19b"
+operation = "expand"
+locale = "en"
+input = "Visit St."
+outputs = ["Visit Saint."]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_pykokoro_example_regressions.py::test_english_st_compatibility_matrix L103: abbr2words(source, lang='en') == expected row {\"expected\": \"Visit Saint.\", \"source\": \"Visit St.\"}"

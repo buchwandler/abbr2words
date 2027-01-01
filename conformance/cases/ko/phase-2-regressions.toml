@@ -1,0 +1,757 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "ko-phase2-korean-reviewed-abbreviations-eb2c2cd03e"
+operation = "expand"
+locale = "ko"
+input = "№ 12"
+outputs = ["번호 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations L22: abbr2words(source, lang='ko') == expected row {\"expected\": \"번호 12\", \"source\": \"№ 12\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-abbreviations-2d4b1f8b4e"
+operation = "expand"
+locale = "ko"
+input = "p. 12"
+outputs = ["페이지 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations L22: abbr2words(source, lang='ko') == expected row {\"expected\": \"페이지 12\", \"source\": \"p. 12\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-abbreviations-40b671bd61"
+operation = "expand"
+locale = "ko"
+input = "(주)한빛"
+outputs = ["주식회사한빛"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations L22: abbr2words(source, lang='ko') == expected row {\"expected\": \"주식회사한빛\", \"source\": \"(주)한빛\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-abbreviations-d4d3df2b38"
+operation = "expand"
+locale = "ko"
+input = "한빛(주)"
+outputs = ["한빛주식회사"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations L22: abbr2words(source, lang='ko') == expected row {\"expected\": \"한빛주식회사\", \"source\": \"한빛(주)\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-abbreviations-61b58341c4"
+operation = "expand"
+locale = "ko"
+input = "㈜한빛"
+outputs = ["주식회사한빛"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations L22: abbr2words(source, lang='ko') == expected row {\"expected\": \"주식회사한빛\", \"source\": \"㈜한빛\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-abbreviations-db1138c0e3"
+operation = "expand"
+locale = "ko"
+input = "한빛㈜"
+outputs = ["한빛주식회사"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_abbreviations L22: abbr2words(source, lang='ko') == expected row {\"expected\": \"한빛주식회사\", \"source\": \"한빛㈜\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-cbd406ea13"
+operation = "expand"
+locale = "ko"
+input = "1 번"
+outputs = ["1 번"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"1 번\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-54e46fbd09"
+operation = "expand"
+locale = "ko"
+input = "12번"
+outputs = ["12번"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"12번\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-3057ddb433"
+operation = "expand"
+locale = "ko"
+input = "한 번"
+outputs = ["한 번"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"한 번\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-e07cca77c7"
+operation = "expand"
+locale = "ko"
+input = "두 번"
+outputs = ["두 번"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"두 번\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-45702d49a6"
+operation = "expand"
+locale = "ko"
+input = "이번"
+outputs = ["이번"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"이번\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-6758b17300"
+operation = "expand"
+locale = "ko"
+input = "저번"
+outputs = ["저번"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"저번\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-4511d8e55e"
+operation = "expand"
+locale = "ko"
+input = "번호 12"
+outputs = ["번호 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"번호 12\"}"
+
+[[test]]
+id = "ko-phase2-korean-beon-is-not-abbreviation-750d386b5c"
+operation = "expand"
+locale = "ko"
+input = "번 12"
+outputs = ["번 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_beon_is_not_abbreviation L40: abbr2words(text, lang='ko') == text row {\"text\": \"번 12\"}"
+
+[[test]]
+id = "ko-phase2-korean-plain-ju-is-unchanged-30eacb500c"
+operation = "expand"
+locale = "ko"
+input = "이번 주"
+outputs = ["이번 주"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_plain_ju_is_unchanged L45: abbr2words(text, lang='ko') == text row {\"text\": \"이번 주\"}"
+
+[[test]]
+id = "ko-phase2-korean-plain-ju-is-unchanged-7218b9c42d"
+operation = "expand"
+locale = "ko"
+input = "주가가 올랐다"
+outputs = ["주가가 올랐다"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_plain_ju_is_unchanged L45: abbr2words(text, lang='ko') == text row {\"text\": \"주가가 올랐다\"}"
+
+[[test]]
+id = "ko-phase2-korean-plain-ju-is-unchanged-6d31e2fc00"
+operation = "expand"
+locale = "ko"
+input = "주 5일"
+outputs = ["주 5일"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_plain_ju_is_unchanged L45: abbr2words(text, lang='ko') == text row {\"text\": \"주 5일\"}"
+
+[[test]]
+id = "ko-phase2-korean-plain-ju-is-unchanged-baaa974d43"
+operation = "expand"
+locale = "ko"
+input = "주식"
+outputs = ["주식"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_plain_ju_is_unchanged L45: abbr2words(text, lang='ko') == text row {\"text\": \"주식\"}"
+
+[[test]]
+id = "ko-phase2-korean-plain-ju-is-unchanged-e0fda35f60"
+operation = "expand"
+locale = "ko"
+input = "주문"
+outputs = ["주문"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_plain_ju_is_unchanged L45: abbr2words(text, lang='ko') == text row {\"text\": \"주문\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-d28f51ba2d"
+operation = "expand"
+locale = "ko"
+input = "5 s"
+outputs = ["5 초"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 초\", \"source\": \"5 s\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-30e4a0c12a"
+operation = "expand"
+locale = "ko"
+input = "5 min"
+outputs = ["5 분"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 분\", \"source\": \"5 min\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-e2b2737bce"
+operation = "expand"
+locale = "ko"
+input = "5 h"
+outputs = ["5 시간"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 시간\", \"source\": \"5 h\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-f09b37d286"
+operation = "expand"
+locale = "ko"
+input = "5 d"
+outputs = ["5 일"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 일\", \"source\": \"5 d\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-7d00c9720e"
+operation = "expand"
+locale = "ko"
+input = "5 mm"
+outputs = ["5 밀리미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 밀리미터\", \"source\": \"5 mm\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-1200f0aed6"
+operation = "expand"
+locale = "ko"
+input = "5 cm"
+outputs = ["5 센티미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 센티미터\", \"source\": \"5 cm\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-b4c25ac14b"
+operation = "expand"
+locale = "ko"
+input = "5 m"
+outputs = ["5 미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 미터\", \"source\": \"5 m\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-916414756f"
+operation = "expand"
+locale = "ko"
+input = "5 km"
+outputs = ["5 킬로미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"5 킬로미터\", \"source\": \"5 km\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-10438ac772"
+operation = "expand"
+locale = "ko"
+input = "250 mL"
+outputs = ["250 밀리리터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"250 밀리리터\", \"source\": \"250 mL\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-2801f85798"
+operation = "expand"
+locale = "ko"
+input = "2 L"
+outputs = ["2 리터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"2 리터\", \"source\": \"2 L\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-89ce247149"
+operation = "expand"
+locale = "ko"
+input = "10 µg"
+outputs = ["10 마이크로그램"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"10 마이크로그램\", \"source\": \"10 µg\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-587fe7ed4a"
+operation = "expand"
+locale = "ko"
+input = "10 mg"
+outputs = ["10 밀리그램"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"10 밀리그램\", \"source\": \"10 mg\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-6d1a680c15"
+operation = "expand"
+locale = "ko"
+input = "500 g"
+outputs = ["500 그램"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"500 그램\", \"source\": \"500 g\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-7d1695f5ad"
+operation = "expand"
+locale = "ko"
+input = "2 kg"
+outputs = ["2 킬로그램"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"2 킬로그램\", \"source\": \"2 kg\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-8845851dfb"
+operation = "expand"
+locale = "ko"
+input = "3 t"
+outputs = ["3 메트릭 톤"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"3 메트릭 톤\", \"source\": \"3 t\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-d7b22a9706"
+operation = "expand"
+locale = "ko"
+input = "300 K"
+outputs = ["300 켈빈"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"300 켈빈\", \"source\": \"300 K\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-7320c3cf10"
+operation = "expand"
+locale = "ko"
+input = "100 Pa"
+outputs = ["100 파스칼"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"100 파스칼\", \"source\": \"100 Pa\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-c69ab6fcc0"
+operation = "expand"
+locale = "ko"
+input = "100 kPa"
+outputs = ["100 킬로파스칼"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"100 킬로파스칼\", \"source\": \"100 kPa\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-e5b8200e28"
+operation = "expand"
+locale = "ko"
+input = "2 atm"
+outputs = ["2 기압"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"2 기압\", \"source\": \"2 atm\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-72f1059a78"
+operation = "expand"
+locale = "ko"
+input = "2 B"
+outputs = ["2 바이트"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"2 바이트\", \"source\": \"2 B\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-9debde26cd"
+operation = "expand"
+locale = "ko"
+input = "500 MB"
+outputs = ["500 메가바이트"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"500 메가바이트\", \"source\": \"500 MB\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-5d297fac8a"
+operation = "expand"
+locale = "ko"
+input = "2 m²"
+outputs = ["2 제곱미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"2 제곱미터\", \"source\": \"2 m²\"}"
+
+[[test]]
+id = "ko-phase2-korean-unit-labels-c922f78ea3"
+operation = "expand"
+locale = "ko"
+input = "3 m³"
+outputs = ["3 세제곱미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unit_labels L77: abbr2words(source, lang='ko') == expected row {\"expected\": \"3 세제곱미터\", \"source\": \"3 m³\"}"
+
+[[test]]
+id = "ko-phase2-korean-quantity-templates-904acfb9b6"
+operation = "expand"
+locale = "ko"
+input = "68°F"
+outputs = ["화씨 68도"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_quantity_templates L93: abbr2words(source, lang='ko') == expected row {\"expected\": \"화씨 68도\", \"source\": \"68°F\"}"
+
+[[test]]
+id = "ko-phase2-korean-quantity-templates-cdab2c6c64"
+operation = "expand"
+locale = "ko"
+input = "5 m/s"
+outputs = ["초속 5미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_quantity_templates L93: abbr2words(source, lang='ko') == expected row {\"expected\": \"초속 5미터\", \"source\": \"5 m/s\"}"
+
+[[test]]
+id = "ko-phase2-korean-quantity-templates-dab215887e"
+operation = "expand"
+locale = "ko"
+input = "80 km/h"
+outputs = ["시속 80킬로미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_quantity_templates L93: abbr2words(source, lang='ko') == expected row {\"expected\": \"시속 80킬로미터\", \"source\": \"80 km/h\"}"
+
+[[test]]
+id = "ko-phase2-korean-quantity-templates-90f29ff5b6"
+operation = "expand"
+locale = "ko"
+input = "60 mph"
+outputs = ["시속 60마일"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_quantity_templates L93: abbr2words(source, lang='ko') == expected row {\"expected\": \"시속 60마일\", \"source\": \"60 mph\"}"
+
+[[test]]
+id = "ko-phase2-korean-quantity-templates-aae63532da"
+operation = "expand"
+locale = "ko"
+input = "7 L/100km"
+outputs = ["100킬로미터당 7리터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_quantity_templates L93: abbr2words(source, lang='ko') == expected row {\"expected\": \"100킬로미터당 7리터\", \"source\": \"7 L/100km\"}"
+
+[[test]]
+id = "ko-phase2-korean-quantity-templates-40328af0b8"
+operation = "expand"
+locale = "ko"
+input = "5 m³/s"
+outputs = ["초당 5세제곱미터"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_quantity_templates L93: abbr2words(source, lang='ko') == expected row {\"expected\": \"초당 5세제곱미터\", \"source\": \"5 m³/s\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-initialisms-e7fec7f5de"
+operation = "expand"
+locale = "ko"
+input = "AI"
+outputs = ["에이아이"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_initialisms L156: abbr2words(source, lang='ko') == expected row {\"expected\": \"에이아이\", \"source\": \"AI\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-initialisms-6a2749695a"
+operation = "expand"
+locale = "ko"
+input = "KTX"
+outputs = ["케이티엑스"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_initialisms L156: abbr2words(source, lang='ko') == expected row {\"expected\": \"케이티엑스\", \"source\": \"KTX\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-initialisms-f5bdeeffcc"
+operation = "expand"
+locale = "ko"
+input = "TV"
+outputs = ["티브이"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_initialisms L156: abbr2words(source, lang='ko') == expected row {\"expected\": \"티브이\", \"source\": \"TV\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-initialisms-da1aee3104"
+operation = "expand"
+locale = "ko"
+input = "PC"
+outputs = ["피시"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_initialisms L156: abbr2words(source, lang='ko') == expected row {\"expected\": \"피시\", \"source\": \"PC\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-initialisms-866f20ecae"
+operation = "expand"
+locale = "ko"
+input = "ICT"
+outputs = ["아이시티"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_initialisms L156: abbr2words(source, lang='ko') == expected row {\"expected\": \"아이시티\", \"source\": \"ICT\"}"
+
+[[test]]
+id = "ko-phase2-korean-reviewed-initialisms-6a832f529e"
+operation = "expand"
+locale = "ko"
+input = "LED"
+outputs = ["엘이디"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_reviewed_initialisms L156: abbr2words(source, lang='ko') == expected row {\"expected\": \"엘이디\", \"source\": \"LED\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-f3efd71f51"
+operation = "expand"
+locale = "ko"
+input = "NASA"
+outputs = ["NASA"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"NASA\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-f90ce2403c"
+operation = "expand"
+locale = "ko"
+input = "AAPL"
+outputs = ["AAPL"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"AAPL\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-f946c8ff0e"
+operation = "expand"
+locale = "ko"
+input = "NVDA"
+outputs = ["NVDA"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"NVDA\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-94105f6936"
+operation = "expand"
+locale = "ko"
+input = "LG"
+outputs = ["LG"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"LG\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-2c9f73b45f"
+operation = "expand"
+locale = "ko"
+input = "SK"
+outputs = ["SK"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"SK\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-1eb4e500a0"
+operation = "expand"
+locale = "ko"
+input = "KT"
+outputs = ["KT"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"KT\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-ffff34774d"
+operation = "expand"
+locale = "ko"
+input = "A320"
+outputs = ["A320"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"A320\"}"
+
+[[test]]
+id = "ko-phase2-korean-unreviewed-initialisms-are-not-guessed-6b7c1a4fda"
+operation = "expand"
+locale = "ko"
+input = "H100"
+outputs = ["H100"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_ko.py::test_korean_unreviewed_initialisms_are_not_guessed L161: abbr2words(source, lang='ko') == source row {\"source\": \"H100\"}"
+
+[[test]]
+id = "ko-phase2-baseline-languages-have-guarded-meaningful-transformations-cba35018fd"
+operation = "expand"
+locale = "ko"
+input = "p. text"
+outputs = ["p. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"페이지 12\", \"lang\": \"ko\", \"neighbor\": \"p. text\", \"source\": \"p. 12\"}"

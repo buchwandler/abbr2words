@@ -1,0 +1,25 @@
+#:schema ../../schemas/cases.taplo.schema.json
+
+[[test]]
+id = "lv-phase2-baseline-languages-have-guarded-meaningful-transformations-71e2c6f5e1"
+operation = "expand"
+locale = "lv"
+input = "lpp. 12"
+outputs = ["lappuse 12"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L67: abbr2words(source, lang=lang) == expected row {\"expected\": \"lappuse 12\", \"lang\": \"lv\", \"neighbor\": \"lpp. text\", \"source\": \"lpp. 12\"}"
+
+[[test]]
+id = "lv-phase2-baseline-languages-have-guarded-meaningful-transformations-dcf2bf8327"
+operation = "expand"
+locale = "lv"
+input = "lpp. text"
+outputs = ["lpp. text"]
+context = true
+initialism_mode = "dotted_only"
+initialism_case = "source"
+registered_initialism_mode = "expand"
+note = "source: tests/test_smoke_languages.py::test_baseline_languages_have_guarded_meaningful_transformations L68: abbr2words(neighbor, lang=lang) == neighbor row {\"expected\": \"lappuse 12\", \"lang\": \"lv\", \"neighbor\": \"lpp. text\", \"source\": \"lpp. 12\"}"
