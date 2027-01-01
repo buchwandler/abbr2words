@@ -49,7 +49,7 @@ Maturity governs corpus obligations, not runtime quality.
 - `development` data is validated, but its gaps are reported separately and it runs only with the pytest opt-in.
 - `planned` families may have optional evidence, but those records do not run by default. File presence or sample count never promotes a family.
 
-At this revision the manifest describes 62 families and the corpus contains 450 records: 319 stable, 131 planned, and 0 development. English and German are the stable pilot families. Planned records are optional samples in Spanish, French, Italian, Dutch, Polish, Swedish, Turkish, Arabic, Japanese, Korean, Russian, Thai, Vietnamese, and Chinese. These numbers report inventory only, not linguistic completeness. Migration notes record exact source mappings and deferred Python contracts in [`migrations/`](migrations/).
+At this revision the manifest describes 62 families and the corpus contains 1,115 records: 433 stable, 682 planned, and 0 development. Stable English and German contain 311 and 122 records, respectively. All other nonzero families remain planned optional samples. These numbers report inventory only, not linguistic completeness; per-family counts are in [`migrations/phase-2-report.md`](migrations/phase-2-report.md). Migration notes record exact source mappings and deferred Python contracts in [`migrations/`](migrations/).
 
 The loader validates the entire corpus before applying filters. It rejects malformed schemas, unknown fields, duplicate IDs and requests, conflicting outputs, unsafe or unlisted files, wrong family ownership, and missing stable obligations. Validation is independent of the runtime package. Execution goes through the public `abbr2words` API in `tooling/adapter.py`, with mutable shared state reset around each case.
 
@@ -65,9 +65,10 @@ python -m pytest -q tests/test_conformance.py
 python -m pytest -q tests/test_conformance.py --conformance-locale en
 python -m pytest -q tests/test_conformance.py --conformance-locale en --conformance-locale de
 python -m pytest -q tests/test_conformance.py --conformance-development
+python -m pytest -q tests/test_conformance.py --conformance-all
 ```
 
-The validator always checks every file before selecting records. Repeat `--locale` to select more than one family or exact locale. A family containing only planned records has no default executable cases; selecting it only in pytest is an empty-selection collection error. `--conformance-development` adds development records, not planned records. The pytest flags apply when `tests/test_conformance.py` is collected, so unrelated test selections are not affected by an unused conformance filter.
+The validator always checks every file before selecting records. Repeat `--locale` to select more than one family or exact locale. A family containing only planned records has no default executable cases, so selecting it without `--conformance-all` is an empty-selection error. By default pytest selects stable records. `--conformance-development` adds development records, not planned records; `--conformance-all` includes stable, development, and planned records. CI runs the corpus at all maturities with `python -m pytest -q tests/test_conformance.py --conformance-all`. The pytest flags apply when `tests/test_conformance.py` is collected, so unrelated test selections are not affected by an unused conformance filter.
 
 ## Migration and contribution checklist
 
@@ -78,6 +79,10 @@ The validator always checks every file before selecting records. Repeat `--local
 5. Run unfiltered validation and the conformance test. Run affected source suites, Ruff checks, and mypy. Review the migration note and retained-test inventory with the batch.
 6. Keep sparse samples optional and use maturity to state obligations honestly. Do not copy runtime inventories into the corpus.
 
+
+## Portable literal guard
+
+`python -m scripts.check_conformance_literals` checks direct equality assertions that compare `abbr2words(...)` or an `.expand(...)` result with a string literal. It does not prohibit arbitrary strings, dynamic expectations, structured-result assertions, or other Python contracts. Existing intentional direct-output contracts are allowlisted only by matching retained rows in `migrations/phase-2-ledger.csv`, including their source, test function, expression, and rationale. New portable output cases belong in TOML; an intentional Python-only exception needs a retained ledger row with a specific rationale.
 V1 fields and meanings are immutable. A compatible new field needs schema and documentation changes plus migration guidance. Incompatible request or comparison semantics require a new case contract version. Update the manifest inventory and source-to-ID notes with every migration batch.
 
 ## Reference adaptations

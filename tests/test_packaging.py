@@ -54,3 +54,6 @@ def test_sdist_contains_source_docs_tests_and_legal_files() -> None:
     assert any(name.endswith("/conformance/manifest.toml") for name in names)
     assert any(name.endswith("/conformance/cases/en/abbreviations.toml") for name in names)
     assert any(name.endswith("/conformance/tooling/validate.py") for name in names)
+    assert any(name.endswith("/conformance/migrations/phase-2-report.md") for name in names)
+    assert any(name.endswith("/scripts/check_conformance_literals.py") for name in names)
+    assert any(name.endswith("/scripts/inventory_conformance_phase2.py") for name in names)

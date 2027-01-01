@@ -1,1 +1,3 @@
 recursive-include conformance *.py *.toml *.json *.md
+include scripts/check_conformance_literals.py
+include scripts/inventory_conformance_phase2.py
