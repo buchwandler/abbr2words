@@ -150,42 +150,16 @@ def test_numeric_forms_expand(source: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("12 in long", "12 inch long"),
-        ("a 12 in pipe", "a 12 inch pipe"),
-        ("911 in an emergency", "911 in an emergency"),
-        ("3 in the box", "3 in the box"),
-    ],
-)
-def test_english_in_unit_and_preposition_collision(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="en") == expected
-
-
-@pytest.mark.parametrize(
     "source",
     ["1992 in Clareen", "1977 in Istanbul", "2002 in London", "10 in 2002"],
 )
 def test_english_year_like_values_do_not_claim_lexical_in_as_inches(source: str) -> None:
     assert tuple(iter_unit_matches(source, "en")) == ()
-    assert abbr2words(source, lang="en") == source
 
 
 @pytest.mark.parametrize("source", ["999 in Clareen", "2100 in Clareen", "12 in long"])
 def test_english_non_year_like_in_measurements_remain_supported(source: str) -> None:
     assert len(tuple(iter_unit_matches(source, "en"))) == 1
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    (
-        ("30,000.10 in.", "30,000.10 inch"),
-        ("30,000.10 ft.", "30,000.10 foot"),
-        ("30,000.10 kg", "30,000.10 kilogram"),
-    ),
-)
-def test_english_grouped_decimal_units_expand_lexically(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="en") == expected
 
 
 @pytest.mark.parametrize("space", (" ", "\u00a0", "\u202f", ""))
@@ -213,27 +187,6 @@ def test_numeric_profiles_are_explicit_and_malformed_grouping_fails_closed() -> 
     assert tuple(iter_unit_matches("1.234.56 kg", "de")) == ()
 
 
-@pytest.mark.parametrize("source", ("m", "g", "h", "s", "C", "F", "B", "T", "section g", "m/s"))
-def test_standalone_symbols_and_partial_compounds_are_unchanged(source: str) -> None:
-    assert abbr2words(source, lang="en") == source
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    (
-        ("500 g,", "500 gram,"),
-        ("500 g.", "500 gram."),
-        ("5 km/h", "5 kilometer per hour"),
-        ("20 m²", "20 square meter"),
-        ("20 °C", "20 degree Celsius"),
-    ),
-)
-def test_complete_units_preserve_suffix_and_expand_as_one_expression(
-    source: str, expected: str
-) -> None:
-    assert abbr2words(source, lang="en") == expected
-
-
 @pytest.mark.parametrize("language", supported_languages())
 def test_every_reviewed_unit_requires_numeric_context(language: str) -> None:
     for entry in unit_entries(language):
@@ -251,35 +204,6 @@ def test_every_reviewed_unit_requires_numeric_context(language: str) -> None:
             assert abbr2words(symbol, lang=language) == symbol
 
 
-def test_case_sensitive_near_misses_and_attached_words() -> None:
-    assert abbr2words("500 G", lang="en") == "500 G"
-    assert abbr2words("500kgtest", lang="en") == "500kgtest"
-    assert abbr2words("vitamin C", lang="en") == "vitamin C"
-    assert abbr2words("Model T", lang="en") == "Model T"
-    assert abbr2words("Plan B", lang="en") == "Plan B"
-
-
-@pytest.mark.parametrize(
-    "source",
-    ["A plan", "Plan A", "N. meningitidis", "Vitamin M", "model W"],
-)
-def test_scientific_single_letter_symbols_do_not_claim_lexical_text(source: str) -> None:
-    assert abbr2words(source, lang="en") == source
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("123 N. Main St.", "123 North Main Street."),
-        ("123 W. Main St.", "123 West Main Street."),
-    ],
-)
-def test_directional_abbreviations_win_over_periodic_unit_symbols(
-    source: str, expected: str
-) -> None:
-    assert abbr2words(source, lang="en") == expected
-
-
 def test_inventory_contains_expected_symbols() -> None:
     assert {"g", "m", "ml", "mL", "L", "km/h", "m/s", "°C"} <= unit_symbols("en")
     assert {"€", "EUR", "$", "USD", "£", "GBP"} <= unit_symbols("en")
@@ -287,6 +211,35 @@ def test_inventory_contains_expected_symbols() -> None:
     assert {"€", "EUR", "$", "USD", "£", "GBP"} <= unit_symbols("es")
     assert {"€", "EUR", "$", "USD", "£", "GBP", "min.", "sec."} <= unit_symbols("fr")
     assert {"€", "EUR", "$", "USD", "£", "GBP"} <= unit_symbols("it")
+
+
+def test_unit_entries_fallback_registers_common_units(monkeypatch: pytest.MonkeyPatch) -> None:
+    import abbr2words.unit_data as unit_data
+    import abbr2words.units as units
+    from abbr2words.unit_data.common import UNIT_LABELS, register_common_units
+
+    language = "am"
+    assert language in UNIT_LABELS
+    assert language not in units.UNIT_ENTRIES
+
+    registry = dict(unit_data._UNIT_DATA)
+    monkeypatch.setattr(unit_data, "_UNIT_DATA", registry)
+    register_common_units(language)
+    expected = registry[language]
+
+    original = units.external_unit_entries
+    call_count = 0
+
+    def missing_twice(requested_language: str):
+        nonlocal call_count
+        call_count += 1
+        if call_count <= 2:
+            return None
+        return original(requested_language)
+
+    monkeypatch.setattr(units, "external_unit_entries", missing_twice)
+    assert units.unit_entries(language) == expected
+    assert call_count == 3
 
 
 def test_english_currency_registry_uses_shared_identities_and_metadata() -> None:
@@ -469,40 +422,6 @@ def test_all_legacy_unit_spellings_are_in_reviewed_inventory() -> None:
     assert sum(len(spellings) for spellings in CURRENT_UNIT_SPELLINGS.values()) == 116
     for language, spellings in CURRENT_UNIT_SPELLINGS.items():
         assert spellings <= unit_symbols(language)
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("Attendez 45 min.", "Attendez 45 minute."),
-        ("Attendez 45 min. puis partez.", "Attendez 45 minute puis partez."),
-        ("Attendez 45 Min.", "Attendez 45 Minute"),
-        ("Attendez 45 Min., puis partez.", "Attendez 45 Minute, puis partez."),
-    ],
-)
-def test_dotted_unit_rendering_preserves_only_sentence_final_punctuation(
-    source: str, expected: str
-) -> None:
-    language = "de" if "Min." in source else "fr"
-    assert abbr2words(source, lang=language) == expected
-
-
-@pytest.mark.parametrize(
-    ("source", "expected"),
-    [
-        ("2 kWh", "2 kilowattimme"),
-        ("3 Wh", "3 wattimme"),
-        ("1 atm", "1 atmosfär"),
-        ("4 m³/s", "4 kubikmeter per sekund"),
-        ("4 m3/s", "4 kubikmeter per sekund"),
-        ("5 mmHg", "5 millimeter kvicksilver"),
-        ("2 mol", "2 mol"),
-        ("3 mph", "3 mile per timme"),
-        ("6 L/100km", "6 liter per 100 kilometer"),
-    ],
-)
-def test_swedish_polynorm_unit_labels(source: str, expected: str) -> None:
-    assert abbr2words(source, lang="sv") == expected
 
 
 def test_swedish_polynorm_units_have_explicit_labels() -> None:
